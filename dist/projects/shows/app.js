@@ -9,6 +9,8 @@
   const timeFormat = new Intl.DateTimeFormat("en-US", {timeZone: zone, hour: "numeric", minute: "2-digit"});
   const state = {view: "dates", start: ymdDate(new Date()), month: ymdDate(new Date()).slice(0,7), search: "", neighborhood: "", styles: new Set(), onlyFree: false, onlySaved: false, limit: 60};
   const today = state.start;
+  const mobileFilters = window.matchMedia("(max-width: 680px)");
+  let filterPanelOpen = false;
   const savedKey = "shows-saved-v1";
   const track = (name, params = {}) => window.portfolioAnalytics?.track?.(name, {project:"shows", ...params});
   let saved = new Set();
@@ -256,8 +258,27 @@
         '</article>';
       }).join("")+'</div>';
   }
+  function activeFilterLabels() {
+    const labels=[];
+    if(state.start!==today) labels.push(dateDisplayFormat.format(new Date(state.start+"T12:00:00Z")));
+    if(state.neighborhood) labels.push(state.neighborhood);
+    for(const style of state.styles) labels.push(style);
+    if(state.onlyFree) labels.push("Free");
+    if(state.onlySaved) labels.push("Saved");
+    return labels;
+  }
+  function renderFilterDisclosure() {
+    const labels=activeFilterLabels();
+    $("filterToggleCount").textContent=labels.length ? String(labels.length) : "";
+    $("filterToggle").setAttribute("aria-label",labels.length ? "Filters, "+labels.length+" active" : "Filters");
+    $("filterPanel").dataset.open=String(!mobileFilters.matches || filterPanelOpen);
+    $("filterToggle").setAttribute("aria-expanded",String(filterPanelOpen));
+    $("activeFilters").innerHTML=labels.slice(0,3).map(label=>'<span class="preview-active-filter">'+esc(label)+'</span>').join("")+
+      (labels.length>3?'<span class="preview-active-filter">+'+(labels.length-3)+' more</span>':"");
+  }
   function render() {
     updateStyleChips();
+    renderFilterDisclosure();
     // Synchronize the visible date with the native picker every time the view changes.
     $("fromDate").value = state.start;
     $("fromDateDisplay").textContent = dateDisplayFormat.format(new Date(state.start + "T12:00:00Z"));
@@ -432,6 +453,13 @@
     stylesExpanded=!stylesExpanded;
     updateStyleChips();
   });
+  $("filterToggle").addEventListener("click",()=>{
+    filterPanelOpen=!filterPanelOpen;
+    renderFilterDisclosure();
+    track("shows_filter_open",{interaction:"filter_open",component:"filter_panel",value:filterPanelOpen?"open":"closed",active_filter_count:activeFilterLabels().length});
+    if(filterPanelOpen) $("filterPanel").querySelector("input,select,button")?.focus();
+  });
+  mobileFilters.addEventListener?.("change",()=>renderFilterDisclosure());
   $("fromDate").value = state.start;
   for (const el of document.querySelectorAll("[data-view]")) el.addEventListener("click", () => {
     state.view=el.dataset.view;state.limit=60;render();
