@@ -238,3 +238,38 @@ body:not([data-preview]) .preview-shell{padding-top:0}
 .preview-place .place-toggle:hover{border-color:var(--ink)}
 .preview-place button:focus-visible,.preview-place a:focus-visible{outline:3px solid #87a7f4;outline-offset:2px}
 @media(max-width:680px){.preview-place-list{grid-template-columns:1fr}.preview-place{padding:17px}.preview-place .place-feature-art{width:98px}}
+
+
+/* Mobile browse-first filter disclosure. Desktop keeps the full filtering workspace visible. */
+.preview-search-primary{display:grid;gap:7px;font-size:12px;font-weight:700;color:#334537;padding:5px 0 12px}
+.preview-search-primary input{width:100%;min-height:44px;border:1px solid #929e93;background:#fff;color:var(--ink);border-radius:4px;padding:11px;max-width:100%}
+.preview-filter-toolbar{display:none}
+.preview-filter-panel{display:block}
+.preview-active-filters{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.preview-active-filter{display:inline-flex;align-items:center;min-height:34px;padding:6px 10px;border:1px solid var(--hair);border-radius:18px;font-size:11px;font-weight:700;color:var(--sub);background:var(--surface-raised)}
+.preview-filter-toggle{min-height:42px;border:1px solid #7d7d82;border-radius:24px;padding:9px 16px;background:transparent;color:var(--ink);font-weight:760;font-size:12px}
+.preview-filter-toggle[aria-expanded="true"]{background:var(--paper);color:var(--dark)}
+.preview-filter-toggle span:not(:empty)::before{content:" · "}
+
+@media(max-width:680px){
+  .preview-shell{padding-top:0}
+  .shows-intro{padding:18px 0 13px}
+  .shows-intro .shows-intro-label{margin-bottom:6px}
+  .shows-intro h1{font-size:clamp(1.95rem,8vw,2.65rem)}
+  .shows-intro .shows-intro-description{margin-top:8px}
+  .shows-intro+.preview-navigation{padding-top:10px}
+  .preview-navigation{padding-bottom:10px}
+  .preview-search-primary{padding:0 0 9px}
+  .preview-filter-toolbar{display:flex;align-items:center;gap:8px;padding:0 0 10px;min-width:0}
+  .preview-filter-toggle{flex:none}
+  .preview-active-filters{flex:1;overflow:hidden;flex-wrap:nowrap}
+  .preview-active-filter{white-space:nowrap;max-width:165px;overflow:hidden;text-overflow:ellipsis;flex:none}
+  .preview-filter-panel{display:none;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:12px 0 2px;margin-bottom:11px}
+  .preview-filter-panel[data-open="true"]{display:block}
+  .preview-filters{padding:0 0 13px}
+  .preview-style-filter{margin-top:0}
+  .preview-actions{padding-bottom:12px}
+  .preview-summary{margin:0 0 9px}
+  .preview-day-heading{padding:8px 0}
+  .preview-day{margin-bottom:21px}
+}
