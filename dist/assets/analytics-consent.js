@@ -1,5 +1,5 @@
-/* Shared GA4 page analytics; no interactive consent interface.
- * Honor previous refusals and browser privacy signals. No custom events.
+/* Shared GA4 page + product interaction analytics; no interactive consent interface.
+ * Honor previous refusals and browser privacy signals. Custom events use bounded, non-PII parameters.
  */
 (() => {
   "use strict";
@@ -10,6 +10,32 @@
   const browserOptOut = navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || window.doNotTrack === "1";
   const isProduction = PRODUCTION_HOSTS.has(window.location.hostname);
+
+  const cleanName = value => String(value || "").toLowerCase().replace(/[^a-z0-9_]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
+  const cleanValue = value => {
+    if (typeof value === "boolean" || typeof value === "number") return value;
+    return String(value ?? "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 80);
+  };
+  const SAFE_PARAMETERS = new Set([
+    "project", "interaction", "component", "item_id", "item_type", "position",
+    "value", "view", "filter_type", "filter_value", "active_filter_count",
+    "results_count", "destination_type", "share_method"
+  ]);
+  window.portfolioAnalytics = {
+    enabled: false,
+    track(name, parameters = {}) {
+      if (!this.enabled || typeof window.gtag !== "function") return false;
+      const eventName = cleanName(name);
+      if (!eventName) return false;
+      const safe = {};
+      for (const [key, value] of Object.entries(parameters || {})) {
+        if (!SAFE_PARAMETERS.has(key) || value == null) continue;
+        safe[key] = cleanValue(value);
+      }
+      window.gtag("event", eventName, safe);
+      return true;
+    }
+  };
 
   window[optOutKey] = true;
   let previouslyDeclined = true;
@@ -34,6 +60,7 @@
 
   if (!isProduction || browserOptOut || previouslyDeclined) return;
   window[optOutKey] = false;
+  window.portfolioAnalytics.enabled = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   // Analytics is enabled by default; this is not a record of visitor consent.

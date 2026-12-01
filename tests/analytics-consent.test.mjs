@@ -48,3 +48,14 @@ test("SHOWS accurately discloses tracking and local saved events", () => {
   assert.match(html, /saved events stay in this browser/);
   assert.doesNotMatch(html, /Optional Google Analytics runs only if you allow it/);
 });
+
+test("shared analytics helper is bounded and SHOWS uses reusable product events", () => {
+  assert.match(js, /window\.portfolioAnalytics/);
+  assert.match(js, /SAFE_PARAMETERS/);
+  assert.match(js, /project.*interaction.*component.*item_id/s);
+  assert.match(js, /if \(!this\.enabled \|\| typeof window\.gtag !== "function"\) return false/);
+  const shows = readFileSync(join(root, "projects/shows/app.js"), "utf8");
+  for (const event of ["shows_view_change","shows_filter_apply","shows_search_use","shows_event_open","shows_outbound_click"]) assert.match(shows, new RegExp(event));
+  assert.match(shows, /track\("share"/);
+  assert.doesNotMatch(shows, /search_term/,"Do not send arbitrary free-form search text to GA4");
+});

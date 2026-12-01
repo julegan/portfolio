@@ -10,6 +10,7 @@
   const state = {view: "dates", start: ymdDate(new Date()), month: ymdDate(new Date()).slice(0,7), search: "", neighborhood: "", styles: new Set(), onlyFree: false, onlySaved: false, limit: 60};
   const today = state.start;
   const savedKey = "shows-saved-v1";
+  const track = (name, params = {}) => window.portfolioAnalytics?.track?.(name, {project:"shows", ...params});
   let saved = new Set();
   try { saved = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]")); } catch (_) {}
   // All source-listed events are discoverable regardless of category or genre.
@@ -379,7 +380,7 @@
       '</span></div><div><strong>Ages</strong><span>'+esc(e.age||"Unconfirmed")+
       '</span></div></div>'+
       (e.accessibility?'<p class="preview-info"><strong>Access:</strong> '+esc(e.accessibility)+'</p>':"")+
-      '<div class="detail-actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="'+esc(e.url)+'">Official listing ↗</a></div>'+
+      '<div class="detail-actions"><a class="primary" data-outbound="official_listing" data-event-id="'+esc(e.id)+'" target="_blank" rel="noopener noreferrer" href="'+esc(e.url)+'">Official listing ↗</a></div>'+
       art(e,true)+'<p class="detail-description">'+esc(e.description||"")+'</p>'+
       '<div class="detail-actions"><a target="_blank" rel="noopener noreferrer" href="'+esc(googleLink(e))+'">+ Google Calendar ↗</a>'+
       '<button type="button" data-ics="'+esc(e.id)+'">↓ Apple / Outlook (.ics)</button>'+
@@ -422,6 +423,7 @@
     chip.addEventListener("click",()=>{
       if(state.styles.has(name))state.styles.delete(name);else state.styles.add(name);
       state.limit=60;render();
+      track("shows_filter_apply",{interaction:"filter_apply",component:"music_styles",filter_type:"music_style",filter_value:name,active_filter_count:state.styles.size,results_count:filtered().length});
     });
     $("styleChips").appendChild(chip);
     styleButtons.push({name,chip,glyph});
@@ -433,16 +435,25 @@
   $("fromDate").value = state.start;
   for (const el of document.querySelectorAll("[data-view]")) el.addEventListener("click", () => {
     state.view=el.dataset.view;state.limit=60;render();
+    track("shows_view_change",{interaction:"view_change",component:"browse_tabs",view:state.view,results_count:filtered().length});
   });
-  $("search").addEventListener("input",e => {state.search=e.target.value.trim().toLowerCase();state.limit=60;render();});
-  $("fromDate").addEventListener("change",e => {if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)){state.start=e.target.value;state.limit=60;render();}});
-  $("neighborhood").addEventListener("change",e => {state.neighborhood=e.target.value;state.limit=60;render();});
+  let searchTimer;
+  $("search").addEventListener("input",e => {
+    state.search=e.target.value.trim().toLowerCase();state.limit=60;render();
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>{
+      if(!state.search)return;
+      track("shows_search_use",{interaction:"search",component:"event_search",value:Math.min(state.search.length,80),results_count:filtered().length});
+    },800);
+  });
+  $("fromDate").addEventListener("change",e => {if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)){state.start=e.target.value;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"from_date",filter_type:"date",active_filter_count:1,results_count:filtered().length});}});
+  $("neighborhood").addEventListener("change",e => {state.neighborhood=e.target.value;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"neighborhood",filter_type:"neighborhood",filter_value:state.neighborhood||"all",active_filter_count:state.neighborhood?1:0,results_count:filtered().length});});
   $("jumpToday").addEventListener("click",() => {
     state.start=today;state.month=today.slice(0,7);state.view="dates";$("fromDate").value=today;state.limit=60;render();
   });
   $("previousMonth").addEventListener("click",() => changeMonth(-1));
   $("nextMonth").addEventListener("click",() => changeMonth(1));
-  $("freeOnly").addEventListener("click",() => {state.onlyFree=!state.onlyFree;state.limit=60;render();});
+  $("freeOnly").addEventListener("click",() => {state.onlyFree=!state.onlyFree;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"free_only",filter_type:"free",filter_value:state.onlyFree,active_filter_count:state.onlyFree?1:0,results_count:filtered().length});});
   $("savedOnly").addEventListener("click",() => {state.onlySaved=!state.onlySaved;state.limit=60;render();});
   $("clearFilters").addEventListener("click",() => {
     state.search="";state.neighborhood="";state.styles.clear();state.onlyFree=false;state.onlySaved=false;state.limit=60;
@@ -460,12 +471,17 @@
       return;
     }
     const hit=event.target.closest("[data-event]");
-    if(hit){const e=events.find(item=>item.id===hit.dataset.event);if(e)detail(e);return;}
+    if(hit){const e=events.find(item=>item.id===hit.dataset.event);if(e){const visible=filtered();track("shows_event_open",{interaction:"event_open",component:"event_card",item_id:e.id,item_type:e.category,position:Math.max(1,visible.findIndex(item=>item.id===e.id)+1),view:state.view});detail(e);}return;}
     const day=event.target.closest("[data-day]");
     if(day){state.start=day.dataset.day;state.view="dates";state.limit=60;$("fromDate").value=state.start;render();}
   });
   $("eventDialog").addEventListener("click",async event => {
     if(event.target===$("eventDialog")||event.target.closest("[data-close]")){closeDialog();return;}
+    const outbound=event.target.closest("[data-outbound]");
+    if(outbound){
+      track("shows_outbound_click",{interaction:"outbound_click",component:"event_detail",item_id:outbound.dataset.eventId||"",destination_type:outbound.dataset.outbound});
+      return;
+    }
     const hit=event.target.closest("button");if(!hit)return;
     if(hit.dataset.ics){const e=events.find(x=>x.id===hit.dataset.ics);if(e)download([e],"shows-"+e.id);}
     if(hit.dataset.series){const list=events.filter(x=>x.seriesId===hit.dataset.series);download(list,"shows-series-"+hit.dataset.series);}
@@ -478,8 +494,8 @@
       const url = eventUrl(e);
       const summary = [dateShort.format(new Date(e.startsAt)), clock(e), e.venue].filter(Boolean).join(" · ");
       try {
-        if (navigator.share) await navigator.share({title: e.title, text: summary, url});
-        else { await navigator.clipboard.writeText([e.title, summary, url].join("\n")); hit.textContent = "✓ Event details copied"; }
+        if (navigator.share) { await navigator.share({title: e.title, text: summary, url}); track("share",{interaction:"share",component:"event_detail",item_id:e.id,share_method:"native"}); }
+        else { await navigator.clipboard.writeText([e.title, summary, url].join("\n")); hit.textContent = "✓ Event details copied"; track("share",{interaction:"share",component:"event_detail",item_id:e.id,share_method:"clipboard"}); }
       } catch (error) {
         if (error && error.name === "AbortError") return;
         hit.textContent = "Copy this URL: " + url;
