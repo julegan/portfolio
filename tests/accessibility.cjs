@@ -79,6 +79,11 @@ async function showsViews(browser,viewport){
   errors.push(...await audit(page,"SHOWS date-first "+viewport.width));
   // Venue-calendar artwork must render, not silently become "No flyer available".
   // The Gilla Band flyer is explicitly attributed to Mississippi Studios.
+  // Mobile now intentionally hides advanced filters until requested.
+  if (viewport.width <= 680) {
+    await page.locator("#filterToggle").click();
+    assert.equal(await page.locator("#filterPanel").isVisible(),true,"Mobile filter panel opens before interacting with advanced controls");
+  }
   await page.locator("#fromDate").fill("2026-10-30");
   await page.locator("#search").fill("Gilla Band");
   assert(await page.locator(".preview-event").count()>0,"Music from venue calendar appears in feed");
