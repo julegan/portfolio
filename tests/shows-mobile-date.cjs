@@ -14,6 +14,13 @@ const origin="http://127.0.0.1:4173";
    page.on("pageerror",e=>errors.push(e.message));
    const response=await page.goto(origin+"/projects/shows/",{waitUntil:"domcontentloaded"});
    assert.equal(response.status(),200,"SHOWS production calendar loads");
+   assert.equal(await page.locator("#filterToggle").isVisible(),true,"Mobile filter button is immediately visible");
+   assert.equal(await page.locator("#filterPanel").isVisible(),false,"Heavy filters start collapsed on mobile");
+   const firstEventTop=await page.locator(".preview-event").first().evaluate(el=>el.getBoundingClientRect().top);
+   assert(firstEventTop<844,"At least part of the first event reaches the initial mobile viewport");
+   await page.locator("#filterToggle").click();
+   assert.equal(await page.locator("#filterPanel").isVisible(),true,"Filter controls open on demand");
+   assert.equal(await page.locator("#filterToggle").getAttribute("aria-expanded"),"true");
    const measurements=await page.evaluate(()=>{
     const input=document.querySelector("#fromDate");
     const label=document.querySelector("#fromDateLabel");
