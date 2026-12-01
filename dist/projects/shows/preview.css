@@ -241,8 +241,9 @@ body:not([data-preview]) .preview-shell{padding-top:0}
 
 
 /* Mobile browse-first filter disclosure. Desktop keeps the full filtering workspace visible. */
-.preview-search-primary{display:grid;gap:7px;font-size:12px;font-weight:700;color:#334537;padding:5px 0 12px}
-.preview-search-primary input{width:100%;min-height:44px;border:1px solid #929e93;background:#fff;color:var(--ink);border-radius:4px;padding:11px;max-width:100%}
+.preview-search-primary{display:grid;gap:7px;font-size:12px;font-weight:700;color:var(--sub);padding:5px 0 12px}
+.preview-search-primary input{width:100%;min-height:44px;border:1px solid var(--control-border);background:var(--paper);color:var(--ink);border-radius:4px;padding:11px;max-width:100%}
+.preview-search-primary input::placeholder{color:#aaa8a6;opacity:1}
 .preview-filter-toolbar{display:none}
 .preview-filter-panel{display:block}
 .preview-active-filters{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
