@@ -610,5 +610,172 @@
         ]
       ]
     ]
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "portland",
+    "city": "Portland, Oregon, USA",
+    "zone": "America/Los_Angeles",
+    "id": "mestizo-pdx",
+    "name": "Mestizo",
+    "type": "Latin American restaurant",
+    "food": "Tacos, pozole and rice bowls",
+    "address": "2910 SE Division Street, Portland, OR 97202",
+    "classification": "dedicated",
+    "evidence": "The restaurant explicitly describes its entire kitchen and menu as gluten-free and soy-free. It also lists beer; check beverages separately.",
+    "source": "https://mestizopdx.com/faq",
+    "menu": "https://mestizopdx.com/food-menu",
+    "hoursSource": "https://mestizopdx.com/",
+    "hours": [
+      [
+        [
+          720,
+          900
+        ],
+        [
+          960,
+          1260
+        ]
+      ],
+      [],
+      [
+        [
+          720,
+          900
+        ],
+        [
+          960,
+          1260
+        ]
+      ],
+      [
+        [
+          720,
+          900
+        ],
+        [
+          960,
+          1260
+        ]
+      ],
+      [
+        [
+          720,
+          900
+        ],
+        [
+          960,
+          1260
+        ]
+      ],
+      [
+        [
+          720,
+          900
+        ],
+        [
+          960,
+          1260
+        ]
+      ],
+      [
+        [
+          720,
+          900
+        ],
+        [
+          960,
+          1260
+        ]
+      ]
+    ],
+    "serviceNote": "Last seating 8:30 pm fall/winter; 8:45 pm spring/summer."
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "portland",
+    "city": "Portland, Oregon, USA",
+    "zone": "America/Los_Angeles",
+    "id": "petunias-pdx",
+    "name": "Petunia’s Pies & Pastries",
+    "type": "Bakery & café",
+    "food": "Doughnuts, pies, pizza and plant-based burgers",
+    "address": "610 SW 12th Avenue, Portland, OR 97205",
+    "classification": "dedicated",
+    "evidence": "The bakery describes itself as entirely gluten-free and vegan and its café menu as handmade and 100% gluten-free.",
+    "source": "https://petuniaspiesandpastries.com/about-us/",
+    "menu": "https://petuniaspiesandpastries.com/get-your-fix/bakery-menu/",
+    "hoursSource": "https://petuniaspiesandpastries.com/contact/",
+    "hours": null,
+    "serviceNote": "Current store hours could not be extracted from the official contact page."
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "denver",
+    "city": "Denver, Colorado, USA",
+    "zone": "America/Denver",
+    "id": "just-be-lohi",
+    "name": "Just BE Kitchen — LoHi",
+    "type": "Fast casual",
+    "food": "Breakfast quesadillas, burgers and bowls",
+    "address": "2364 15th Street, Denver, CO 80202",
+    "classification": "dedicated",
+    "evidence": "The business FAQ explicitly says every item is gluten-free and prepared in a dedicated gluten-free kitchen.",
+    "source": "https://www.justbekitchen.com/faqs",
+    "menu": "https://www.justbekitchen.com/lohi",
+    "hoursSource": "https://www.justbekitchen.com/lohi",
+    "hours": [
+      [
+        [
+          540,
+          1140
+        ]
+      ],
+      [
+        [
+          540,
+          1140
+        ]
+      ],
+      [
+        [
+          540,
+          1140
+        ]
+      ],
+      [
+        [
+          540,
+          1140
+        ]
+      ],
+      [
+        [
+          540,
+          1140
+        ]
+      ],
+      [
+        [
+          540,
+          1140
+        ]
+      ],
+      [
+        [
+          480,
+          1140
+        ]
+      ]
+    ]
   }
 ]
