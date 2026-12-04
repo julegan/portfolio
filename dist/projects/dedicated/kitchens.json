@@ -1,0 +1,244 @@
+[
+  {
+    "city": "Portland, Oregon, USA",
+    "zone": "America/Los_Angeles",
+    "checked": "2026-12-03",
+    "status": "listed",
+    "id": "new-cascadia",
+    "name": "New Cascadia Traditional",
+    "type": "Bakery & café",
+    "food": "Bagels, pastries, breakfast and pizza",
+    "address": "2502 SE Division Street, Portland, OR 97202",
+    "coordinates": [
+      45.5046,
+      -122.6401
+    ],
+    "coordinateSource": "https://en.wikipedia.org/wiki/New_Cascadia_Traditional",
+    "classification": "dedicated",
+    "evidence": "The bakery identifies its production facility as dedicated gluten-free.",
+    "source": "https://newcascadiatraditional.com/",
+    "menu": "https://newcascadiatraditional.com/",
+    "hoursSource": "https://newcascadiatraditional.com/",
+    "hours": [
+      [
+        [
+          480,
+          840
+        ]
+      ],
+      [
+        [
+          480,
+          840
+        ]
+      ],
+      [
+        [
+          480,
+          840
+        ]
+      ],
+      [
+        [
+          480,
+          840
+        ]
+      ],
+      [
+        [
+          480,
+          1200
+        ]
+      ],
+      [
+        [
+          480,
+          1200
+        ]
+      ],
+      [
+        [
+          480,
+          1200
+        ]
+      ]
+    ]
+  },
+  {
+    "city": "Portland, Oregon, USA",
+    "zone": "America/Los_Angeles",
+    "checked": "2026-12-03",
+    "status": "listed",
+    "id": "ground-breaker",
+    "name": "Salvi PDX at Ground Breaker",
+    "type": "Salvadoran gastropub",
+    "food": "Pupusas and chicken nachos",
+    "address": "2030 SE 7th Ave, Portland, OR 97214",
+    "coordinates": [
+      45.508,
+      -122.659
+    ],
+    "coordinateSource": "https://untappd.com/GroundBreakerBrewing/photos",
+    "classification": "dedicated",
+    "evidence": "Ground Breaker describes the brewery and gastropub as dedicated gluten-free; Salvi supplies the gluten-free food.",
+    "source": "https://groundbreakerbrewing.com/faq-gluten-free-beer",
+    "menu": "https://www.salvipdx.com/",
+    "hoursSource": "https://www.salvipdx.com/contact-us",
+    "hours": [
+      [
+        [
+          840,
+          1200
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          840,
+          1200
+        ]
+      ],
+      [
+        [
+          840,
+          1200
+        ]
+      ],
+      [
+        [
+          840,
+          1230
+        ]
+      ],
+      [
+        [
+          840,
+          1230
+        ]
+      ]
+    ]
+  },
+  {
+    "city": "Portland, Oregon, USA",
+    "zone": "America/Los_Angeles",
+    "checked": "2026-12-03",
+    "status": "listed",
+    "id": "gem",
+    "name": "Gluten Free Gem",
+    "type": "Bakery & café",
+    "food": "Quiche, pastries, cinnamon rolls and coffee",
+    "address": "140 NE Broadway St, Portland, OR 97232",
+    "coordinates": null,
+    "classification": "dedicated",
+    "evidence": "The bakery says it does not process gluten-containing ingredients.",
+    "source": "https://www.glutenfreegem.com/faq",
+    "menu": "https://www.glutenfreegem.com/menu",
+    "hoursSource": "https://www.glutenfreegem.com/faq",
+    "hours": [
+      [
+        [
+          480,
+          960
+        ]
+      ],
+      [
+        [
+          480,
+          960
+        ]
+      ],
+      [
+        [
+          480,
+          960
+        ]
+      ],
+      [
+        [
+          480,
+          960
+        ]
+      ],
+      [
+        [
+          480,
+          960
+        ]
+      ],
+      [
+        [
+          480,
+          960
+        ]
+      ],
+      [
+        [
+          480,
+          960
+        ]
+      ]
+    ]
+  },
+  {
+    "city": "Portland, Oregon, USA",
+    "zone": "America/Los_Angeles",
+    "checked": "2026-12-03",
+    "status": "listed",
+    "id": "laughing-planet-belmont",
+    "name": "Laughing Planet — Belmont",
+    "type": "Bowls & casual dining",
+    "food": "Rice bowls, salads, soups and burritos",
+    "address": "3320 SE Belmont Street, Portland, OR 97214",
+    "coordinates": null,
+    "classification": "labeled",
+    "evidence": "The chain publishes a made-without-gluten menu symbol and gluten-free tortilla substitutions. Location-specific cross-contact controls are unconfirmed.",
+    "source": "https://laughingplanet.com/menu/",
+    "menu": "https://laughingplanet.com/menu/",
+    "hoursSource": "https://laughingplanet.com/locations/",
+    "hours": [
+      [
+        [
+          630,
+          1200
+        ]
+      ],
+      [
+        [
+          630,
+          1200
+        ]
+      ],
+      [
+        [
+          630,
+          1200
+        ]
+      ],
+      [
+        [
+          630,
+          1200
+        ]
+      ],
+      [
+        [
+          630,
+          1200
+        ]
+      ],
+      [
+        [
+          630,
+          1200
+        ]
+      ],
+      [
+        [
+          630,
+          1200
+        ]
+      ]
+    ]
+  }
+]

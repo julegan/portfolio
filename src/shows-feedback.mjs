@@ -1,5 +1,6 @@
 // Static event previews, account-free feedback and route-scoped draping assets.
 import { isDrapingPath, drapingAsset } from './draping-headers.mjs';
+import {isDedicatedPath, dedicatedAsset} from './dedicated-headers.mjs';
 import {serveEventPreview} from './shows-share.mjs';
 const categories = {
   idea: "Idea",
@@ -31,6 +32,7 @@ function quote(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (isDedicatedPath(url.pathname)) return dedicatedAsset(request, env);
     if (isDrapingPath(url.pathname)) return drapingAsset(request, env);
     // Only the exact SHOWS page route runs Worker-first for event previews.
     if (url.pathname === "/projects/shows/") {

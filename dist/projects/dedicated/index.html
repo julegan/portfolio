@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find nearby dedicated gluten-free kitchens and clearly labeled menus. Early evidence-based prototype.">
+<link rel="canonical" href="https://julieowens.me/projects/dedicated/">
+<meta name="theme-color" content="#171717"><title>DEDICATED — Gluten-free food nearby</title>
+<link rel="stylesheet" href="/assets/analytics-consent.css">
+<script src="/assets/analytics-consent.js" defer></script>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
+<body><a class="skip" href="#main">Skip to food</a><header><a href="/projects/">← Projects</a><span>Early prototype</span></header>
+<main id="main"><h1>DEDICATED<span>.</span></h1><p class="intro">Gluten-free food near you, right now.</p>
+<section aria-label="Find food"><button id="locate" class="primary" type="button">Find food near me</button>
+<form id="search"><label for="place">Or search a city or place</label><div class="search-row"><input id="place" type="search" autocomplete="off" maxlength="120" placeholder="City, region or restaurant"><button>Search</button></div></form>
+<div class="filters"><label><input id="open" type="checkbox" checked> Open now (published hours)</label><label><input id="dedicated" type="checkbox"> Dedicated only</label></div>
+<p id="context" role="status" aria-live="polite">Choose a location to begin.</p>
+<p class="notice">Small source-checked starter directory, not live worldwide coverage. Published hours may differ today. Confirm cross-contact precautions with the kitchen.</p>
+</section><section aria-labelledby="results-title"><h2 id="results-title">Food nearby</h2><div id="results"></div><a id="external" hidden>Search Google Maps for more options (not verified)</a></section>
+<noscript>Enable JavaScript to search the starter directory. <a href="https://www.google.com/maps/search/?api=1&amp;query=gluten%20free%20restaurants">Search Google Maps</a>.</noscript>
+</main><footer>Kitchen information is based on published sources, not a safety guarantee. No location history is stored by DEDICATED. Google Analytics measures visits by default; <a href="https://tools.google.com/dlpage/gaoptout">opt out</a>.</footer></body></html>
