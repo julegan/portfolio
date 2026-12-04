@@ -9,16 +9,12 @@
     "type": "Bakery & café",
     "food": "Bagels, pastries, breakfast and pizza",
     "address": "2502 SE Division Street, Portland, OR 97202",
-    "coordinates": [
-      45.5046,
-      -122.6401
-    ],
-    "coordinateSource": "https://en.wikipedia.org/wiki/New_Cascadia_Traditional",
+    "coordinates": null,
     "classification": "dedicated",
     "evidence": "The bakery identifies its production facility as dedicated gluten-free.",
-    "source": "https://newcascadiatraditional.com/",
-    "menu": "https://newcascadiatraditional.com/",
-    "hoursSource": "https://newcascadiatraditional.com/",
+    "source": "https://newcascadiatraditional.com/pages/faq",
+    "menu": "https://newcascadiatraditional.com/pages/menu",
+    "hoursSource": "https://newcascadiatraditional.com/pages/contact-us",
     "hours": [
       [
         [
@@ -62,7 +58,9 @@
           1200
         ]
       ]
-    ]
+    ],
+    "metro": "portland",
+    "hoursChecked": "2026-12-03"
   },
   {
     "city": "Portland, Oregon, USA",
@@ -74,15 +72,11 @@
     "type": "Salvadoran gastropub",
     "food": "Pupusas and chicken nachos",
     "address": "2030 SE 7th Ave, Portland, OR 97214",
-    "coordinates": [
-      45.508,
-      -122.659
-    ],
-    "coordinateSource": "https://untappd.com/GroundBreakerBrewing/photos",
+    "coordinates": null,
     "classification": "dedicated",
     "evidence": "Ground Breaker describes the brewery and gastropub as dedicated gluten-free; Salvi supplies the gluten-free food.",
     "source": "https://groundbreakerbrewing.com/faq-gluten-free-beer",
-    "menu": "https://www.salvipdx.com/",
+    "menu": "https://www.salvipdx.com/menu",
     "hoursSource": "https://www.salvipdx.com/contact-us",
     "hours": [
       [
@@ -117,7 +111,9 @@
           1230
         ]
       ]
-    ]
+    ],
+    "metro": "portland",
+    "hoursChecked": "2026-12-03"
   },
   {
     "city": "Portland, Oregon, USA",
@@ -131,10 +127,10 @@
     "address": "140 NE Broadway St, Portland, OR 97232",
     "coordinates": null,
     "classification": "dedicated",
-    "evidence": "The bakery says it does not process gluten-containing ingredients.",
-    "source": "https://www.glutenfreegem.com/faq",
-    "menu": "https://www.glutenfreegem.com/menu",
-    "hoursSource": "https://www.glutenfreegem.com/faq",
+    "evidence": "The bakery identifies its production facility at this address as dedicated gluten-free and describes ingredient research and employee training.",
+    "source": "https://www.glutenfreegem.com/home",
+    "menu": "https://www.glutenfreegem.com/home",
+    "hoursSource": "https://www.glutenfreegem.com/home",
     "hours": [
       [
         [
@@ -178,7 +174,9 @@
           960
         ]
       ]
-    ]
+    ],
+    "metro": "portland",
+    "hoursChecked": "2026-12-03"
   },
   {
     "city": "Portland, Oregon, USA",
@@ -237,6 +235,378 @@
         [
           630,
           1200
+        ]
+      ]
+    ],
+    "metro": "portland",
+    "hoursChecked": "2026-12-03"
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "portland",
+    "city": "Portland, Oregon, USA",
+    "zone": "America/Los_Angeles",
+    "id": "schilling-portland",
+    "name": "Schilling Cider House",
+    "type": "Cider house · 21+ only",
+    "food": "Corn dogs and cider",
+    "address": "2800 SE Division Street, Portland, OR",
+    "classification": "dedicated",
+    "evidence": "The Portland location says all food prepared is gluten-free and excludes outside food to limit cross-contact. The venue is 21+; confirm beverage ingredients separately.",
+    "source": "https://schillingcider.com/cider-houses/portland-3/",
+    "menu": "https://schillingcider.com/cider-houses/portland-3/",
+    "hoursSource": "https://schillingcider.com/cider-houses/portland-3/",
+    "hours": [
+      [
+        [
+          780,
+          1200
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          960,
+          1260
+        ]
+      ],
+      [
+        [
+          960,
+          1260
+        ]
+      ],
+      [
+        [
+          960,
+          1320
+        ]
+      ],
+      [
+        [
+          780,
+          1320
+        ]
+      ]
+    ]
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "denver",
+    "city": "Denver, Colorado, USA",
+    "zone": "America/Denver",
+    "id": "rivers-roads-city-park",
+    "name": "Rivers and Roads Coffee — City Park",
+    "type": "Coffee shop",
+    "food": "Coffee and gluten-free café food",
+    "address": "2539 Bruce Randolph Ave, Denver, CO 80205",
+    "classification": "dedicated",
+    "evidence": "The business describes its City Park café as a fully gluten-free facility.",
+    "source": "https://www.riversandroadscoffee.com/",
+    "menu": "https://www.riversandroadscoffee.com/",
+    "hoursSource": "https://www.riversandroadscoffee.com/",
+    "hours": [
+      [
+        [
+          480,
+          900
+        ]
+      ],
+      [
+        [
+          420,
+          900
+        ]
+      ],
+      [
+        [
+          420,
+          900
+        ]
+      ],
+      [
+        [
+          420,
+          900
+        ]
+      ],
+      [
+        [
+          420,
+          900
+        ]
+      ],
+      [
+        [
+          420,
+          900
+        ]
+      ],
+      [
+        [
+          480,
+          900
+        ]
+      ]
+    ]
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "boise",
+    "city": "Meridian, Idaho, USA",
+    "zone": "America/Boise",
+    "id": "wheatless-crumb",
+    "name": "The Wheatless Crumb",
+    "type": "Bakery",
+    "food": "Cinnamon rolls, scones, bread and cookies",
+    "address": "2976 E Overland Rd, Meridian, ID 83642",
+    "classification": "dedicated",
+    "evidence": "The bakery describes a dedicated facility, new equipment and exclusion of gluten-contaminating materials.",
+    "source": "https://thewheatlesscrumb.com/",
+    "menu": "https://thewheatlesscrumb.com/menu?menu=gluten-free-bakery-menu",
+    "hoursSource": "https://thewheatlesscrumb.com/",
+    "hours": [
+      [],
+      [],
+      [],
+      [
+        [
+          420,
+          840
+        ]
+      ],
+      [
+        [
+          420,
+          840
+        ]
+      ],
+      [
+        [
+          420,
+          840
+        ]
+      ],
+      [
+        [
+          420,
+          840
+        ]
+      ]
+    ]
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "bay",
+    "city": "Oakland, California, USA",
+    "zone": "America/Los_Angeles",
+    "id": "mariposa-oakland",
+    "name": "Mariposa Baking Co. — Oakland",
+    "type": "Bakery & café",
+    "food": "Pastries, breads and café meals",
+    "address": "5427 Telegraph Ave, Unit D2, Oakland, CA 94609",
+    "classification": "dedicated",
+    "evidence": "The Oakland café is attached to the company's fully gluten-free production facility.",
+    "source": "https://www.mariposabaking.com/pages/oakland-bakeshop",
+    "menu": "https://www.mariposabaking.com/pages/oakland-bakeshop",
+    "hoursSource": "https://www.mariposabaking.com/pages/oakland-bakeshop",
+    "hours": [
+      [
+        [
+          600,
+          960
+        ]
+      ],
+      [
+        [
+          540,
+          1020
+        ]
+      ],
+      [
+        [
+          540,
+          1020
+        ]
+      ],
+      [
+        [
+          540,
+          1020
+        ]
+      ],
+      [
+        [
+          540,
+          1020
+        ]
+      ],
+      [
+        [
+          540,
+          1080
+        ]
+      ],
+      [
+        [
+          600,
+          1020
+        ]
+      ]
+    ],
+    "exceptions": {
+      "2026-12-24": [
+        [
+          540,
+          1020
+        ]
+      ],
+      "2026-12-25": [],
+      "2026-12-26": [],
+      "2026-12-31": [
+        [
+          540,
+          960
+        ]
+      ],
+      "2027-01-01": []
+    }
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "bay",
+    "city": "San Francisco, California, USA",
+    "zone": "America/Los_Angeles",
+    "id": "kitava-mission",
+    "name": "Kitava — Mission",
+    "type": "Casual restaurant",
+    "food": "Grain bowls, salads and hummus",
+    "address": "2011 Mission Street, San Francisco, CA 94110",
+    "classification": "all-gf-menu",
+    "evidence": "The Mission menu is described as entirely gluten-free. A separate explicit facility-level statement was not located.",
+    "source": "https://www.kitava.com/kitava-mission-district-menus/",
+    "menu": "https://www.kitava.com/kitava-mission-district-menus/",
+    "hoursSource": "https://www.kitava.com/location/kitava-mission-district/",
+    "hours": [
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ]
+    ]
+  },
+  {
+    "checked": "2026-12-03",
+    "hoursChecked": "2026-12-03",
+    "status": "listed",
+    "coordinates": null,
+    "metro": "slc",
+    "city": "Salt Lake City, Utah, USA",
+    "zone": "America/Denver",
+    "id": "zest-slc",
+    "name": "Zest Kitchen & Bar",
+    "type": "Plant-based restaurant",
+    "food": "Curry, pizza, burgers and brunch",
+    "address": "275 S 200 W, Salt Lake City, UT 84101",
+    "classification": "all-gf-menu",
+    "evidence": "The business describes its meals as always gluten-free; the facility-level claim is not independently established.",
+    "source": "https://www.zestslc.com/",
+    "menu": "https://www.zestslc.com/menu",
+    "hoursSource": "https://www.zestslc.com/contact-us",
+    "hours": [
+      [
+        [
+          630,
+          1230
+        ]
+      ],
+      [
+        [
+          990,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1260
+        ]
+      ],
+      [
+        [
+          660,
+          1320
+        ]
+      ],
+      [
+        [
+          630,
+          1320
         ]
       ]
     ]

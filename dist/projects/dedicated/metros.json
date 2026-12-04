@@ -1,0 +1,51 @@
+{
+  "portland": {
+    "center": [
+      45.52,
+      -122.68
+    ],
+    "aliases": [
+      "Portland"
+    ]
+  },
+  "denver": {
+    "center": [
+      39.74,
+      -104.99
+    ],
+    "aliases": [
+      "Denver"
+    ]
+  },
+  "boise": {
+    "center": [
+      43.62,
+      -116.2
+    ],
+    "aliases": [
+      "Boise",
+      "Meridian"
+    ]
+  },
+  "bay": {
+    "center": [
+      37.8,
+      -122.4
+    ],
+    "aliases": [
+      "San Francisco",
+      "Oakland",
+      "Bay Area"
+    ]
+  },
+  "slc": {
+    "center": [
+      40.76,
+      -111.89
+    ],
+    "aliases": [
+      "Salt Lake City",
+      "SLC"
+    ]
+  }
+}
