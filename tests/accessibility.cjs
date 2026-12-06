@@ -42,6 +42,19 @@ async function showsViews(browser,viewport){
   assert.equal(await page.locator("#searchPanel").isVisible(),false,"Search opens on demand");
   assert(await page.locator(".preview-event").first().evaluate(el=>el.getBoundingClientRect().top < innerHeight),
     "A bill is visible before scrolling");
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 2));
+  assert(await page.locator(".handbill-masthead").evaluate(header => {
+    const bounds = header.getBoundingClientRect();
+    return window.scrollY > innerHeight && Math.abs(bounds.top) <= 1 && bounds.bottom < innerHeight;
+  }), "The masthead stays in view after scrolling the listings");
+  await page.locator("#searchToggle").click();
+  assert(await page.locator("#search").evaluate(input => {
+    const header = document.querySelector(".handbill-masthead").getBoundingClientRect();
+    const field = input.getBoundingClientRect();
+    return input === document.activeElement && field.top >= header.bottom && field.bottom <= innerHeight;
+  }), "Search opens in view below the sticky masthead");
+  await page.locator("#searchToggle").click();
+  await page.evaluate(() => window.scrollTo(0, 0));
   await assertFavicon(page,"SHOWS");
   if(isPortfolio){
     // A new reviewed events.js must result in a new static script URL.
