@@ -269,7 +269,9 @@
   }
   function approvedPlaceArt(event) {
     const a = event.artwork;
-    return !!(a && /^https:\/\/[^<>"'\s]+$/i.test(a.url || "") &&
+    if (!a) return false;
+    const localFlyer = a.usageApproved === true && /^\.\/flyers\/[a-z0-9-]+\.png$/.test(a.url);
+    return !!((localFlyer || /^https:\/\/[^<>"'\s]+$/i.test(a.url || "")) &&
       /^https:\/\//i.test(a.sourceUrl || "") &&
       (a.origin==="official-event-page" || a.origin==="official-venue-calendar" || a.usageApproved === true) &&
       a.usageApproved!==false);
