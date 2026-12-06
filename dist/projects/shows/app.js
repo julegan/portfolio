@@ -5,6 +5,13 @@
   const records = window.SHOWS_EVENTS || [];
   const events = (program ? program.prepare(records) : records).slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   const $ = (id) => document.getElementById(id);
+  // Keep focused controls and venue jumps below the header as its rows wrap.
+  if (window.ResizeObserver) {
+    const masthead = document.querySelector(".handbill-masthead");
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--masthead-height", masthead.offsetHeight + "px");
+    }).observe(masthead);
+  }
   const dateLong = new Intl.DateTimeFormat("en-US", {timeZone: zone, weekday: "long", month: "long", day: "numeric"});
   const dateShort = new Intl.DateTimeFormat("en-US", {timeZone: zone, month: "short", day: "numeric"});
   const dateDisplayFormat = new Intl.DateTimeFormat("en-US", {timeZone: "UTC", month: "short", day: "numeric", year: "numeric"});
@@ -590,13 +597,19 @@
     filterPanelOpen=!filterPanelOpen;
     renderFilterDisclosure();
     track("shows_filter_open",{interaction:"filter_open",component:"filter_panel",value:filterPanelOpen?"open":"closed",active_filter_count:activeFilterLabels().length});
-    if(filterPanelOpen) $("filterPanel").querySelector("input,select,button")?.focus();
+    if (filterPanelOpen) {
+      $("filterPanel").scrollIntoView({block:"nearest"});
+      $("filterPanel").querySelector("input,select,button")?.focus();
+    }
   });
   $("searchToggle").addEventListener("click",()=>{
     searchOpen = !searchOpen;
     $("searchPanel").hidden = !searchOpen;
     $("searchToggle").setAttribute("aria-expanded",String(searchOpen));
-    if (searchOpen) $("search").focus();
+    if (searchOpen) {
+      $("searchPanel").scrollIntoView({block:"nearest"});
+      $("search").focus();
+    }
   });
   $("results").addEventListener("change", event => {
     if (event.target.id !== "venueJump" || !event.target.value) return;
@@ -616,6 +629,7 @@
       history.replaceState(null,"",url.pathname+url.search);
     }
     state.view=el.dataset.view;state.limit=60;render();
+    if (window.scrollY > 0) window.scrollTo(0, 0);
     track("shows_view_change",{interaction:"view_change",component:"browse_tabs",view:state.view,results_count:filtered().length});
   });
   let searchTimer;
