@@ -5,52 +5,39 @@
   <script src="/assets/analytics-consent.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#151517">
-  <meta name="description" content="Portland's music-first calendar for punk, metal, goth, hardcore, independent art, zines and unusual markets.">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Portland’s calendar for live music, independent art, zines and DIY culture.">
   <title>SHOWS — Portland music and independent culture</title>
 <link rel="canonical" href="https://julieowens.me/projects/shows/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://julieowens.me/projects/shows/">
 <meta property="og:title" content="SHOWS — Portland music and independent culture">
-<meta property="og:description" content="Portland's music-first calendar for punk, metal, goth, hardcore, independent art, zines and unusual markets.">
+<meta property="og:description" content="Portland’s calendar for live music, independent art, zines and DIY culture.">
 <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261024a">
-  <link rel="stylesheet" href="./preview.css?v=20261201-mobile-filters">
-  <link rel="stylesheet" href="./theme.css?v=20261116-event-scroll">
+  <link rel="stylesheet" href="./preview.css?v=20261206-handbill">
+  <link rel="stylesheet" href="./theme.css?v=20261206-handbill">
+  <link rel="stylesheet" href="./handbill.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to events</a>
-  <header class="masthead">
-    <div class="frame nav">
-      <a class="logo" href="./" aria-label="SHOWS home">SHOWS<span aria-hidden="true">.</span></a>
-      <span class="nav-location">PORTLAND, OREGON</span>
-      <a href="/projects/" class="nav-about">All projects ↗</a>
-    </div>
-
-  </header>
   <main class="frame preview-shell" id="main" tabindex="-1">
-    <section class="preview-intro shows-intro" aria-labelledby="previewTitle">
-      <div>
-        <p class="shows-intro-label">Portland / Oregon</p>
-        <h1 id="previewTitle">Upcoming in Portland</h1>
-      </div>
-      <p class="shows-intro-description">Punk, metal, goth, hardcore and other live music. Independent art, zines, DIY and unusual markets.</p>
-    </section>
-    <div class="preview-navigation" role="group" aria-label="Browse events">
-      <button class="preview-tab" type="button" data-view="dates" aria-pressed="true">By date</button>
-      <button class="preview-tab" type="button" data-view="places" aria-pressed="false">Places</button>
-      <button class="preview-tab" type="button" data-view="month" aria-pressed="false">Month</button>
-    </div>
-    <label class="preview-search preview-search-primary" for="search">Search events or venues
-      <input type="search" id="search" autocomplete="off" placeholder="Band, venue, style, artist…"></label>
-    <div class="preview-filter-toolbar">
-      <button type="button" id="filterToggle" class="preview-filter-toggle" aria-expanded="false" aria-controls="filterPanel">
-        Filters <span id="filterToggleCount" aria-hidden="true"></span>
-      </button>
-      <div class="preview-active-filters" id="activeFilters" aria-live="polite"></div>
-    </div>
-    <div id="filterPanel" class="preview-filter-panel">
+    <header class="handbill-masthead">
+      <div class="masthead-line"><span>Portland, Oregon</span><span>Music, art &amp; independent culture</span></div>
+      <h1><a href="./" aria-label="SHOWS home">SHOWS<span aria-hidden="true">.</span></a></h1>
+      <nav class="handbill-nav" aria-label="Browse events">
+        <button type="button" data-view="dates" aria-pressed="true">By date</button>
+        <button type="button" data-view="places" aria-pressed="false">Places</button>
+        <button type="button" data-view="month" aria-pressed="false">Month</button>
+        <button type="button" id="searchToggle" aria-expanded="false" aria-controls="searchPanel">Search</button>
+        <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">Filters<span id="filterToggleCount"></span></button>
+      </nav>
+    </header>
+    <label class="preview-search preview-search-primary" id="searchPanel" for="search" hidden>Search events or venues
+      <input type="search" id="search" autocomplete="off" placeholder="Band, venue, genre, artist…"></label>
+    <div class="preview-active-filters" id="activeFilters" aria-live="polite"></div>
+    <div id="filterPanel" hidden class="preview-filter-panel">
       <section class="preview-filters" aria-label="Find events">
         <label class="preview-date" for="fromDate" id="fromDateLabel">From date
           <span class="preview-date-field"><span class="preview-date-display" id="fromDateDisplay" aria-hidden="true">Select date</span><input type="date" id="fromDate"></span></label>
@@ -93,7 +80,7 @@
       <p>Dates and times reflect published organizer details and can change. Open the source listing to confirm before attending. Times use Portland's Pacific Time zone; unknown start or end times are identified in calendar exports. There are no accounts. Google Analytics measures visits by default unless a supported browser privacy signal or earlier refusal disables it; saved events stay in this browser and are not sent through custom analytics events.</p>
     </section>
   </main>
-  <footer class="footer"><div class="frame footer-inner"><span>SHOWS / PORTLAND</span><span>Curated discovery. Original organizers first.</span><a href="https://github.com/julegan/shows" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></footer>
+  <footer class="footer"><div class="frame footer-inner"><a href="/projects/">← All projects</a><span>Curated discovery. Original organizers first.</span><a href="https://github.com/julegan/shows" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></footer>
   <dialog id="feedbackDialog" class="shows-feedback-dialog" aria-labelledby="feedbackTitle">
     <div class="shows-feedback-dialog-head">
       <h2 id="feedbackTitle">Send SHOWS feedback</h2>
@@ -120,9 +107,10 @@
     <button id="feedbackDone" type="button" hidden>Done</button>
   </dialog>
   <dialog id="eventDialog" class="preview-dialog" aria-labelledby="dialogTitle"><div id="dialogContent"></div></dialog>
+  <script src="./program.js"></script>
   <script src="./places.js?v=3979cf0171c4"></script>
   <script src="./events.js?v=af5254f203e1"></script>
-  <script src="./app.js?v=20261201-mobile-filters"></script>
+  <script src="./app.js?v=20261206-handbill"></script>
   <script src="./feedback.js?v=20261104-turnstile"></script>
 </body>
 </html>

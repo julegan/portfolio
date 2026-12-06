@@ -1,5 +1,7 @@
 // Server-rendered sharing metadata for already-published SHOWS event records.
 // Link crawlers cannot see URL fragments or JavaScript-only metadata.
+import program from "../dist/projects/shows/program.js";
+
 const PATH = "/projects/shows/";
 const CARD = "https://julieowens.me/projects/shows/share-card.png";
 const CANONICAL = "https://julieowens.me" + PATH;
@@ -83,6 +85,8 @@ export function addEventMetadata(html, metadata) {
     '<meta name="twitter:image" content="' + img + '">'
   ].join("\n  ");
   return html
+    .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "")
+    .replace(/<meta\b[^>]*\b(?:property|name)=["'](?:og:(?:type|site_name|title|description|url|image(?::alt)?)|twitter:(?:card|title|description|image))["'][^>]*>/gi, "")
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/<meta name="description" content="[^"]*">/i,
       '<meta name="description" content="' + description + '">')
@@ -100,8 +104,9 @@ export async function serveEventPreview(request, env) {
   try {
     const snapshot = await env.ASSETS.fetch(new Request(new URL(PATH + "events.js", request.url)));
     if (!snapshot.ok) return page;
-    const events = parsePublishedSnapshot(await snapshot.text());
-    const record = events.find(e => e && e.id === id);
+    const events = program.prepare(parsePublishedSnapshot(await snapshot.text()));
+    const destination = program.resolveId(id, events);
+    const record = events.find(e => e && e.id === destination);
     const info = eventMetadata(record);
     if (!info) return page;
 
