@@ -67,7 +67,6 @@
   }
   function ymd(e) { return ymdDate(new Date(e.startsAt)); }
   function esc(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  function displayCategory(e) { return e.category === "Unclassified" ? "Type unconfirmed" : e.category; }
   function isRoutineFarmersMarket(e) {
     if (e.category !== "Markets") return false;
     const sample = [e.title, e.subtitle, ...(e.tags || [])].join(" ").toLowerCase();
@@ -147,10 +146,10 @@
     return e.startTimeKind === "doors" ? "Doors" : e.startTimeKind === "show" ? "Show" : "Listed time";
   }
   function art(e, detail) {
-    const image = approvedPlaceArt(e);
-    if (!image && !detail) return "";
-    const content = image ? '<img alt="" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin" src="' + esc(e.artwork.url) + '">' : '<span>No flyer available</span>';
-    return '<span aria-hidden="true" class="' + (detail ? "preview-detail-art" : "preview-art") + '">' + content + '</span>';
+    if (!approvedPlaceArt(e)) return "";
+    return '<span aria-hidden="true" class="' + (detail ? "preview-detail-art" : "preview-art") + '">' +
+      '<img alt="" loading="' + (detail ? "eager" : "lazy") + '" decoding="async" referrerpolicy="strict-origin-when-cross-origin" src="' +
+      esc(e.artwork.url) + '"></span>';
   }
   function card(e) {
     const price = /\$|^free\b|^donation/i.test(e.price || "") ? e.price : "";
@@ -176,6 +175,14 @@
       '<span class="feature-copy"><strong>'+esc(edition.artist)+'</strong><b>'+esc(edition.bill)+'</b>'+
       '<span class="feature-facts">'+esc(e.venue)+' · '+esc(clock(e))+' · '+esc(e.age)+'</span>'+
       '<span class="feature-story">'+esc(e.description)+'</span><span class="feature-link">Event details →</span></span></button>';
+  }
+  function emptyListings(title) {
+    if (state.onlySaved) {
+      return '<div class="preview-empty"><h3>'+(saved.size ? "No saved events in this view." : "No saved events yet.")+'</h3><p>'+
+        (saved.size ? "Try another date or change your filters." : "Open a listing and choose Save to keep it on this device.")+
+        '</p><button type="button" data-leave-saved>Browse listings</button></div>';
+    }
+    return '<div class="preview-empty"><h3>'+title+'</h3><p>Try another date or change your search and filters.</p></div>';
   }
   function renderDates(items) {
     const visible = items.slice(0, state.limit);
@@ -204,7 +211,7 @@
         rows.join("")+'</div></section>';
       feature = "";
     }
-    return html || '<div class="preview-empty"><h3>No listings found.</h3><p>Try a different start date or clear search and filters. Music coverage is still growing.</p></div>';
+    return html || emptyListings("No listings found.");
   }
   function mapLink(address) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address); }
 
@@ -283,7 +290,7 @@
     const all = placeGroups(items);
     const places = venueKey ? all.filter(place => place.key === venueKey) : all;
     const back = '<a class="all-places" href="?view=places'+(state.start===today ? '' : '&amp;date='+esc(state.start))+'">← All places</a>';
-    if (!places.length) return (venueKey ? back : '')+'<div class="preview-empty"><h3>No places found.</h3><p>Try another start date or clear filters.</p></div>';
+    if (!places.length) return (venueKey ? back : '')+emptyListings("No places found.");
     const index = venueKey ? back : '<div class="venue-index"><h2>Places</h2><label>Jump to a venue <select id="venueJump"><option value="">Choose a venue</option>'+
       places.map(place => '<option value="place-heading-'+esc(place.key)+'">'+esc(place.name)+'</option>').join("")+
       '</select></label></div>';
@@ -367,7 +374,7 @@
       items.length + " matching event listing" + (items.length === 1 ? "" : "s") +
       (state.view === "month" ? " in "+monthLabel : " from "+state.start+" onward · ordered by date");
     $("results").innerHTML = state.view === "dates" ? renderDates(items) :
-      state.view === "places" ? renderPlaces(items) : renderMonth(items);
+      state.view === "places" ? renderPlaces(items) : (state.onlySaved && !items.length ? emptyListings("") : "") + renderMonth(items);
     $("showMore").hidden = state.view !== "dates" || items.length <= state.limit;
     $("showMore").textContent = "Show more events (" + Math.min(60, items.length - state.limit) + " next) ↓";
     $("exportVisible").disabled = !items.length;
@@ -459,40 +466,84 @@
     window.scrollTo(0, scrollY);
     document.documentElement.classList.remove("shows-event-modal-open");
   }
+  const externalArrow = '<svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  function externalLink(url, label) {
+    return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+" "+externalArrow+"</a>";
+  }
   function detail(e, opener = null) {
     eventOpener = opener;
     const dlg = $("eventDialog");
-    const sources = e.sources && e.sources.length ? e.sources : [{name:e.source||"Event source",url:e.url}];
-    const links = sources.filter(s => /^https:\/\//.test(s.url || "")).map(s =>
-      '<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.name || "Source")+' ↗</a>').join(" · ");
-    const artwork = e.artwork && e.artwork.sourceUrl && /^https:\/\//.test(e.artwork.sourceUrl) ?
-      '<p class="preview-info">Artwork attribution: <a target="_blank" rel="noopener noreferrer" href="'+esc(e.artwork.sourceUrl)+'">'+
-      esc(e.artwork.credit||"original event source")+'</a></p>' : "";
-    $("dialogContent").innerHTML =
-      '<div class="detail-wrap"><div class="dialog-top"><span class="detail-tag">'+esc(displayCategory(e))+' · '+esc(e.neighborhood||"Portland")+
-      '</span><button type="button" class="dialog-close" data-close aria-label="Close event">×</button></div>'+
-      '<h2 id="dialogTitle">'+esc(e.title)+'</h2><p class="detail-sub">'+esc(e.subtitle || "")+
-      '</p><div class="detail-info"><div><strong>When</strong><span>'+esc(dateLong.format(new Date(e.startsAt)))+'<br>'+esc(clock(e))+
-      (e.doorsAt && e.startTimeKind === "show" ? '<br>Doors '+esc(timeFormat.format(new Date(e.doorsAt))) : '')+
-      (e.endsAt?' – '+esc(timeFormat.format(new Date(e.endsAt))):' · end time unconfirmed')+
-      '</span></div><div><strong>Where</strong><span>'+esc(e.venue)+'<br>'+esc(e.address||"Address not confirmed")+
-      (e.address ? ' · <a href="'+esc(mapLink(e.address))+'" target="_blank" rel="noopener noreferrer">Directions ↗</a>' : '')+
-      '</span></div><div><strong>Cost</strong><span>'+esc(e.price||"Unconfirmed")+
-      '</span></div><div><strong>Ages</strong><span>'+esc(e.age||"Unconfirmed")+
-      '</span></div></div>'+
-      (e.accessibility?'<p class="preview-info"><strong>Access:</strong> '+esc(e.accessibility)+'</p>':"")+
-      '<div class="detail-actions"><a class="primary" data-outbound="official_listing" data-event-id="'+esc(e.id)+'" target="_blank" rel="noopener noreferrer" href="'+esc(e.url)+'">Official listing ↗</a></div>'+
-      art(e,true)+(approvedPlaceArt(e)?'<a class="full-flyer" href="'+esc(e.artwork.url)+'" target="_blank" rel="noopener noreferrer">Open full artwork ↗</a>':"")+'<p class="detail-description">'+esc(e.description||"")+'</p>'+
-      '<div class="detail-actions"><a target="_blank" rel="noopener noreferrer" href="'+esc(googleLink(e))+'">+ Google Calendar ↗</a>'+
-      '<button type="button" data-ics="'+esc(e.id)+'">↓ Apple / Outlook (.ics)</button>'+
-      '<button type="button" data-save="'+esc(e.id)+'">'+(saved.has(e.id)?"★ Saved — remove":"☆ Save for later")+'</button>'+
-      (e.seriesId?'<button type="button" data-series="'+esc(e.seriesId)+'">↓ Add series dates (.ics)</button>':"")+
-      '<button type="button" data-share="'+esc(e.id)+'">↗ Share event</button>'+
-      (window.SHOWS_FEEDBACK_READY ? '<button type="button" data-report="'+esc(e.id)+'">Report listing issue</button>' : "")+'</div>'+
-      (e.startTimeKind==="date-only" ? '<p class="detail-footnote">Date confirmed; start time not published. Calendar exports use a clearly labeled all-day placeholder.</p>' : !e.endsAt ? '<p class="detail-footnote">End time unconfirmed; exports use an editable one-hour placeholder.</p>' : "")+
-      '<div class="detail-sources">'+(links?'<p class="preview-info"><strong>Sources:</strong> '+links+'</p>':"")+
-      (e.sourceCheckedAt?'<p class="preview-info">Source checked '+esc(e.sourceCheckedAt)+'. Verify details before attending.</p>':"")+
-      artwork+'</div></div>';
+    const sources = e.sources?.length ? e.sources : [{name:e.source || "Event source", url:e.url}];
+    const links = sources.filter(source => /^https:\/\//.test(source.url || "")).map(source =>
+      externalLink(source.url, source.name || "Source")).join(" · ");
+    const flyer = art(e,true);
+    const credit = /^https:\/\//.test(e.artwork?.sourceUrl || "") ?
+      '<p>Artwork attribution · ' + externalLink(e.artwork.sourceUrl, e.artwork.credit || "Original event source") +
+      (flyer ? " · " + externalLink(e.artwork.url, "Original image") : "") + '</p>' : "";
+    const date = dateLong.format(new Date(e.startsAt)) + ", " + ymd(e).slice(0,4);
+    const timing = [];
+    if (e.doorsAt && e.startTimeKind === "show") timing.push("Doors " + timeFormat.format(new Date(e.doorsAt)));
+    timing.push(clock(e));
+    if (e.endsAt) timing.push("Ends " + timeFormat.format(new Date(e.endsAt)));
+    const importedSubtitle = /^Source-discovered/i.test(e.subtitle || "");
+    const movedSubtitle = e.movedFrom && e.subtitle === "Moved to " + e.venue;
+    const importedDescription = /^Automatically discovered/i.test(e.description || "");
+    const known = value => value && !/^(?:not published|unconfirmed|see organizer for current admission)$/i.test(value);
+    const price = known(e.price) ? e.price : "", age = known(e.age) ? e.age : "";
+    const admission = [price, age].filter(Boolean).join(" · ");
+    const missingAdmission = [price ? "" : "admission", age ? "" : "age policy"].filter(Boolean).join(" and ");
+    const facts = [
+      ["Admission", esc(admission)],
+      ["Address", e.address ? esc(e.address) + " · " + externalLink(mapLink(e.address), "Directions") : ""],
+      ["Access", esc(e.accessibility)]
+    ].filter(([,value]) => value).map(([label,value]) => '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join("");
+    const locationDetail = e.neighborhood && !/^(not confirmed|unconfirmed|unknown)$/i.test(e.neighborhood) ? e.neighborhood : "";
+    const classified = (e.musicStyles || []).join(" / ") || (e.category === "Unclassified" ? "" : e.category);
+    const kicker = [locationDetail, classified].filter(Boolean).join(" · ");
+    const note = e.startTimeKind === "date-only" ? "The organizer has published the date only. Calendar exports use an editable all-day entry." :
+      !e.endsAt ? "The end time is unconfirmed. Calendar exports use an editable one-hour placeholder." : "";
+    const id = esc(e.id);
+    $("dialogContent").innerHTML = `
+      <div class="sheet-bar"><img src="./shows-wordmark.svg" width="403" height="80" alt="SHOWS."><button type="button" data-close aria-label="Close event">Close <b aria-hidden="true">×</b></button></div>
+      <div class="sheet-page">
+        <div class="sheet-dateline"><time datetime="${esc(ymd(e))}">${esc(date)}</time>${kicker ? '<span>'+esc(kicker)+'</span>' : ""}</div>
+        <div class="sheet-bill">
+          <div class="sheet-lead">
+            <h2 id="dialogTitle">${esc(e.title)}</h2>
+            ${e.subtitle && !importedSubtitle && !movedSubtitle ? '<p class="sheet-subtitle">'+esc(e.subtitle)+'</p>' : ""}
+            <p class="sheet-venue">${esc(e.venue)}</p>
+            ${e.movedFrom ? '<p class="sheet-move">Moved to '+esc(e.venue)+' from '+esc(e.movedFrom)+'</p>' : ""}
+            <p class="sheet-time">${timing.map(t => "<span>"+esc(t)+"</span>").join("")}</p>
+            <div class="sheet-actions">
+              <a class="sheet-primary" data-outbound="official_listing" data-event-id="${id}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Official listing ${externalArrow}</a>
+              <button type="button" data-save="${id}" aria-pressed="${saved.has(e.id)}">${saved.has(e.id) ? "Saved" : "Save"}</button>
+              <button type="button" data-share="${id}">Share event</button>
+            </div>
+            <p class="sheet-status" id="sheetStatus" role="status"></p>
+            <label id="sheetShareLink" class="sheet-share-link" hidden>Copy event link<input type="url" readonly value="${esc(eventUrl(e))}"></label>
+          </div>
+          ${flyer ? '<figure class="sheet-poster"><a href="'+esc(e.artwork.url)+'" target="_blank" rel="noopener noreferrer">'+flyer+'<span class="sheet-caption">Open full artwork '+externalArrow+'</span></a></figure>' : ""}
+          <div class="sheet-notes">
+            ${e.description && !importedDescription ? '<p class="sheet-story">'+esc(e.description)+'</p>' : ""}
+            ${facts ? '<dl class="sheet-facts">'+facts+'</dl>' : ""}
+            ${missingAdmission ? '<p class="sheet-unknown">Check the official listing for '+missingAdmission+'.</p>' : ""}
+          </div>
+        </div>
+        <details class="sheet-fold"><summary>Add to calendar</summary><div class="sheet-fold-body">
+          <div class="sheet-tools">${externalLink(googleLink(e), "Google Calendar")}
+            <button type="button" data-ics="${id}">Apple / Outlook (.ics)</button>
+            ${e.seriesId ? '<button type="button" data-series="'+esc(e.seriesId)+'">Add series dates (.ics)</button>' : ""}
+          </div>${note ? '<p>'+note+'</p>' : ""}
+        </div></details>
+        <details class="sheet-fold"><summary>Sources &amp; listing notes</summary><div class="sheet-fold-body">
+          ${links ? '<p>'+links+'</p>' : ""}
+          ${e.sourceCheckedAt ? '<p>Source checked '+esc(e.sourceCheckedAt)+'.</p>' : ""}
+          ${importedSubtitle ? '<p>'+esc(e.subtitle)+'</p>' : ""}
+          ${importedDescription ? '<p>'+esc(e.description)+'</p>' : ""}
+          ${credit}
+          ${window.SHOWS_FEEDBACK_READY ? '<button class="sheet-report" type="button" data-report="'+id+'">Report listing issue</button>' : ""}
+        </div></details>
+      </div>`;
     if (!dlg.open) dlg.showModal();
     lockEventPage();
     dlg.scrollTop = 0;
@@ -591,6 +642,13 @@
   $("showMore").addEventListener("click",() => {state.limit+=60;render();});
   $("exportVisible").addEventListener("click",() => download(filtered(),"shows-"+(state.view==="month"?state.month:state.start)+"-events"));
   $("results").addEventListener("click",event => {
+    if (event.target.closest("[data-leave-saved]")) {
+      state.onlySaved = false;
+      render();
+      const target = $("results").querySelector("[data-event],[data-day]") || $("filterToggle");
+      target.focus();
+      return;
+    }
     const toggle=event.target.closest("[data-place-toggle]");
     if(toggle){const key=toggle.dataset.placeToggle;
       if(expandedPlaces.has(key))expandedPlaces.delete(key);else expandedPlaces.add(key);
@@ -613,28 +671,43 @@
     const hit=event.target.closest("button");if(!hit)return;
     if(hit.dataset.ics){const e=events.find(x=>x.id===hit.dataset.ics);if(e)download([e],"shows-"+e.id);}
     if(hit.dataset.series){const list=events.filter(x=>x.seriesId===hit.dataset.series);download(list,"shows-series-"+hit.dataset.series);}
-    if(hit.dataset.save){const id=hit.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(savedKey,JSON.stringify([...saved]));}catch(_){}hit.textContent=saved.has(id)?"★ Saved — remove":"☆ Save for later";if(state.onlySaved)render();}
+    if (hit.dataset.save) {
+      const id = hit.dataset.save;
+      if (saved.has(id)) saved.delete(id); else saved.add(id);
+      let persisted = true;
+      try { localStorage.setItem(savedKey, JSON.stringify([...saved])); } catch (_) { persisted = false; }
+      hit.setAttribute("aria-pressed", String(saved.has(id)));
+      hit.textContent = saved.has(id) ? "Saved" : "Save";
+      $("sheetStatus").textContent = saved.has(id) ? (persisted ? "Saved on this device." : "Saved for this visit.") : "Removed from saved events.";
+      if (state.onlySaved) render();
+    }
     if(hit.dataset.report && window.SHOWS_OPEN_FEEDBACK){const e=events.find(x=>x.id===hit.dataset.report);if(!e)return;
       const link = eventUrl(e);
       closeDialog();window.SHOWS_OPEN_FEEDBACK({category:"correction",link});return;
     }
     if(hit.dataset.share){const e=events.find(x=>x.id===hit.dataset.share);if(!e)return;
       const url = eventUrl(e);
+      const status = $("sheetStatus"), manual = $("sheetShareLink");
+      manual.hidden = true;
+      status.textContent = "";
       const summary = [dateShort.format(new Date(e.startsAt)), clock(e), e.venue].filter(Boolean).join(" · ");
       try {
         if (navigator.share) { await navigator.share({title: e.title, text: summary, url}); track("share",{interaction:"share",component:"event_detail",item_id:e.id,share_method:"native"}); }
-        else { await navigator.clipboard.writeText([e.title, summary, url].join("\n")); hit.textContent = "✓ Event details copied"; track("share",{interaction:"share",component:"event_detail",item_id:e.id,share_method:"clipboard"}); }
+        else { await navigator.clipboard.writeText([e.title, summary, url].join("\n")); status.textContent = "Event details and link copied."; track("share",{interaction:"share",component:"event_detail",item_id:e.id,share_method:"clipboard"}); }
       } catch (error) {
         if (error && error.name === "AbortError") return;
-        hit.textContent = "Copy this URL: " + url;
+        manual.hidden = false;
+        const input = manual.querySelector("input");
+        input.focus();
+        input.select();
       }
     }
   });
   $("eventDialog").addEventListener("close",() => {
     unlockEventPage(); // Also handles native Escape and platform close gestures.
     clearEventLocation();
-    if (!document.querySelector?.("dialog[open]") && eventOpener) {
-      const target = eventOpener.isConnected ? eventOpener : $("filterToggle");
+    if (!document.querySelector?.("dialog[open]")) {
+      const target = eventOpener?.isConnected ? eventOpener : $("filterToggle");
       target.focus({preventScroll:true});
     }
     eventOpener = null;
@@ -644,9 +717,8 @@
     if(!(img instanceof HTMLImageElement) || !img.closest(".preview-art,.preview-detail-art"))return;
     const wrap=img.parentElement;
     if (wrap.closest(".place-feature-art")) { wrap.closest(".place-feature-art").remove(); return; }
-    img.remove();
-    if (wrap.classList.contains("preview-art")) wrap.remove();
-    else wrap.textContent="No flyer available";
+    const poster = wrap.closest(".sheet-poster");
+    (poster || wrap).remove();
   },true);
   render();
   // New share links use ?event=; keep existing bookmarked #event= links working.
