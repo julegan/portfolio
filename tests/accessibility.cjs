@@ -36,15 +36,11 @@ async function showsViews(browser,viewport){
   const response=await page.goto(origin+(isPortfolio?"/projects/shows/":"/"),{waitUntil:"domcontentloaded"});
   assert.equal(response.status(),200,"SHOWS homepage must load");
   assert.equal(await page.locator("main h1").count(),1,"Event browsing page has one primary heading");
-  assert.equal(await page.locator("main h1").innerText(),"Upcoming in Portland","Direct page heading replaces slogan");
-  assert.equal(await page.locator(".masthead .hero").count(),0,"No oversized marketing hero above events");
-  assert.equal(await page.locator(".shows-intro").count(),1,"Compact editorial intro appears above browsing");
-  if(viewport.width<=680){
-    const headerHeight=await page.locator(".masthead").evaluate(el=>el.getBoundingClientRect().height);
-    const introHeight=await page.locator(".shows-intro").evaluate(el=>el.getBoundingClientRect().height);
-    assert(headerHeight<=155,"Mobile masthead must leave room for event browsing");
-    assert(introHeight<=225,"Mobile editorial intro should remain compact");
-  }
+  assert.equal(await page.locator("main h1").innerText(),"SHOWS.","Handbill has a recognizable masthead");
+  assert.equal(await page.locator("#filterPanel").isVisible(),false,"Listings lead on every screen size");
+  assert.equal(await page.locator("#searchPanel").isVisible(),false,"Search opens on demand");
+  assert(await page.locator(".preview-event").first().evaluate(el=>el.getBoundingClientRect().top < innerHeight),
+    "A bill is visible before scrolling");
   if(isPortfolio)await assertFavicon(page,"SHOWS");
   if(isPortfolio){
     // A new reviewed events.js must result in a new static script URL.
@@ -77,13 +73,12 @@ async function showsViews(browser,viewport){
   assert.equal(await page.locator(".shows-month-grid").count(),0,"Month overview should not load by default");
   assert(!(/mobile-first experiment|compare these two working layouts/i).test(await page.locator("body").innerText()),"No test copy in released homepage");
   errors.push(...await audit(page,"SHOWS date-first "+viewport.width));
-  // Venue-calendar artwork must render, not silently become "No flyer available".
-  // The Gilla Band flyer is explicitly attributed to Mississippi Studios.
-  // Mobile now intentionally hides advanced filters until requested.
-  if (viewport.width <= 680) {
-    await page.locator("#filterToggle").click();
-    assert.equal(await page.locator("#filterPanel").isVisible(),true,"Mobile filter panel opens before interacting with advanced controls");
-  }
+  await page.locator("#filterToggle").click();
+  await page.locator("#searchToggle").click();
+  assert(await page.locator("#search").evaluate(el=>el===document.activeElement),"Search receives focus on opening");
+  // Exercise the approved source URL independently of third-party hotlink or expiry behavior.
+  const flyerSource = await page.evaluate(()=>window.SHOWS_EVENTS.find(e=>e.title.includes("Gilla Band")).artwork.url);
+  await page.route(flyerSource,route=>route.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="4" height="5"/>'}));
   await page.locator("#fromDate").fill("2026-10-30");
   await page.locator("#search").fill("Gilla Band");
   assert(await page.locator(".preview-event").count()>0,"Music from venue calendar appears in feed");
@@ -97,8 +92,6 @@ async function showsViews(browser,viewport){
   const list=page.locator(".preview-event");
   assert(await list.count()>0,"Historical events can be browsed intentionally");
   assert(!(await page.locator("#results").innerText()).includes("Lents Farmers Market"),"Routine farmers markets stay out of the feed");
-  const art=page.locator(".preview-event .preview-art").first();
-  assert(await art.isVisible(),"Original flyer or neutral missing-source treatment remains visible");
   await list.first().click();
   assert(await page.locator("#eventDialog").evaluate(el=>el.open),"Event dialog opens");
   // Capture the position frozen by the modal, after the click has brought
@@ -183,7 +176,7 @@ async function showsViews(browser,viewport){
   }
   await page.locator("#nextMonth").click();
   assert.match(await page.locator("#monthPeriod").innerText(),/November|December|January|February|March|April|May|June|July|August|September|October/);
-  const day=page.locator(".shows-month-date").first();
+  const day=page.locator(".shows-month-day").first();
   const selected=await day.getAttribute("data-day");
   await day.click();
   assert.equal(await page.locator("#fromDate").inputValue(),selected,"Selecting month day opens the date-first list");

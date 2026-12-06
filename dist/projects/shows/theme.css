@@ -108,6 +108,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .shows-date-count { background: #39393d; color: var(--ink); }
 
+.shows-month-day { color: var(--ink); }
+.shows-month-day:hover { background: #38383c; }
+.shows-month-event { background: #27272a; border-color: #555559; color: var(--ink); }
+.shows-month-event:hover { background: #36363b; border-color: #b4b2af; }
+.shows-month-event-time, .shows-month-event-venue, .shows-month-more { color: var(--sub); }
+.shows-month-day:focus-visible, .shows-month-event:focus-visible { outline-color: var(--focus); }
+
+
 /* Event details, keyboard focus and native pickers share the dark palette. */
 dialog { background: var(--paper); color: var(--ink); border: 1px solid var(--hair); }
 dialog::backdrop { background: rgb(0 0 0 / .76); }

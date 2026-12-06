@@ -13,7 +13,7 @@ const {chromium}=require("playwright");
     assert.equal(response.status(),200);
     const from="2026-11-03";
     const data=await page.evaluate(from=>{
-      const all=window.SHOWS_EVENTS||[];
+      const all=window.SHOWS_PROGRAM.prepare(window.SHOWS_EVENTS);
       const future=all.filter(e=>e.startsAt.slice(0,10)>=from);
       const excluded=e=>/^(?:closed|closure|venue closed|no events?)\b/i.test(String(e.title||"").trim()) ||
         (e.category==="Markets"&&/farmers? markets?|produce market|farm stand/.test([e.title,e.subtitle,...(e.tags||[])].join(" ").toLowerCase()));
@@ -26,6 +26,8 @@ const {chromium}=require("playwright");
     },from);
     assert(data.eligible>0,"Sample calendar has upcoming approved records");
     assert(data.categoryExamples.every(Boolean),"Snapshot includes non-music classifications");
+    await page.locator("#filterToggle").click();
+    await page.locator("#searchToggle").click();
     await page.locator("#fromDate").fill(from);
     const summary=await page.locator("#summary").innerText();
     assert(summary.startsWith(data.eligible+" matching event listing"),"Default feed must count all source-listed categories: "+JSON.stringify(data)+" / "+summary);

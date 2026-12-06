@@ -1,0 +1,58 @@
+// Editorial program notes. IDs refer to existing listings in the published snapshot.
+// Keep these separate from automated imports so the next refresh retains the reviews.
+(() => {
+  const frost = "auto-roseland-2026-12-06-a591690035b5";
+  const formerFrost = "auto-wonder-ballroom-2026-12-06-8f2936b90f3e";
+  const mel = "auto-jack-london-revue-2026-12-10-eac29624fe87";
+  const wonderNotice = "https://wonderballroom.com/event/moved-to-roseland-theater-frost-children/wonder-ballroom/portland-oregon/";
+  const notes = {
+    [frost]: {
+      title: "Frost Children with Kuru", movedFrom: "Wonder Ballroom",
+      address: "8 NW 6th Ave, Portland, OR 97209", startTimeKind: "show",
+      doorsAt: "2026-12-06T19:00:00-08:00", age: "All ages on the floor · 21+ in the balcony",
+      subtitle: "Moved to Roseland Theater",
+      description: "Roseland will honor tickets bought for the original show at Wonder Ballroom.",
+      sourceCheckedAt: "2026-12-06"
+    },
+    [mel]: {
+      title: "Mel Brown B3 Organ Group", subtitle: "Jazz Titan Thursdays",
+      startTimeKind: "show", doorsAt: "2026-12-10T18:00:00-08:00",
+      age: "21+", price: "$26.24–$206.49", free: false,
+      description: "The group’s Thursday residency began at Jimmy Mak’s in 1997 and continues at Jack London Revue.",
+      sourceCheckedAt: "2026-12-06"
+    }
+  };
+  const edition = {
+    from: "2026-12-06", through: "2026-12-10", eventId: mel,
+    artist: "Mel Brown", bill: "B3 Organ Group", image: "./organ-manuals.png"
+  };
+  const venues = {
+    "jack-london-revue": {
+      story: "Beneath downtown’s Alder Building, this jazz club pairs weekly nights for Northwest players with touring artists.",
+      source: "https://www.jacklondonrevue.com/about/"
+    },
+    "alberta-street-pub": {
+      story: "Once called the Love Train, this Northeast neighborhood pub has hosted local music for decades.",
+      source: "https://www.albertastreetpub.com/"
+    },
+    "wonder-ballroom": {
+      access: "Wonder Ballroom reports steps at the front entrance. Ask staff at security for the alternate entrance and lift to the main floor.",
+      accessUrl: "https://wonderballroom.com/ada-accessibility/"
+    }
+  };
+  function prepare(records) {
+    const hasDestination = records.some(e => e.id === frost);
+    return records.filter(e => e.id !== formerFrost || !hasDestination).map(e => {
+      if (!notes[e.id]) return e;
+      const sources = (e.sources || []).map(s => s.url === e.url ? {...s, checkedAt: notes[e.id].sourceCheckedAt} : s);
+      if (e.id === frost) sources.push({name: "Wonder Ballroom move notice", url: wonderNotice, kind: "organizer", checkedAt: "2026-12-06"});
+      return {...e, ...notes[e.id], sources};
+    });
+  }
+  function resolveId(id, records) {
+    return id === formerFrost && records.some(e => e.id === frost) ? frost : id;
+  }
+  const program = {prepare, resolveId, edition, venues};
+  if (typeof module !== "undefined" && module.exports) module.exports = program;
+  else window.SHOWS_PROGRAM = program;
+})();

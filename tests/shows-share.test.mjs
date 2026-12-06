@@ -82,3 +82,20 @@ test("hostile event fields cannot inject HTML metadata", () => {
   assert.match(addEventMetadata(page,meta), /&lt;script&gt;/);
   assert.equal(eventMetadata({...event1,startsAt:"invalid"}),null);
 });
+
+test("the former venue's link produces one canonical social preview for the new room", async () => {
+  const former = "auto-wonder-ballroom-2026-12-06-8f2936b90f3e";
+  const current = "auto-roseland-2026-12-06-a591690035b5";
+  const records = [
+    {...event1,id:former,venue:"Wonder Ballroom"},
+    {...event1,id:current,venue:"Roseland Theater",startsAt:"2026-12-06T20:00:00-08:00"}
+  ];
+  const site = {ASSETS:{fetch:async request=>new Response(request.url.endsWith("events.js") ?
+    'window.SHOWS_DATASET = {"totalOccurrences":2};\nwindow.SHOWS_EVENTS = '+JSON.stringify(records)+';' :
+    page.replace("</head>", '<link rel="canonical" href="'+target+'"><meta property="og:title" content="SHOWS"></head>'))}};
+  const html = await (await worker.fetch(new Request(target+"?event="+former),site)).text();
+  assert.equal(html.match(/rel="canonical"/g).length,1);
+  assert.equal(html.match(/property="og:title"/g).length,1);
+  assert.match(html,new RegExp('rel="canonical" href="[^"]*'+current));
+  assert.match(html,/Moved to Roseland Theater/);
+});
