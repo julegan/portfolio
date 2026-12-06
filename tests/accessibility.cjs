@@ -36,12 +36,13 @@ async function showsViews(browser,viewport){
   const response=await page.goto(origin+(isPortfolio?"/projects/shows/":"/"),{waitUntil:"domcontentloaded"});
   assert.equal(response.status(),200,"SHOWS homepage must load");
   assert.equal(await page.locator("main h1").count(),1,"Event browsing page has one primary heading");
-  assert.equal(await page.locator("main h1").innerText(),"SHOWS.","Handbill has a recognizable masthead");
+  assert.equal(await page.locator("main h1 img").getAttribute("alt"),"SHOWS.","Wordmark has a text equivalent");
+  assert(await page.locator("main h1 img").evaluate(img=>img.complete && img.naturalWidth>0),"Wordmark loads");
   assert.equal(await page.locator("#filterPanel").isVisible(),false,"Listings lead on every screen size");
   assert.equal(await page.locator("#searchPanel").isVisible(),false,"Search opens on demand");
   assert(await page.locator(".preview-event").first().evaluate(el=>el.getBoundingClientRect().top < innerHeight),
     "A bill is visible before scrolling");
-  if(isPortfolio)await assertFavicon(page,"SHOWS");
+  await assertFavicon(page,"SHOWS");
   if(isPortfolio){
     // A new reviewed events.js must result in a new static script URL.
     // Otherwise mobile browsers/CDNs may keep the previous artwork snapshot.
@@ -84,6 +85,9 @@ async function showsViews(browser,viewport){
   assert(await page.locator(".preview-event").count()>0,"Music from venue calendar appears in feed");
   assert(await page.locator(".preview-event .preview-art img").count()>0,
     "Attributed official-venue-calendar image renders on event card");
+  await page.locator(".preview-event").first().click();
+  assert(await page.locator(".sheet-poster img").evaluate(img=>img.complete && img.naturalWidth>0),"Source artwork loads in the open bill");
+  await page.locator("[data-close]").click();
   await page.locator("#search").fill("");
   await page.locator("#jumpToday").click();
   // Browsing earlier dates is possible without loading them by default.
@@ -98,7 +102,8 @@ async function showsViews(browser,viewport){
   // the targeted card into view (Playwright may scroll the list to click).
   const originalListY=await page.locator("body").evaluate(el=>
     -parseFloat(el.style.getPropertyValue("--shows-event-page-top")));
-  assert(await page.locator("#eventDialog .preview-detail-art").isVisible(),"Artwork is visible in detail");
+  await page.getByText("Add to calendar",{exact:true}).click();
+  await page.getByText("Sources & listing notes",{exact:true}).click();
   // Regression: the event sheet must take the wheel/touch scroll, not the list.
   const eventSheet=page.locator("#eventDialog");
   const modalSize=await eventSheet.evaluate(el=>({
@@ -127,11 +132,14 @@ async function showsViews(browser,viewport){
   errors.push(...await audit(page,"SHOWS event detail "+viewport.width));
   const eventTitle=await page.locator("#dialogTitle").innerText();
   await page.locator("[data-save]").first().click();
+  assert.equal(await page.locator("[data-save]").getAttribute("aria-pressed"),"true");
+  assert.match(await page.locator("#sheetStatus").innerText(),/Saved on this device/);
   await page.locator("[data-close]").click();
   assert(!await page.locator("body").evaluate(el=>el.classList.contains("shows-event-modal-open")),
     "Closing event restores normal page scrolling");
   assert(Math.abs(await page.evaluate(()=>window.scrollY)-originalListY)<=2,
     "Closing event returns to the same list position");
+  assert(await list.first().evaluate(el=>el===document.activeElement),"Closing restores focus to the same bill");
   await list.first().click();
   assert(await page.locator("body").evaluate(el=>el.classList.contains("shows-event-modal-open")),
     "Reopened event locks the list again");
