@@ -2,11 +2,11 @@
  * See EVENT-SOURCES.md, MUSIC-SOURCES.md, VENUE-COVERAGE.md and EDITORIAL.md for source checks and priorities.
  * Unknown cost/end times remain null. startTimeKind="doors" explicitly labels doors-only times. */
 window.SHOWS_DATASET = {
-  "sourceCheckedAt": "2026-12-04",
+  "sourceCheckedAt": "2026-12-06",
   "coverageThrough": "2027-12-07",
-  "totalOccurrences": 1912,
-  "addedOccurrences": 51,
-  "batchId": "auto-discovery-2026-12-04-103",
+  "totalOccurrences": 1960,
+  "addedOccurrences": 4,
+  "batchId": "auto-discovery-2026-12-06-107",
   "editorialReview": "Automatically discovered candidates require explicit human PR approval",
   "previousBatches": [
     {
@@ -248,11 +248,19 @@ window.SHOWS_DATASET = {
     {
       "batchId": "trusted-original-2026-12-04",
       "addedOccurrences": 2
+    },
+    {
+      "batchId": "auto-discovery-2026-12-04-103",
+      "addedOccurrences": 51
+    },
+    {
+      "batchId": "trusted-original-2026-12-06",
+      "addedOccurrences": 1
     }
   ],
   "newLiveBills": 0,
   "newDjNights": 0,
-  "musicOccurrences": 583
+  "musicOccurrences": 593
 };
 window.SHOWS_EVENTS = [
   {
@@ -50470,6 +50478,66 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-the-1905-2026-12-09-ddd758491f79",
+    "title": "Arietta Ward Birthday Show — 6:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-09T18:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48481 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $25 | ALL AGES AG Donnaloia - guitar Damian Erskine - bass Richard Lawrence - drums Michael Elson - keys Arietta Ward - vocals There are people who know how to take the tragic and make it magic. Arietta Ward is one of those people. The eldes",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13294/2026-12-09",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13294/2026-12-09",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13294/Arietta_Ward_1.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13294/2026-12-09",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48481",
+    "sourceShowId": "13294",
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "the-1905",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-revolution-hall-2026-12-09-de882ef70cef",
     "title": "Lady Killers hosted by Ally J Ward & Devan Daily",
     "subtitle": "Source-discovered venue event · details need review",
@@ -51085,6 +51153,67 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-the-1905-2026-12-09-904e45901524",
+    "title": "Arietta Ward Birthday Show — 8:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation",
+      "Separate same-day source listing; review bill and room"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-09T20:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48482 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $25 | ALL AGES AG Donnaloia - guitar Damian Erskine - bass Richard Lawrence - drums Michael Elson - keys Arietta Ward - vocals There are people who know how to take the tragic and make it magic. Arietta Ward is one of those people. The eldes",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13294/2026-12-09",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13294/2026-12-09",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13294/Arietta_Ward_1.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13294/2026-12-09",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48482",
+    "sourceShowId": "13294",
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "the-1905",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-showdown-2026-12-09-8574f49d4644",
     "title": "Whiskey Wednesday with Intermediate Two-Step Lessons and The Spare Parts",
     "subtitle": "Source-discovered venue event · details need review",
@@ -51278,6 +51407,66 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "starday-tavern",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-the-1905-2026-12-10-c935aba303d6",
+    "title": "George Fludas Trio with George Colligan and Robert Rodriguez — 6:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-10T18:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48483 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $35 | ALL AGES George Fludas - drums George Colligan - piano Roberto Rodriguez - bass Chicago drummer George Fludas was born in Chicago on October 10, 1966. He was inspired to play drums by his father, who was also a drummer, and who exposed",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13295/2026-12-10",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13295/2026-12-10",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13295/george_fludas.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13295/2026-12-10",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48483",
+    "sourceShowId": "13295",
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "the-1905",
       "method": "primary-source-collection"
     }
   },
@@ -52054,6 +52243,67 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "starday-tavern",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-the-1905-2026-12-10-baab9881211c",
+    "title": "George Fludas Trio with George Colligan and Robert Rodriguez — 8:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation",
+      "Separate same-day source listing; review bill and room"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-10T20:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48484 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $35 | ALL AGES George Fludas - drums George Colligan - piano Roberto Rodriguez - bass Chicago drummer George Fludas was born in Chicago on October 10, 1966. He was inspired to play drums by his father, who was also a drummer, and who exposed",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13295/2026-12-10",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13295/2026-12-10",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13295/george_fludas.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13295/2026-12-10",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48484",
+    "sourceShowId": "13295",
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "the-1905",
       "method": "primary-source-collection"
     }
   },
@@ -59533,6 +59783,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-star-theater-2026-12-19-ad7261cdbeed",
+    "title": "FOR THE FOSTERS FEST with Portugal. The Man (special performance), Beautiful Freaks, Lord Lawrence, 2NDSON, Wayne Grey, & more",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-19T18:00:00-08:00",
+    "endsAt": null,
+    "venue": "Star Theater",
+    "address": "13 NW Sixth Avenue, Portland, OR 97209",
+    "neighborhood": "Old Town",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Star Theater listing identifies show time Official Star Theater event calendar listing",
+    "source": "Star Theater",
+    "url": "https://www.startheaterportland.com/tm-event/for-the-foster-fest-with-portugal-the-man-special-performance-beautiful-freaks-lord-lawrence-2ndson-wayne-grey-more/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Star Theater",
+        "url": "https://www.startheaterportland.com/tm-event/for-the-foster-fest-with-portugal-the-man-special-performance-beautiful-freaks-lord-lawrence-2ndson-wayne-grey-more/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/68/79/23_Original.jpg?v=8",
+      "sourceUrl": "https://www.startheaterportland.com/tm-event/for-the-foster-fest-with-portugal-the-man-special-performance-beautiful-freaks-lord-lawrence-2ndson-wayne-grey-more/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "star-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-the-off-beat-2026-12-19-31c5b51ea705",
     "title": "12/19 Almost November, Jean Wilder, Afraid of Women, and Screenshot",
     "subtitle": "Source-discovered venue event · details need review",
@@ -60284,6 +60585,60 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-02",
     "discovery": {
       "sourceId": "lolas-room",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-twilight-2026-12-19-6a54e6a3b6a3",
+    "title": "Cumbia Night!",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Global & traditional",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Global & traditional"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-19T21:00:00-08:00",
+    "endsAt": null,
+    "venue": "Twilight Cafe and Bar",
+    "address": "832 SE Grand Ave, Portland, OR 97214",
+    "neighborhood": "Central Eastside",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Twilight publishes this as performance start Official Twilight event schema",
+    "source": "Twilight Cafe and Bar",
+    "url": "https://www.twilightcafeandbar.com/event/469751/cumbia-night",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Twilight Cafe and Bar",
+        "url": "https://www.twilightcafeandbar.com/event/469751/cumbia-night",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://files.holdmyticket.com/image/upload/q_68,dn_72,f_auto/v6/uploads/flyers2/r2nzop4mlcol7wv3rryr.jpg",
+      "sourceUrl": "https://www.twilightcafeandbar.com/event/469751/cumbia-night",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "twilight",
       "method": "primary-source-collection"
     }
   },
@@ -62455,6 +62810,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-twilight-2026-12-23-aaef1bbc17bd",
+    "title": "Alterlatino Night!",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-23T21:00:00-08:00",
+    "endsAt": null,
+    "venue": "Twilight Cafe and Bar",
+    "address": "832 SE Grand Ave, Portland, OR 97214",
+    "neighborhood": "Central Eastside",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Twilight publishes this as performance start Official Twilight event schema",
+    "source": "Twilight Cafe and Bar",
+    "url": "https://www.twilightcafeandbar.com/event/469752/alterlatino-night",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Twilight Cafe and Bar",
+        "url": "https://www.twilightcafeandbar.com/event/469752/alterlatino-night",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://files.holdmyticket.com/image/upload/q_68,dn_72,f_auto/v6/uploads/flyers2/fves2m0xbruou77r5zbb.jpg",
+      "sourceUrl": "https://www.twilightcafeandbar.com/event/469752/alterlatino-night",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "twilight",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-nova-pdx-2026-12-23-27c7b5a7a0f6",
     "title": "House Wednesday",
     "subtitle": "Source-discovered venue event · details need review",
@@ -63221,6 +63627,59 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "high-water",
       "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-jack-london-revue-2026-12-26-40619b7a1f06",
+    "title": "HOLIDAY HANGOVER",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation",
+      "Separate same-day source listing; review bill and room"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-26T19:00:00-08:00",
+    "endsAt": null,
+    "venue": "Jack London Revue",
+    "address": "529 SW 4th Ave, Portland, OR 97204",
+    "neighborhood": "Downtown",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original JLR event detail verifies full date, venue and showtime separately from doors; the date and clocks match the first-party roster. Original venue event: 7-9pm Escape the fatigue of the Christmas season with a night of comedy, live music, & more! Notes on Seating: Open seating, may be limited or standing room only. First come, first seated. Open dance floor may obscure sightlines.",
+    "source": "Jack London Revue",
+    "url": "https://www.jacklondonrevue.com/tm-event/holiday-hangover/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Jack London Revue",
+        "url": "https://www.jacklondonrevue.com/tm-event/holiday-hangover/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/68/25/43_Original.jpg?v=6",
+      "sourceUrl": "https://www.jacklondonrevue.com/tm-event/holiday-hangover/",
+      "origin": "official-event-page",
+      "credit": "Original TicketWeb artwork linked by Jack London Revue",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "jack-london-revue",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
     }
   },
   {
@@ -70557,6 +71016,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-showdown-2027-01-16-0184c923b951",
+    "title": "No Depression: Uncle Tupelo and Wilco Tribute with Left of the Dial and Wilclone",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-01-16T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "The Showdown",
+    "address": "1195 SE Powell Blvd, Portland, OR 97202",
+    "neighborhood": "Brooklyn",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Showdown listing explicitly says Show 20:00 (Doors 19:00); original event-specific Google Calendar confirms 2027 date and time. Official The Showdown event listing; editorially verify category and genre.",
+    "source": "The Showdown",
+    "url": "https://www.showdownpdx.com/tm-event/no-depression-uncle-tupelo-and-wilco-tribute-with-left-of-the-dial-and-wilclone/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "The Showdown",
+        "url": "https://www.showdownpdx.com/tm-event/no-depression-uncle-tupelo-and-wilco-tribute-with-left-of-the-dial-and-wilclone/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/68/43/43_Original.jpg",
+      "sourceUrl": "https://www.showdownpdx.com/tm-event/no-depression-uncle-tupelo-and-wilco-tribute-with-left-of-the-dial-and-wilclone/",
+      "origin": "official-venue-calendar",
+      "credit": "Original Showdown event artwork, distributed by TicketWeb",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "showdown",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-jack-london-revue-2027-01-16-c8952d085c2d",
     "title": "The Tracy Stone Band",
     "subtitle": "Original venue listing · showtime verified",
@@ -71774,6 +72284,55 @@ window.SHOWS_EVENTS = [
       "sourceId": "mississippi-polaris",
       "method": "primary-source-collection",
       "verifiedOriginalShowTime": true
+    }
+  },
+  {
+    "id": "auto-alberta-rose-theatre-2027-01-22-a699547fa3f2",
+    "title": "Celtic Light Orchestra Celebrates Robert Burns A celebration of Scottish music, dance, and poetry!",
+    "subtitle": "Original venue listing · showtime verified",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "show",
+    "startsAt": "2027-01-22T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Alberta Rose Theatre",
+    "address": "3000 NE Alberta Street, Portland, OR 97211",
+    "neighborhood": "Concordia",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Alberta Rose dated calendar month/year, weekday, exact room and separately labeled SHOW time; doors not substituted. Original theatre calendar; music style and format require event-specific editorial assessment.",
+    "source": "Alberta Rose Theatre",
+    "url": "https://albertarosetheatre.com/event/celtic-light-orchestra-celebrates-robert-burns-a-celebration-of-scottish-music-dance-and-poetry/alberta-rose-theatre/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "SHOWS trusted original calendar plus independent schedule checks",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Alberta Rose Theatre",
+        "url": "https://albertarosetheatre.com/event/celtic-light-orchestra-celebrates-robert-burns-a-celebration-of-scottish-music-dance-and-poetry/alberta-rose-theatre/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "alberta-rose-theatre",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
+    },
+    "trustPublication": {
+      "policyVersion": 1,
+      "mode": "trusted-original-addition",
+      "sourceId": "alberta-rose-theatre"
     }
   },
   {
@@ -74892,6 +75451,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-revolution-hall-2027-01-31-5989c65befca",
+    "title": "Lotus",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-01-31T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Revolution Hall",
+    "address": "1300 SE Stark St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Revolution Hall event card with complete year, exact room and explicitly labeled show time Official venue listing; lineup and show format need editorial review. Supporting artists: Michael Wilbur (of Moon Hooch)",
+    "source": "Revolution Hall",
+    "url": "https://www.etix.com/ticket/p/30403873/lotus-portland-revolution-hall",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Revolution Hall",
+        "url": "https://www.etix.com/ticket/p/30403873/lotus-portland-revolution-hall",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/30347fe7c8ddc2b74d5175072a9ab642.jpg",
+      "sourceUrl": "https://www.revolutionhall.com/",
+      "origin": "official-event-page",
+      "credit": "Official Revolution Hall event flyer via venue-linked Etix",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "revolution-hall",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-mississippi-polaris-2027-01-31-1d4d981029db",
     "title": "Sama Dams",
     "subtitle": "Source-discovered venue event · details need review",
@@ -75144,6 +75754,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-02",
     "discovery": {
       "sourceId": "high-water",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-revolution-hall-2027-02-03-bc06b98daa1f",
+    "title": "Celebrating the 100th Birthday of Stan Getz and Antonio Carlos Jobim",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-03T19:00:00-08:00",
+    "endsAt": null,
+    "venue": "Revolution Hall",
+    "address": "1300 SE Stark St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Revolution Hall event card with complete year, exact room and explicitly labeled show time Official venue listing; lineup and show format need editorial review.",
+    "source": "Revolution Hall",
+    "url": "https://www.etix.com/ticket/p/54210181/celebrating-the-100th-birthday-of-stan-getz-and-antonio-carlos-jobim-portland-revolution-hall",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Revolution Hall",
+        "url": "https://www.etix.com/ticket/p/54210181/celebrating-the-100th-birthday-of-stan-getz-and-antonio-carlos-jobim-portland-revolution-hall",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/9290ad17610268a8fc8ecd4a68d45a8f.jpg",
+      "sourceUrl": "https://www.revolutionhall.com/",
+      "origin": "official-event-page",
+      "credit": "Official Revolution Hall event flyer via venue-linked Etix",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "revolution-hall",
       "method": "primary-source-collection"
     }
   },
@@ -75451,6 +76112,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "roseland",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-revolution-hall-2027-02-04-a58689893a96",
+    "title": "Brandy Clark: Take Flight World Tour",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-04T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Revolution Hall",
+    "address": "1300 SE Stark St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Revolution Hall event card with complete year, exact room and explicitly labeled show time Official venue listing; lineup and show format need editorial review. Supporting artists: The Carlile Family Band",
+    "source": "Revolution Hall",
+    "url": "https://www.etix.com/ticket/p/88534334/brandy-clarktake-flight-world-tour-portland-revolution-hall",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Revolution Hall",
+        "url": "https://www.etix.com/ticket/p/88534334/brandy-clarktake-flight-world-tour-portland-revolution-hall",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/c2ad47b8c15fb53e6097ab70019b420a.jpg",
+      "sourceUrl": "https://www.revolutionhall.com/",
+      "origin": "official-event-page",
+      "credit": "Official Revolution Hall event flyer via venue-linked Etix",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "revolution-hall",
       "method": "primary-source-collection"
     }
   },
@@ -77543,6 +78255,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-02-13-36164a1cf958",
+    "title": "CIARAN",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-13T21:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/ciaran/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/ciaran/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/ciaran.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/ciaran/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-twilight-2027-02-13-611cd102352a",
     "title": "Scott Pilgrim vs. The Dance Floor-A night of Dance-Punk, Electroclash, Indietronic",
     "subtitle": "Source-discovered venue event · details need review",
@@ -78461,6 +79224,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-02-18-9ec2a6f3cf11",
+    "title": "Horse Feathers",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-18T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/horse-feathers/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/horse-feathers/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/horse-feathers.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/horse-feathers/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-mississippi-polaris-2027-02-18-4328b1816907",
     "title": "Kendall Lujan (Album Release)",
     "subtitle": "Source-discovered venue event · details need review",
@@ -78862,6 +79676,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "hawthorne-theatre",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-02-19-efba97e10acf",
+    "title": "Horse Feathers",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-19T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/horse-feathers-2/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/horse-feathers-2/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/horse-feathers.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/horse-feathers-2/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -79272,6 +80137,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "mission-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-02-20-5d5c526f99db",
+    "title": "Deerhoof (Masks Requested by Artist)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-20T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/deerhoof-masks-requested-by-artist.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -79688,6 +80604,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-02-21-45f0264df9a6",
+    "title": "Deerhoof (Masks Requested by Artist)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-21T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist-2/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist-2/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/deerhoof-masks-requested-by-artist.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist-2/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-crystal-ballroom-2027-02-21-c6eb8561632e",
     "title": "Mike Gordon",
     "subtitle": "Source-discovered venue event · details need review",
@@ -79888,6 +80855,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "crystal-ballroom",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-02-22-db31a72484f1",
+    "title": "Sylvan Esso (DJ Set)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source wording",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-22T22:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Source marks this show sold out; check current availability. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/sylvan-esso-dj-set/doug-fir/portland-oregon/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/sylvan-esso-dj-set/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/sylvan-esso-dj-set.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/sylvan-esso-dj-set/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -80243,6 +81261,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-02-24-ca3d4befe4b3",
+    "title": "Cloud Nothings",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-24T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/cloud-nothings/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/cloud-nothings/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/cloud-nothings.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/cloud-nothings/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-jack-london-revue-2027-02-24-a0e0921973c2",
     "title": "Quube featuring Chad Wackerman, Jimmy Haslip, Alex Machacek and Steve Hunt",
     "subtitle": "Original venue listing · showtime verified",
@@ -80535,6 +81604,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-06",
     "discovery": {
       "sourceId": "alberta-rose-theatre",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-02-25-0585b5c358b7",
+    "title": "STRFKR (DJ Set)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source wording",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-25T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Source marks this show sold out; check current availability. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/strfkr-dj-set/doug-fir/portland-oregon/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/strfkr-dj-set/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/strfkr-dj-set.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/strfkr-dj-set/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -81354,6 +82474,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-02-27-5dc1a32e427f",
+    "title": "Stephen Malkmus",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-27T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Source marks this show sold out; check current availability. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/stephen-malkmus/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/stephen-malkmus/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/stephen-malkmus.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/stephen-malkmus/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-star-theater-2027-02-27-050cd00292ae",
     "title": "SUNGAZER",
     "subtitle": "Source-discovered venue event · details need review",
@@ -81607,6 +82778,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-02-28-cb310cc2a902",
+    "title": "Stephen Malkmus",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-28T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Source marks this show sold out; check current availability. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/stephen-malkmus-2/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/stephen-malkmus-2/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/stephen-malkmus.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/stephen-malkmus-2/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-jack-london-revue-2027-03-01-bf917e867215",
     "title": "Hot 8 Brass Band",
     "subtitle": "Source-discovered venue event · details need review",
@@ -81707,6 +82929,57 @@ window.SHOWS_EVENTS = [
       "sourceId": "mississippi-polaris",
       "method": "primary-source-collection",
       "verifiedOriginalShowTime": true
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-03-01-ebb5b769451c",
+    "title": "Stephen Malkmus",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-01T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Source marks this show sold out; check current availability. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/stephen-malkmus-3/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/stephen-malkmus-3/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/stephen-malkmus.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/stephen-malkmus-3/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
     }
   },
   {
@@ -83658,6 +84931,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-dantes-2027-03-10-ba8253516096",
+    "title": "EXTERMINATION DISMEMBERMENT with Organectomy, Vomit Forth, & Necroticgorebeast",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-10T19:00:00-08:00",
+    "endsAt": null,
+    "venue": "Dante's",
+    "address": "350 W Burnside St, Portland, OR 97209",
+    "neighborhood": "Old Town",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Primary Dante's event detail explicitly specifies showtime and Pacific date Official Dante's event detail listing; show type, performance time and cancellation status remain subject to editorial review",
+    "source": "Dante's",
+    "url": "https://www.danteslive.com/tm-event/extermination-dismemberment-with-organectomy-vomit-forth-necroticgorebeast/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Dante's",
+        "url": "https://www.danteslive.com/tm-event/extermination-dismemberment-with-organectomy-vomit-forth-necroticgorebeast/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/66/50/43_Original.jpg?v=2",
+      "sourceUrl": "https://www.danteslive.com/tm-event/extermination-dismemberment-with-organectomy-vomit-forth-necroticgorebeast/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "dantes",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-mississippi-polaris-2027-03-10-1ec68dce6431",
     "title": "Holy Fawn",
     "subtitle": "Source-discovered venue event · details need review",
@@ -84121,6 +85445,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-03-11-d867a0261f26",
+    "title": "Brant Bjork",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-11T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/brant-bjork/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/brant-bjork/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/brant-bjork.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/brant-bjork/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-mississippi-polaris-2027-03-11-fd3027717600",
     "title": "The Body & Cel Genesis",
     "subtitle": "Source-discovered venue event · details need review",
@@ -84576,6 +85951,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "star-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-03-12-157aabc1560b",
+    "title": "Ural Thomas & The Pain",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-12T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/ural-thomas-the-pain/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/ural-thomas-the-pain/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/ural-thomas-the-pain.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/ural-thomas-the-pain/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -86312,6 +87738,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-03-21-bdee9c3a3528",
+    "title": "Forrest Nolan – Indie Movie Soundtrack Live",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-21T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/forrest-nolan-indie-movie-soundtrack-live/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/forrest-nolan-indie-movie-soundtrack-live/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/forrest-nolan-indie-movie-soundtrack-live.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/forrest-nolan-indie-movie-soundtrack-live/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-aladdin-theater-2027-03-22-95fa273ae7c1",
     "title": "Rickshaw Billie’s Burger Patrol - Ca$h Grab Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -86759,6 +88236,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-03-25-15dc41734b3b",
+    "title": "Victor Jones – Broken Brain Tour",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-25T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/victor-jones-broken-brain-tour/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/victor-jones-broken-brain-tour/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/victor-jones-broken-brain-tour.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/victor-jones-broken-brain-tour/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-roseland-2027-03-25-042fe42aa5a1",
     "title": "Wheeler Walker Jr. – Pullin’ Out: The Farewell Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -86958,6 +88486,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "star-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-03-26-f47bcb2deb72",
+    "title": "Garcia Birthday Band",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-26T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/garcia-birthday-band/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/garcia-birthday-band/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/garcia-birthday-band.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/garcia-birthday-band/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -87162,6 +88741,108 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-12-04",
     "discovery": {
       "sourceId": "holocene",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-dantes-2027-03-27-fe12e48fb0d8",
+    "title": "PRIMER 55 with guests",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-27T19:30:00-07:00",
+    "endsAt": null,
+    "venue": "Dante's",
+    "address": "350 W Burnside St, Portland, OR 97209",
+    "neighborhood": "Old Town",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Primary Dante's event detail explicitly specifies showtime and Pacific date Official Dante's event detail listing; show type, performance time and cancellation status remain subject to editorial review",
+    "source": "Dante's",
+    "url": "https://www.danteslive.com/tm-event/primer-55-with-guests/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Dante's",
+        "url": "https://www.danteslive.com/tm-event/primer-55-with-guests/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/68/04/13_Original.jpg?v=3",
+      "sourceUrl": "https://www.danteslive.com/tm-event/primer-55-with-guests/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "dantes",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-03-27-e1c97825b03f",
+    "title": "Garcia Birthday Band",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-27T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/garcia-birthday-band-2/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/garcia-birthday-band-2/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/garcia-birthday-band.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/garcia-birthday-band-2/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -87421,6 +89102,57 @@ window.SHOWS_EVENTS = [
       "sourceId": "mississippi-polaris",
       "method": "primary-source-collection",
       "verifiedOriginalShowTime": true
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-03-29-d13bf26e3656",
+    "title": "Delivery",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-29T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/delivery/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/delivery/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/delivery.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/delivery/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
     }
   },
   {
@@ -87881,6 +89613,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-03-31-1a3e19c588c8",
+    "title": "Flooding + Her New Knife",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-31T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/flooding-her-new-knife/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/flooding-her-new-knife/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/flooding-her-new-knife.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/flooding-her-new-knife/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-aladdin-theater-2027-03-31-a688affc089f",
     "title": "Susannah Joffe - The Dust Settles Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -88241,6 +90024,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-showdown-2027-04-01-460a63a057c0",
+    "title": "Surfing for Daisy",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-01T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "The Showdown",
+    "address": "1195 SE Powell Blvd, Portland, OR 97202",
+    "neighborhood": "Brooklyn",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Showdown listing explicitly says Show 20:00 (Doors 19:00); original event-specific Google Calendar confirms 2027 date and time. Official The Showdown event listing; editorially verify category and genre.",
+    "source": "The Showdown",
+    "url": "https://www.showdownpdx.com/tm-event/surfing-for-daisy/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "The Showdown",
+        "url": "https://www.showdownpdx.com/tm-event/surfing-for-daisy/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/66/79/03_Original.jpg",
+      "sourceUrl": "https://www.showdownpdx.com/tm-event/surfing-for-daisy/",
+      "origin": "official-venue-calendar",
+      "credit": "Original Showdown event artwork, distributed by TicketWeb",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "showdown",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-mission-theater-2027-04-01-179733a66090",
     "title": "Victoryland",
     "subtitle": "Source-discovered venue event · details need review",
@@ -88339,6 +90173,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "crystal-ballroom",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-04-02-ee7cce2eb32c",
+    "title": "Fat Dog",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-02T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/fat-dog/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/fat-dog/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/fat-dog.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/fat-dog/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -88899,6 +90784,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "aladdin-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-04-05-e3483c8a0ce2",
+    "title": "Gotts Street Park Presents: Somewhere Here Tour 2027 USA",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-05T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/gotts-street-park-presents-somewhere-here-tour-2027-usa/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/gotts-street-park-presents-somewhere-here-tour-2027-usa/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/gotts-street-park-presents-somewhere-here-tour-2027-usa.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/gotts-street-park-presents-somewhere-here-tour-2027-usa/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -89562,6 +91498,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-showdown-2027-04-09-44298f614fa7",
+    "title": "Anna Ash with Sam Plecker",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-09T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "The Showdown",
+    "address": "1195 SE Powell Blvd, Portland, OR 97202",
+    "neighborhood": "Brooklyn",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Showdown listing explicitly says Show 20:00 (Doors 19:00); original event-specific Google Calendar confirms 2027 date and time. Official The Showdown event listing; editorially verify category and genre.",
+    "source": "The Showdown",
+    "url": "https://www.showdownpdx.com/tm-event/anna-ash-with-sam-plecker/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "The Showdown",
+        "url": "https://www.showdownpdx.com/tm-event/anna-ash-with-sam-plecker/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/13/57/64_Original.jpg",
+      "sourceUrl": "https://www.showdownpdx.com/tm-event/anna-ash-with-sam-plecker/",
+      "origin": "official-venue-calendar",
+      "credit": "Original Showdown event artwork, distributed by TicketWeb",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "showdown",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-roseland-2027-04-09-6d61b7a3be5d",
     "title": "The Chats US TOUR",
     "subtitle": "Source-discovered venue event · details need review",
@@ -90164,6 +92151,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-17",
     "discovery": {
       "sourceId": "wonder-ballroom",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-04-16-8dbe7661466e",
+    "title": "KUMO 99 – UP FOR AIR TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-16T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/kumo-99-up-for-air-tour/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/kumo-99-up-for-air-tour/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/kumo-99-up-for-air-tour.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/kumo-99-up-for-air-tour/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -90982,6 +93020,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-04-23-c1e535d9d6b4",
+    "title": "Quasi",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-23T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/quasi/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/quasi/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/quasi.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/quasi/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-45-east-2027-04-24-b0f8cc7395d9",
     "title": "SIDEQUEST",
     "subtitle": "Source-discovered venue event · details need review",
@@ -91080,6 +93169,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-24",
     "discovery": {
       "sourceId": "aladdin-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-04-24-165496c63f0a",
+    "title": "Quasi",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-24T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/quasi-2/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/quasi-2/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/quasi.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/quasi-2/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -91543,6 +93683,57 @@ window.SHOWS_EVENTS = [
       "sourceId": "mississippi-polaris",
       "method": "primary-source-collection",
       "verifiedOriginalShowTime": true
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-04-27-e2bb175f0132",
+    "title": "The Palms",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-04-27T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/the-palms/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/the-palms/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/the-palms.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/the-palms/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
     }
   },
   {
@@ -92156,6 +94347,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-20",
     "discovery": {
       "sourceId": "mission-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-05-04-39a0cd589c81",
+    "title": "Earth Tongue",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-05-04T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/earth-tongue/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/earth-tongue/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/earth-tongue.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/earth-tongue/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -93783,6 +96025,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-05-21-ed99a15f2bbb",
+    "title": "Jerry’s Middle Finger",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-05-21T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/jerrys-middle-finger/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/jerrys-middle-finger/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/jerrys-middle-finger.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/jerrys-middle-finger/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-aladdin-theater-2027-05-22-f02ac01832c8",
     "title": "Al Stewart: Farewell Tour with special guests, The Empty Pockets",
     "subtitle": "Source-discovered venue event · details need review",
@@ -93881,6 +96174,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-14",
     "discovery": {
       "sourceId": "turn-turn-turn",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-05-22-6a4ff024a078",
+    "title": "Jerry’s Middle Finger",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-05-22T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/jerrys-middle-finger-2/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/jerrys-middle-finger-2/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/jerrys-middle-finger.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/jerrys-middle-finger-2/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -94034,6 +96378,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-05-28-dad4c8f07686",
+    "title": "The Apricots",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-05-28T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/the-apricots/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/the-apricots/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/the-apricots.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/the-apricots/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-mission-theater-2027-06-01-1aae2350f811",
     "title": "OMSI Science Pub",
     "subtitle": "Source-discovered venue event · details need review",
@@ -94136,6 +96531,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-doug-fir-2027-06-04-9198abf25ef7",
+    "title": "Blitzen Trapper",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-06-04T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/blitzen-trapper/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/blitzen-trapper/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/blitzen-trapper.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/blitzen-trapper/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-crystal-ballroom-2027-06-04-f7e547e80c58",
     "title": "An evening with They Might Be Giants",
     "subtitle": "Source-discovered venue event · details need review",
@@ -94183,6 +96629,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "crystal-ballroom",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-06-05-309d3b1ac98b",
+    "title": "Blitzen Trapper",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-06-05T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/blitzen-trapper-2/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-05",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/blitzen-trapper-2/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-05",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/blitzen-trapper.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/blitzen-trapper-2/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-05",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
