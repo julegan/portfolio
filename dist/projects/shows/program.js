@@ -6,6 +6,20 @@
   const mel = "auto-jack-london-revue-2026-12-10-eac29624fe87";
   const wonderNotice = "https://wonderballroom.com/event/moved-to-roseland-theater-frost-children/wonder-ballroom/portland-oregon/";
   const notes = {
+    "auto-high-water-2026-12-06-7f26094d8c9d": {
+      title: "High Water Mark Winter Market",
+      subtitle: "20+ artisan vendors and live astrology readings",
+      tags: ["HWM Holiday Market!", "Zines", "Punk gear", "Crafts"],
+      endsAt: "2026-12-06T19:00:00-08:00", price: "Free", free: true, age: "All ages",
+      description: "Shop for zines, hand-pulled prints, stained glass, ceramics, and new and vintage punk gear. The full menu is available. ID is required at the bar.",
+      artwork: {
+        url: "./flyers/high-water-mark-winter-market-2026.png",
+        sourceUrl: "https://www.treetix.com/event/204962/highwatermark",
+        origin: "official-event-page", credit: "High Water Mark Lounge via TreeTix", usageApproved: true
+      },
+      verificationMethod: "High Water Mark's event flyer and TreeTix listing",
+      sourceCheckedAt: "2026-12-06"
+    },
     [frost]: {
       title: "Frost Children with Kuru", movedFrom: "Wonder Ballroom",
       address: "8 NW 6th Ave, Portland, OR 97209", startTimeKind: "show",
