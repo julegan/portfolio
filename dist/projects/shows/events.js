@@ -260,7 +260,7 @@ window.SHOWS_DATASET = {
   ],
   "newLiveBills": 0,
   "newDjNights": 0,
-  "musicOccurrences": 593
+  "musicOccurrences": 597
 };
 window.SHOWS_EVENTS = [
   {
@@ -58307,15 +58307,18 @@ window.SHOWS_EVENTS = [
     "id": "auto-high-water-2026-12-17-eb11446f3e9f",
     "title": "Stroganoff, Slurrs, Found Found Footage",
     "subtitle": "Source-discovered venue event · details need review",
-    "category": "Unclassified",
+    "category": "Music",
     "tags": [
-      "Category needs review",
       "Time needs confirmation",
-      "Format needs confirmation"
+      "Format needs confirmation",
+      "Artist genre tags"
     ],
-    "musicStyles": [],
+    "musicStyles": [
+      "Punk",
+      "Emo"
+    ],
     "eventFormat": "unverified",
-    "classificationEvidence": "No verified event type or genre",
+    "classificationEvidence": "Named performers’ Bandcamp genre tags on the original TreeTix event page",
     "startTimeKind": "listed",
     "startsAt": "2026-12-17T20:30:00-08:00",
     "endsAt": null,
@@ -58328,7 +58331,7 @@ window.SHOWS_EVENTS = [
     "description": "Automatically discovered from a primary venue or promoter listing. TreeTix published an event start clock; doors versus performance time still requires confirmation. ",
     "source": "High Water Mark",
     "url": "https://www.treetix.com/event/204969/highwatermark",
-    "icon": "◇",
+    "icon": "♫",
     "sourceCheckedAt": "2026-12-04",
     "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
     "sourceCategories": [],
@@ -58348,7 +58351,23 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "high-water",
       "method": "primary-source-collection"
-    }
+    },
+    "performerTags": [
+      {
+        "name": "Found Found Footage",
+        "url": "https://foundfoundfootage.bandcamp.com/",
+        "terms": [
+          "pop punk",
+          "punk",
+          "emo"
+        ],
+        "styles": [
+          "Punk",
+          "Emo"
+        ]
+      }
+    ],
+    "classificationSourceUrl": "https://www.treetix.com/event/204969/highwatermark"
   },
   {
     "id": "auto-kenton-club-2026-12-18-f5be9166fd60",
@@ -59187,15 +59206,18 @@ window.SHOWS_EVENTS = [
     "id": "auto-high-water-2026-12-18-9ffa761be2ea",
     "title": "All Worked Up, Witness the End, Lost Glory, Sidewalk Slam",
     "subtitle": "Source-discovered venue event · details need review",
-    "category": "Unclassified",
+    "category": "Music",
     "tags": [
-      "Category needs review",
       "Time needs confirmation",
-      "Format needs confirmation"
+      "Format needs confirmation",
+      "Artist genre tags"
     ],
-    "musicStyles": [],
+    "musicStyles": [
+      "Punk",
+      "Hardcore"
+    ],
     "eventFormat": "unverified",
-    "classificationEvidence": "No verified event type or genre",
+    "classificationEvidence": "Named performers’ Bandcamp genre tags on the original TreeTix event page",
     "startTimeKind": "listed",
     "startsAt": "2026-12-18T20:30:00-08:00",
     "endsAt": null,
@@ -59208,7 +59230,7 @@ window.SHOWS_EVENTS = [
     "description": "Automatically discovered from a primary venue or promoter listing. TreeTix published an event start clock; doors versus performance time still requires confirmation. ",
     "source": "High Water Mark",
     "url": "https://www.treetix.com/event/204965/highwatermark",
-    "icon": "◇",
+    "icon": "♫",
     "sourceCheckedAt": "2026-11-26",
     "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
     "sourceCategories": [],
@@ -59228,7 +59250,36 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "high-water",
       "method": "primary-source-collection"
-    }
+    },
+    "performerTags": [
+      {
+        "name": "All Worked Up",
+        "url": "https://allworkedup.bandcamp.com/",
+        "terms": [
+          "oi!",
+          "punk",
+          "street punk",
+          "punk rock"
+        ],
+        "styles": [
+          "Punk"
+        ]
+      },
+      {
+        "name": "Sidewalk Slam",
+        "url": "https://sidewalkslamofficial.bandcamp.com/",
+        "terms": [
+          "punk",
+          "crust punk",
+          "hardcore"
+        ],
+        "styles": [
+          "Punk",
+          "Hardcore"
+        ]
+      }
+    ],
+    "classificationSourceUrl": "https://www.treetix.com/event/204965/highwatermark"
   },
   {
     "id": "auto-dantes-2026-12-18-24b68fb01aac",
@@ -60497,9 +60548,16 @@ window.SHOWS_EVENTS = [
     "tags": [
       "Editorially verified Music",
       "Time needs confirmation",
-      "Format needs confirmation"
+      "Format needs confirmation",
+      "Artist genre tags"
     ],
-    "musicStyles": [],
+    "musicStyles": [
+      "Rock",
+      "Indie & alternative",
+      "Goth & darkwave",
+      "Metal",
+      "Post-punk"
+    ],
     "eventFormat": "unverified",
     "classificationEvidence": "Manually reviewed event-specific performance evidence",
     "startTimeKind": "listed",
@@ -60535,7 +60593,55 @@ window.SHOWS_EVENTS = [
       "sourceId": "high-water",
       "method": "primary-source-collection"
     },
-    "classificationSourceUrl": "https://kpcr.org/concerts/portland"
+    "classificationSourceUrl": "https://kpcr.org/concerts/portland",
+    "performerTags": [
+      {
+        "name": "Kadabra",
+        "url": "https://kadabraband.bandcamp.com/",
+        "terms": [
+          "hard rock",
+          "rock",
+          "psychedelic rock",
+          "rock n roll",
+          "stoner rock"
+        ],
+        "styles": [
+          "Rock"
+        ]
+      },
+      {
+        "name": "Moon Destroys",
+        "url": "https://moondestroys.bandcamp.com/",
+        "terms": [
+          "alternative",
+          "dark wave",
+          "hard rock",
+          "psychedelic rock",
+          "rock",
+          "stoner rock",
+          "heavy metal",
+          "post-punk",
+          "shoegaze"
+        ],
+        "styles": [
+          "Indie & alternative",
+          "Goth & darkwave",
+          "Rock",
+          "Metal",
+          "Post-punk"
+        ]
+      },
+      {
+        "name": "Death Parade",
+        "url": "https://deathparadepdx.bandcamp.com/",
+        "terms": [
+          "alternative"
+        ],
+        "styles": [
+          "Indie & alternative"
+        ]
+      }
+    ]
   },
   {
     "id": "auto-lolas-room-2026-12-19-bfe5f15497bc",
@@ -69115,15 +69221,22 @@ window.SHOWS_EVENTS = [
     "id": "auto-high-water-2027-01-09-572effd458ea",
     "title": "Less Light, Years of Sun, Smokeeater, World Three",
     "subtitle": "Source-discovered venue event · details need review",
-    "category": "Unclassified",
+    "category": "Music",
     "tags": [
-      "Category needs review",
       "Time needs confirmation",
-      "Format needs confirmation"
+      "Format needs confirmation",
+      "Artist genre tags"
     ],
-    "musicStyles": [],
+    "musicStyles": [
+      "Punk",
+      "Rock",
+      "Noise & experimental",
+      "Hardcore",
+      "Post-punk",
+      "Electronic & dance"
+    ],
     "eventFormat": "unverified",
-    "classificationEvidence": "No verified event type or genre",
+    "classificationEvidence": "Named performers’ Bandcamp genre tags on the original TreeTix event page",
     "startTimeKind": "listed",
     "startsAt": "2027-01-09T20:30:00-08:00",
     "endsAt": null,
@@ -69136,7 +69249,7 @@ window.SHOWS_EVENTS = [
     "description": "Automatically discovered from a primary venue or promoter listing. TreeTix published an event start clock; doors versus performance time still requires confirmation. ",
     "source": "High Water Mark",
     "url": "https://www.treetix.com/event/204963/highwatermark",
-    "icon": "◇",
+    "icon": "♫",
     "sourceCheckedAt": "2026-11-22",
     "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
     "sourceCategories": [],
@@ -69156,7 +69269,52 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "high-water",
       "method": "primary-source-collection"
-    }
+    },
+    "performerTags": [
+      {
+        "name": "Less Light",
+        "url": "https://lesslight.bandcamp.com/",
+        "terms": [
+          "punk"
+        ],
+        "styles": [
+          "Punk"
+        ]
+      },
+      {
+        "name": "Years of Sun",
+        "url": "https://yearsofsun.bandcamp.com/",
+        "terms": [
+          "rock",
+          "noise rock",
+          "post-hardcore",
+          "post-punk",
+          "punk rock"
+        ],
+        "styles": [
+          "Rock",
+          "Noise & experimental",
+          "Hardcore",
+          "Post-punk",
+          "Punk"
+        ]
+      },
+      {
+        "name": "Smokeeater",
+        "url": "https://smokeeater.bandcamp.com/",
+        "terms": [
+          "drum & bass",
+          "electronic",
+          "experimental",
+          "ambient"
+        ],
+        "styles": [
+          "Electronic & dance",
+          "Noise & experimental"
+        ]
+      }
+    ],
+    "classificationSourceUrl": "https://www.treetix.com/event/204963/highwatermark"
   },
   {
     "id": "auto-lolas-room-2027-01-09-87bf1a674da5",
@@ -75147,15 +75305,20 @@ window.SHOWS_EVENTS = [
     "id": "auto-high-water-2027-01-30-ba45aa038420",
     "title": "Kill Michael, Ember Vale, Sonnam",
     "subtitle": "Source-discovered venue event · details need review",
-    "category": "Unclassified",
+    "category": "Music",
     "tags": [
-      "Category needs review",
       "Time needs confirmation",
-      "Format needs confirmation"
+      "Format needs confirmation",
+      "Artist genre tags"
     ],
-    "musicStyles": [],
+    "musicStyles": [
+      "Rock",
+      "Metal",
+      "Electronic & dance",
+      "Noise & experimental"
+    ],
     "eventFormat": "unverified",
-    "classificationEvidence": "No verified event type or genre",
+    "classificationEvidence": "Named performers’ Bandcamp genre tags on the original TreeTix event page",
     "startTimeKind": "listed",
     "startsAt": "2027-01-30T20:30:00-08:00",
     "endsAt": null,
@@ -75168,7 +75331,7 @@ window.SHOWS_EVENTS = [
     "description": "Automatically discovered from a primary venue or promoter listing. TreeTix published an event start clock; doors versus performance time still requires confirmation. ",
     "source": "High Water Mark",
     "url": "https://www.treetix.com/event/204970/highwatermark",
-    "icon": "◇",
+    "icon": "♫",
     "sourceCheckedAt": "2026-12-04",
     "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
     "sourceCategories": [],
@@ -75188,7 +75351,48 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "high-water",
       "method": "primary-source-collection"
-    }
+    },
+    "performerTags": [
+      {
+        "name": "Kill Michael",
+        "url": "https://killmichael.bandcamp.com/",
+        "terms": [
+          "hard rock",
+          "rock"
+        ],
+        "styles": [
+          "Rock"
+        ]
+      },
+      {
+        "name": "Ember Vale",
+        "url": "https://embervale.bandcamp.com/",
+        "terms": [
+          "black metal",
+          "metal"
+        ],
+        "styles": [
+          "Metal"
+        ]
+      },
+      {
+        "name": "Sonnam",
+        "url": "https://sonnam.bandcamp.com/",
+        "terms": [
+          "metal",
+          "ambient",
+          "noise",
+          "post-rock"
+        ],
+        "styles": [
+          "Metal",
+          "Electronic & dance",
+          "Noise & experimental",
+          "Rock"
+        ]
+      }
+    ],
+    "classificationSourceUrl": "https://www.treetix.com/event/204970/highwatermark"
   },
   {
     "id": "auto-holocene-2027-01-30-9079ed0f0a55",

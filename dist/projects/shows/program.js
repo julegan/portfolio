@@ -1,6 +1,7 @@
 // Editorial program notes. IDs refer to existing listings in the published snapshot.
 // Keep these separate from automated imports so the next refresh retains the reviews.
 (() => {
+  const listingTags = typeof module !== "undefined" && module.exports ? require("./listing-tags") : window.SHOWS_TAGS;
   const frost = "auto-roseland-2026-12-06-a591690035b5";
   const formerFrost = "auto-wonder-ballroom-2026-12-06-8f2936b90f3e";
   const mel = "auto-jack-london-revue-2026-12-10-eac29624fe87";
@@ -61,7 +62,7 @@
       const sources = (e.sources || []).map(s => s.url === e.url ? {...s, checkedAt: notes[e.id].sourceCheckedAt} : s);
       if (e.id === frost) sources.push({name: "Wonder Ballroom move notice", url: wonderNotice, kind: "organizer", checkedAt: "2026-12-06"});
       return {...e, ...notes[e.id], sources};
-    });
+    }).map(listingTags.apply);
   }
   function resolveId(id, records) {
     return id === formerFrost && records.some(e => e.id === frost) ? frost : id;
