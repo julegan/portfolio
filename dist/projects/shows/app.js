@@ -41,22 +41,30 @@
   const eligible = events.filter(e =>
     !/^(?:closed|closure|venue closed|no events?)\b/i.test(String(e.title || "").trim()) &&
     !isRoutineFarmersMarket(e));
+  const eventDays = new Map(events.map(e => [e, ymdDate(new Date(e.startsAt))]));
   const neighborhoods = [...new Set(eligible.map(e => e.neighborhood).filter(Boolean))].sort();
   // Match the canonical SHOWS taxonomy, including genres that have no listings yet.
   const supportedStyles = ["Jazz","Blues","Hip-hop & rap","R&B & soul","Funk & disco",
     "Folk & bluegrass","Country","Americana","Electronic & dance","Reggae & ska",
     "Global & traditional","Classical & chamber","Indie & alternative","Pop"];
-  const styles = [...new Set([...supportedStyles,...events.filter(e => e.category === "Music").flatMap(e => e.musicStyles || [])])].sort();
+  const styles = [...new Set([...supportedStyles,...eligible.flatMap(e => e.musicStyles || [])])].sort();
   // Keep common choices visible while leaving the complete taxonomy available.
   // Unclassified music is still visible whenever no style filters are active.
-  const styleCounts = new Map(styles.map(name =>
-    [name, eligible.filter(e => (e.musicStyles || []).includes(name)).length]));
-  styles.sort((a,b) => styleCounts.get(b)-styleCounts.get(a) || a.localeCompare(b));
+  function countStyles(items) {
+    const counts = new Map();
+    for (const event of items) {
+      for (const style of event.musicStyles || []) counts.set(style, (counts.get(style) || 0) + 1);
+    }
+    return counts;
+  }
+  const styleCounts = countStyles(eligible.filter(e => ymd(e) >= state.start));
+  styles.sort((a,b) => (styleCounts.get(b) || 0)-(styleCounts.get(a) || 0) || a.localeCompare(b));
   const styleButtons = [];
   let stylesExpanded = false;
-  function updateStyleChips() {
+  function updateStyleChips(counts) {
     for (let i=0;i<styleButtons.length;i++) {
-      const {name,chip,glyph} = styleButtons[i];
+      const {name,chip,glyph,label} = styleButtons[i];
+      if (counts) label.textContent = name + " (" + (counts.get(name) || 0) + ")";
       const chosen = state.styles.has(name);
       chip.hidden = !stylesExpanded && i>=12 && !chosen;
       chip.setAttribute("aria-pressed",String(chosen));
@@ -72,7 +80,7 @@
     const part = t => parts.find(p => p.type === t).value;
     return part("year") + "-" + part("month") + "-" + part("day");
   }
-  function ymd(e) { return ymdDate(new Date(e.startsAt)); }
+  function ymd(e) { return eventDays.get(e); }
   function esc(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function isRoutineFarmersMarket(e) {
     if (e.category !== "Markets") return false;
@@ -83,15 +91,17 @@
     if (!state.search) return true;
     return [e.title, e.subtitle, e.category, e.venue, e.movedFrom, e.neighborhood, e.description, ...(e.tags || []), ...(e.musicStyles || [])].join(" ").toLowerCase().includes(state.search);
   }
-  function filtered() {
+  function matchingContext() {
     return eligible.filter(e =>
       (state.view === "month" ? ymd(e).slice(0,7) === state.month : ymd(e) >= state.start) &&
       inSearch(e) &&
       (state.view !== "places" || !venueKey || placeInfo(e.venue).key === venueKey) &&
       (!state.neighborhood || state.neighborhood === e.neighborhood) &&
-      (!state.styles.size || (e.musicStyles || []).some(name => state.styles.has(name))) &&
       (!state.onlyFree || e.free === true) &&
       (!state.onlySaved || saved.has(e.id)));
+  }
+  function filtered(items = matchingContext()) {
+    return state.styles.size ? items.filter(e => (e.musicStyles || []).some(name => state.styles.has(name))) : items;
   }
   function changeMonth(delta) {
     const [year,month] = state.month.split("-").map(Number);
@@ -201,7 +211,8 @@
     }
     let html = "";
     if (state.start === today && !groups.has(today) && groups.size > 0) {
-      html += '<div class="preview-empty"><h3>Nothing listed today yet.</h3><p>Keep scrolling for upcoming events. Coverage is still growing at several venues.</p></div>';
+      if (activeFilterLabels().length) html += '<div class="preview-empty"><h3>No matches today.</h3><p>Upcoming matches are listed below.</p></div>';
+      else html += '<div class="preview-empty"><h3>Nothing listed today yet.</h3><p>Keep scrolling for upcoming events. Coverage is still growing at several venues.</p></div>';
     }
     let feature = weeklyFeature(items);
     const totals = new Map();
@@ -352,7 +363,8 @@
   }
   function activeFilterLabels() {
     const labels=[];
-    if(state.view !== "month" && state.start!==today) labels.push(dateDisplayFormat.format(new Date(state.start+"T12:00:00Z")));
+    if(state.view !== "month" && state.start!==today) labels.push("From "+dateDisplayFormat.format(new Date(state.start+"T12:00:00Z")));
+    if(state.search) labels.push("Search “"+$("search").value.trim()+"”");
     if(state.neighborhood) labels.push(state.neighborhood);
     for(const style of state.styles) labels.push(style);
     if(state.onlyFree) labels.push("Free");
@@ -365,17 +377,17 @@
     $("filterToggleCount").textContent=labels.length ? " ("+labels.length+")" : "";
     $("filterPanel").hidden=!filterPanelOpen;
     $("filterToggle").setAttribute("aria-expanded",String(filterPanelOpen));
-    const chips = state.view === "dates" && state.start !== today ? labels.slice(1) : labels;
-    $("activeFilters").innerHTML=chips.slice(0,3).map(label=>'<span class="preview-active-filter">'+esc(label)+'</span>').join("")+
-      (chips.length>3?'<span class="preview-active-filter">+'+(chips.length-3)+' more</span>':"");
+    $("activeFilters").innerHTML=labels.slice(0,3).map(label=>'<span class="preview-active-filter">'+esc(label)+'</span>').join("")+
+      (labels.length>3?'<span class="preview-active-filter">+'+(labels.length-3)+' more</span>':"");
   }
   function render() {
-    updateStyleChips();
+    const candidates = matchingContext();
+    updateStyleChips(countStyles(candidates));
     renderFilterDisclosure();
     // Synchronize the visible date with the native picker every time the view changes.
     $("fromDate").value = state.start;
     $("fromDateDisplay").textContent = dateDisplayFormat.format(new Date(state.start + "T12:00:00Z"));
-    const items = filtered();
+    const items = filtered(candidates);
     $("summary").className = state.view === "dates" && !state.search && !state.neighborhood && !state.styles.size && !state.onlyFree && !state.onlySaved ? "sr-only" : "preview-summary";
     const monthLabel = new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"long",year:"numeric"}).format(new Date(state.month+"-01T12:00:00Z"));
     $("summary").textContent = state.view === "places" ?
@@ -587,7 +599,7 @@
       track("shows_filter_apply",{interaction:"filter_apply",component:"music_styles",filter_type:"music_style",filter_value:name,active_filter_count:state.styles.size,results_count:filtered().length});
     });
     $("styleChips").appendChild(chip);
-    styleButtons.push({name,chip,glyph});
+    styleButtons.push({name,chip,glyph,label});
   }
   $("showStyles").addEventListener("click",()=>{
     stylesExpanded=!stylesExpanded;
@@ -598,8 +610,8 @@
     renderFilterDisclosure();
     track("shows_filter_open",{interaction:"filter_open",component:"filter_panel",value:filterPanelOpen?"open":"closed",active_filter_count:activeFilterLabels().length});
     if (filterPanelOpen) {
-      $("filterPanel").scrollIntoView({block:"nearest"});
-      $("filterPanel").querySelector("input,select,button")?.focus();
+      $("filterToggle").focus({preventScroll:true});
+      $("filterPanel").scrollIntoView({block:"start"});
     }
   });
   $("searchToggle").addEventListener("click",()=>{
@@ -641,7 +653,7 @@
       track("shows_search_use",{interaction:"search",component:"event_search",value:Math.min(state.search.length,80),results_count:filtered().length});
     },800);
   });
-  $("fromDate").addEventListener("change",e => {if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)){state.start=e.target.value;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"from_date",filter_type:"date",active_filter_count:1,results_count:filtered().length});}});
+  $("fromDate").addEventListener("change",e => {if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)){state.start=e.target.value;state.month=state.start.slice(0,7);state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"from_date",filter_type:"date",active_filter_count:1,results_count:filtered().length});}});
   $("neighborhood").addEventListener("change",e => {state.neighborhood=e.target.value;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"neighborhood",filter_type:"neighborhood",filter_value:state.neighborhood||"all",active_filter_count:state.neighborhood?1:0,results_count:filtered().length});});
   $("jumpToday").addEventListener("click",() => {
     state.start=today;state.month=today.slice(0,7);state.view="dates";$("fromDate").value=today;state.limit=60;render();
@@ -651,6 +663,8 @@
   $("freeOnly").addEventListener("click",() => {state.onlyFree=!state.onlyFree;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"free_only",filter_type:"free",filter_value:state.onlyFree,active_filter_count:state.onlyFree?1:0,results_count:filtered().length});});
   $("savedOnly").addEventListener("click",() => {state.onlySaved=!state.onlySaved;state.limit=60;render();});
   $("clearFilters").addEventListener("click",() => {
+    state.start=today;
+    if (state.view !== "month") state.month=today.slice(0,7);
     state.search="";state.neighborhood="";state.styles.clear();state.onlyFree=false;state.onlySaved=false;state.limit=60;
     stylesExpanded=false;
     $("search").value="";$("neighborhood").value="";render();

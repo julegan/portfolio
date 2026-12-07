@@ -18,7 +18,10 @@ const origin="http://127.0.0.1:4173";
    assert.equal(await page.locator("#filterPanel").isVisible(),false,"Heavy filters start collapsed on mobile");
    const firstEventTop=await page.locator(".preview-event").first().evaluate(el=>el.getBoundingClientRect().top);
    assert(firstEventTop<844,"At least part of the first event reaches the initial mobile viewport");
-   await page.locator("#filterToggle").click();
+   await page.evaluate(()=>window.scrollTo(0,innerHeight*2));
+   await page.locator("#filterToggle").tap();
+   assert.equal(await page.evaluate(()=>document.activeElement.id),"filterToggle",
+     "Opening filters by touch leaves focus on the disclosure button");
    assert.equal(await page.locator("#filterPanel").isVisible(),true,"Filter controls open on demand");
    assert.equal(await page.locator("#filterToggle").getAttribute("aria-expanded"),"true");
    const measurements=await page.evaluate(()=>{
