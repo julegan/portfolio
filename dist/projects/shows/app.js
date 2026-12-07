@@ -18,7 +18,7 @@
   const weekdayFormat = new Intl.DateTimeFormat("en-US", {timeZone: zone, weekday: "long"});
   const timeFormat = new Intl.DateTimeFormat("en-US", {timeZone: zone, hour: "numeric", minute: "2-digit"});
   const dayFormat = new Intl.DateTimeFormat("en-US", {timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"});
-  const state = {view: "dates", start: ymdDate(new Date()), month: ymdDate(new Date()).slice(0,7), search: "", neighborhood: "", styles: new Set(), onlyFree: false, onlySaved: false, limit: 60};
+  const state = {view: "dates", start: ymdDate(new Date()), month: ymdDate(new Date()).slice(0,7), search: "", neighborhood: "", eventType: "", styles: new Set(), onlyFree: false, onlySaved: false, limit: 60};
   const today = state.start;
   const params = new URL(location.href).searchParams;
   const initialDate = params.get("date");
@@ -38,9 +38,7 @@
   // All source-listed events are discoverable regardless of category or genre.
   // Routine farmers markets are an explicit editorial exclusion, not a classification
   // uncertainty. Venue-closure notices are not events, even if mistagged as Music.
-  const eligible = events.filter(e =>
-    !/^(?:closed|closure|venue closed|no events?)\b/i.test(String(e.title || "").trim()) &&
-    !isRoutineFarmersMarket(e));
+  const eligible = events.filter(window.SHOWS_TAGS.eligible);
   const eventDays = new Map(events.map(e => [e, ymdDate(new Date(e.startsAt))]));
   const neighborhoods = [...new Set(eligible.map(e => e.neighborhood).filter(Boolean))].sort();
   // Match the canonical SHOWS taxonomy, including genres that have no listings yet.
@@ -82,20 +80,16 @@
   }
   function ymd(e) { return eventDays.get(e); }
   function esc(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  function isRoutineFarmersMarket(e) {
-    if (e.category !== "Markets") return false;
-    const sample = [e.title, e.subtitle, ...(e.tags || [])].join(" ").toLowerCase();
-    return /farmers? markets?|produce market|farm stand/.test(sample);
-  }
   function inSearch(e) {
     if (!state.search) return true;
-    return [e.title, e.subtitle, e.category, e.venue, e.movedFrom, e.neighborhood, e.description, ...(e.tags || []), ...(e.musicStyles || [])].join(" ").toLowerCase().includes(state.search);
+    return [e.title, e.subtitle, e.category, e.venue, e.movedFrom, e.neighborhood, e.description, ...(e.tags || []), ...(e.eventTypes || []), e.tagReview?.basis, ...(e.musicStyles || [])].join(" ").toLowerCase().includes(state.search);
   }
   function matchingContext() {
     return eligible.filter(e =>
       (state.view === "month" ? ymd(e).slice(0,7) === state.month : ymd(e) >= state.start) &&
       inSearch(e) &&
       (state.view !== "places" || !venueKey || placeInfo(e.venue).key === venueKey) &&
+      (!state.eventType || (e.eventTypes || []).includes(state.eventType)) &&
       (!state.neighborhood || state.neighborhood === e.neighborhood) &&
       (!state.onlyFree || e.free === true) &&
       (!state.onlySaved || saved.has(e.id)));
@@ -365,6 +359,7 @@
     const labels=[];
     if(state.view !== "month" && state.start!==today) labels.push("From "+dateDisplayFormat.format(new Date(state.start+"T12:00:00Z")));
     if(state.search) labels.push("Search “"+$("search").value.trim()+"”");
+    if(state.eventType) labels.push(state.eventType);
     if(state.neighborhood) labels.push(state.neighborhood);
     for(const style of state.styles) labels.push(style);
     if(state.onlyFree) labels.push("Free");
@@ -388,7 +383,7 @@
     $("fromDate").value = state.start;
     $("fromDateDisplay").textContent = dateDisplayFormat.format(new Date(state.start + "T12:00:00Z"));
     const items = filtered(candidates);
-    $("summary").className = state.view === "dates" && !state.search && !state.neighborhood && !state.styles.size && !state.onlyFree && !state.onlySaved ? "sr-only" : "preview-summary";
+    $("summary").className = state.view === "dates" && !state.search && !state.neighborhood && !state.eventType && !state.styles.size && !state.onlyFree && !state.onlySaved ? "sr-only" : "preview-summary";
     const monthLabel = new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"long",year:"numeric"}).format(new Date(state.month+"-01T12:00:00Z"));
     $("summary").textContent = state.view === "places" ?
       (venueKey ? "Venue profile" : placeGroups(items).length + " places") + " · " + items.length + " matching listings from " + state.start + " onward" :
@@ -519,7 +514,8 @@
       ["Access", esc(e.accessibility)]
     ].filter(([,value]) => value).map(([label,value]) => '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join("");
     const locationDetail = e.neighborhood && !/^(not confirmed|unconfirmed|unknown)$/i.test(e.neighborhood) ? e.neighborhood : "";
-    const classified = (e.musicStyles || []).join(" / ") || (e.category === "Unclassified" ? "" : e.category);
+    const classified = [...(e.musicStyles || []), ...(e.eventTypes || []).filter(type => type !== "Music")].join(" / ") ||
+      (e.eventTypes?.includes("Music") ? "Music" : "");
     const kicker = [locationDetail, classified].filter(Boolean).join(" · ");
     const note = e.startTimeKind === "date-only" ? "The organizer has published the date only. Calendar exports use an editable all-day entry." :
       !e.endsAt ? "The end time is unconfirmed. Calendar exports use an editable one-hour placeholder." : "";
@@ -557,6 +553,8 @@
           </div>${note ? '<p>'+note+'</p>' : ""}
         </div></details>
         <details class="sheet-fold"><summary>Sources &amp; listing notes</summary><div class="sheet-fold-body">
+          ${e.tagReview ? '<p>'+esc(e.tagReview.basis)+' '+externalLink(e.tagReview.url,"Tag source")+'</p>' : ""}
+          ${(e.performerTags || []).map(act => '<p>'+esc(act.name)+' · '+esc(act.styles.join(" / "))+' · '+externalLink(act.url,"Artist profile")+'</p>').join("")}
           ${links ? '<p>'+links+'</p>' : ""}
           ${e.sourceCheckedAt ? '<p>Source checked '+esc(e.sourceCheckedAt)+'.</p>' : ""}
           ${importedSubtitle ? '<p>'+esc(e.subtitle)+'</p>' : ""}
@@ -579,6 +577,17 @@
     unlockEventPage();
     clearEventLocation();
   }
+  const eventTypes = [...new Set(eligible.flatMap(e => e.eventTypes || []))].sort();
+  for (const type of eventTypes) {
+    const option = document.createElement("option");
+    option.value = option.textContent = type;
+    $("eventType").appendChild(option);
+  }
+  $("eventType").addEventListener("change", e => {
+    state.eventType = e.target.value;
+    state.limit = 60;
+    render();
+  });
   for (const name of neighborhoods) {
     const o = document.createElement("option");o.value=name;o.textContent=name;$("neighborhood").appendChild(o);
   }
@@ -665,7 +674,7 @@
   $("clearFilters").addEventListener("click",() => {
     state.start=today;
     if (state.view !== "month") state.month=today.slice(0,7);
-    state.search="";state.neighborhood="";state.styles.clear();state.onlyFree=false;state.onlySaved=false;state.limit=60;
+    state.search="";state.neighborhood="";state.eventType="";$("eventType").value="";state.styles.clear();state.onlyFree=false;state.onlySaved=false;state.limit=60;
     stylesExpanded=false;
     $("search").value="";$("neighborhood").value="";render();
   });
