@@ -4,9 +4,9 @@
 window.SHOWS_DATASET = {
   "sourceCheckedAt": "2026-12-06",
   "coverageThrough": "2027-12-07",
-  "totalOccurrences": 1962,
-  "addedOccurrences": 1,
-  "batchId": "auto-discovery-2026-12-06-110",
+  "totalOccurrences": 1965,
+  "addedOccurrences": 3,
+  "batchId": "auto-discovery-2026-12-06-114",
   "editorialReview": "Automatically discovered candidates require explicit human PR approval",
   "previousBatches": [
     {
@@ -260,11 +260,15 @@ window.SHOWS_DATASET = {
     {
       "batchId": "trusted-original-2026-12-06",
       "addedOccurrences": 1
+    },
+    {
+      "batchId": "auto-discovery-2026-12-06-110",
+      "addedOccurrences": 1
     }
   ],
   "newLiveBills": 0,
   "newDjNights": 0,
-  "musicOccurrences": 597
+  "musicOccurrences": 600
 };
 window.SHOWS_EVENTS = [
   {
@@ -52590,6 +52594,66 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-the-1905-2026-12-11-3d1856c4f37f",
+    "title": "Zach Connolly Quartet - 'Season's Greetings' — 6:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-11T18:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48485 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $25 | ALL AGES Zach Connolly on Vocals Marvin Madarang on Piano Marshall Peterson on Bass Max Tucker on Drums Lorenzo Molina on Flugelhorn / Trumpet After a year of sharing my debut album Before the Sky Turns Gold , I'll be closing out 2026 ",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13296/2026-12-11",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13296/2026-12-11",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13296/Zach_Connolly1.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13296/2026-12-11",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48485",
+    "sourceShowId": "13296",
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "the-1905",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-hawthorne-theatre-2026-12-11-e6fa128b94e4",
     "title": "THE EMO NIGHT TOUR",
     "subtitle": "Source-discovered venue event · details need review",
@@ -53134,6 +53198,67 @@ window.SHOWS_EVENTS = [
     ],
     "addedIn": "2026-10-17-independent-venues",
     "doorsAt": "2026-12-11T19:00:00-08:00"
+  },
+  {
+    "id": "auto-the-1905-2026-12-11-988e8921e0aa",
+    "title": "Zach Connolly Quartet - 'Season's Greetings' — 8:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation",
+      "Separate same-day source listing; review bill and room"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-11T20:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48486 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $25 | ALL AGES Zach Connolly on Vocals Marvin Madarang on Piano Marshall Peterson on Bass Max Tucker on Drums Lorenzo Molina on Flugelhorn / Trumpet After a year of sharing my debut album Before the Sky Turns Gold , I'll be closing out 2026 ",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13296/2026-12-11",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13296/2026-12-11",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13296/Zach_Connolly1.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13296/2026-12-11",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48486",
+    "sourceShowId": "13296",
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "the-1905",
+      "method": "primary-source-collection"
+    }
   },
   {
     "id": "auto-starday-tavern-2026-12-11-57e3b7154665",
@@ -79375,6 +79500,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "aladdin-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-turn-turn-turn-2027-02-17-e14aac93f79f",
+    "title": "Stephen Steinbrink + Kate Davis + Layperson",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-17T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Turn! Turn! Turn!",
+    "address": "8 NE Killingsworth St, Portland, OR 97211",
+    "neighborhood": "Kenton",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official venue-embedded OpenDate listing explicitly labels separate doors and show times; scheduled show time is the event start. Original OpenDate event detail: Event-specific description not published.",
+    "source": "Turn! Turn! Turn!",
+    "url": "https://app.opendate.io/e/stephen-steinbrink-kate-davis-layperson-february-17-2027-814218",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-06",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Turn! Turn! Turn!",
+        "url": "https://app.opendate.io/e/stephen-steinbrink-kate-davis-layperson-february-17-2027-814218",
+        "kind": "organizer",
+        "checkedAt": "2026-12-06",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://s3.amazonaws.com/opendate-aws-assets/confirms/main_event_images/000/814/218/compressed/_228.jpg?1796613765",
+      "sourceUrl": "https://app.opendate.io/e/stephen-steinbrink-kate-davis-layperson-february-17-2027-814218",
+      "origin": "official-event-page",
+      "credit": "Organizer-provided OpenDate event image",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-06",
+    "discovery": {
+      "sourceId": "turn-turn-turn",
       "method": "primary-source-collection"
     }
   },
