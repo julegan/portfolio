@@ -2,12 +2,12 @@
  * See EVENT-SOURCES.md, MUSIC-SOURCES.md, VENUE-COVERAGE.md and EDITORIAL.md for source checks and priorities.
  * Unknown cost/end times remain null. startTimeKind="doors" explicitly labels doors-only times. */
 window.SHOWS_DATASET = {
-  "sourceCheckedAt": "2026-12-06",
+  "sourceCheckedAt": "2026-12-07",
   "coverageThrough": "2027-12-07",
-  "totalOccurrences": 1965,
-  "addedOccurrences": 3,
-  "batchId": "auto-discovery-2026-12-06-114",
-  "editorialReview": "Automatically discovered candidates require explicit human PR approval",
+  "totalOccurrences": 1967,
+  "addedOccurrences": 2,
+  "batchId": "trusted-original-2026-12-07",
+  "editorialReview": "Only append-only original source additions passed the approved trusted policy; all other changes require review",
   "previousBatches": [
     {
       "batchId": "2026-10-17-expansion",
@@ -268,7 +268,7 @@ window.SHOWS_DATASET = {
   ],
   "newLiveBills": 0,
   "newDjNights": 0,
-  "musicOccurrences": 600
+  "musicOccurrences": 601
 };
 window.SHOWS_EVENTS = [
   {
@@ -70603,6 +70603,58 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-jack-london-revue-2027-01-15-4352f72b0bbf",
+    "title": "BIG G and THE FUNKY FELLAS",
+    "subtitle": "Original venue listing · showtime verified",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Funk & disco",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Funk & disco"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "show",
+    "startsAt": "2027-01-15T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Jack London Revue",
+    "address": "529 SW 4th Ave, Portland, OR 97204",
+    "neighborhood": "Downtown",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original JLR event detail verifies full date, venue and showtime separately from doors; the date and clocks match the first-party roster. Original venue event: Soul'd Out Presents: Big G and The Funky Fellas. Doors: 7:00pm Show: 8:00pm Ages 21+ Italian drummer, vocalist, rapper, and songwriter Luigi Arieta (a.k.a. Big G) brings the funk of the Riviera to the stage. Based in San Remo, Italy, Arieta is a driving forc",
+    "source": "Jack London Revue",
+    "url": "https://www.jacklondonrevue.com/tm-event/big-g-and-the-funky-fellas/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-07",
+    "verificationMethod": "SHOWS trusted original calendar plus independent schedule checks",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Jack London Revue",
+        "url": "https://www.jacklondonrevue.com/tm-event/big-g-and-the-funky-fellas/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-07",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-07",
+    "discovery": {
+      "sourceId": "jack-london-revue",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
+    },
+    "trustPublication": {
+      "policyVersion": 1,
+      "mode": "trusted-original-addition",
+      "sourceId": "jack-london-revue"
+    }
+  },
+  {
     "id": "auto-alberta-rose-theatre-2027-01-15-2a2413f2a1bf",
     "title": "Dark Side - A Piece for Assorted Lunatics — 8:00 PM show",
     "subtitle": "Source-discovered venue event · details need review",
@@ -82395,6 +82447,55 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "crystal-ballroom",
       "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-jack-london-revue-2027-02-26-49c8a64e6a6c",
+    "title": "Sgt Splendor duo feat. Kate Vargas and Eric McFadden",
+    "subtitle": "Original venue listing · showtime verified",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "show",
+    "startsAt": "2027-02-26T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Jack London Revue",
+    "address": "529 SW 4th Ave, Portland, OR 97204",
+    "neighborhood": "Downtown",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original JLR event detail verifies full date, venue and showtime separately from doors; the date and clocks match the first-party roster. Original venue event: Doors: 7:00pm Show: 8:00pm 21+ Before joining forces, the duo behind Sgt. Splendor were already formidable solo artists, Kate Vargas chalking up acclaim at outlets like NPR, HuffPost, American Songwriter, Rolling Stone and Vice (including praise from the &ld",
+    "source": "Jack London Revue",
+    "url": "https://www.jacklondonrevue.com/tm-event/sgt-splendor-duo-feat-kate-vargas-and-eric-mcfadden/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-07",
+    "verificationMethod": "SHOWS trusted original calendar plus independent schedule checks",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Jack London Revue",
+        "url": "https://www.jacklondonrevue.com/tm-event/sgt-splendor-duo-feat-kate-vargas-and-eric-mcfadden/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-07",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-07",
+    "discovery": {
+      "sourceId": "jack-london-revue",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
+    },
+    "trustPublication": {
+      "policyVersion": 1,
+      "mode": "trusted-original-addition",
+      "sourceId": "jack-london-revue"
     }
   },
   {
