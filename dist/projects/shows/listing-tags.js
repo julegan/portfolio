@@ -930,6 +930,152 @@
   }
 ];
 
+  // Artist evidence is reusable; exact reviewed occurrence bindings prevent
+  // same-name artists, unrelated bills and changed lineups inheriting genres.
+  // A nonempty remaining roster is explicitly NOT a complete genre review.
+  const artists = {
+  "year-of-the-cobra": {
+    "name": "Year of the Cobra",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://yearofthecobra.bandcamp.com/album/year-of-the-cobra",
+    "basis": "Artist release describes doom metal and psychedelic sludge."
+  },
+  "wizzerd": {
+    "name": "Wizzerd",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://wizzerd.bandcamp.com/album/wizzerd",
+    "basis": "Artist release tags include doom metal and stoner metal."
+  },
+  "lagoon-pdx": {
+    "name": "LáGoon",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://lagoonpdx.bandcamp.com/album/forget-what-you-heard",
+    "basis": "Portland band's release tags include doom metal and heavy metal."
+  },
+  "early-moods": {
+    "name": "Early Moods",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://www.ridingeasyrecs.com/early-moods/",
+    "basis": "Label describes traditional heavy metal and underground doom."
+  },
+  "conjurer-uk": {
+    "name": "Conjurer",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://www.nuclearblast.com/pages/conjurer",
+    "basis": "Label identifies the British band as metal."
+  },
+  "armed-for-apocalypse": {
+    "name": "Armed for Apocalypse",
+    "styles": [
+      "Metal",
+      "Hardcore"
+    ],
+    "url": "https://www.armedforapocalypse.com/",
+    "basis": "Artist site identifies sludge, metal and hardcore."
+  },
+  "nervosa": {
+    "name": "Nervosa",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://label.napalmrecords.com/nervosa",
+    "basis": "Label identifies the Brazilian band as thrash metal."
+  },
+  "castrator": {
+    "name": "Castrator",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://darkdescentrecords.bandcamp.com/album/defiled-in-oblivion",
+    "basis": "Label's release identifies the band's old-school death metal."
+  }
+};
+  const artistBills = {
+  "twilight-cafe-and-bar-ignite-with-year-of-the-cobra-and-guest-2026-12-10": {
+    "title": "Ignite with Year of the Cobra and guest",
+    "venue": "Twilight Cafe and Bar",
+    "date": "2026-12-10",
+    "url": "https://twilightcafeandbar.com/event/467469/Ignite-w-Year-of-the-Cobra-Guest",
+    "artists": [
+      "year-of-the-cobra"
+    ],
+    "remaining": [
+      "Ignite",
+      "Guest (TBA)"
+    ]
+  },
+  "auto-twilight-2026-12-17-0e8fa286da6f": {
+    "title": "Wizzerd w/ LáGoon, Mount Saturn",
+    "venue": "Twilight Cafe and Bar",
+    "date": "2026-12-17",
+    "url": "https://www.twilightcafeandbar.com/event/469685/wizzerd-w-lagoon-mount-saturn",
+    "artists": [
+      "wizzerd",
+      "lagoon-pdx"
+    ],
+    "remaining": [
+      "Mount Saturn"
+    ]
+  },
+  "auto-soundcontrol-pdx-2026-12-20-7e9fe44c6451": {
+    "title": "Early Moods, H.O.G., Stainless",
+    "venue": "High Water Mark Lounge",
+    "date": "2026-12-20",
+    "url": "https://www.treetix.com/event/204929/soundcontrol",
+    "artists": [
+      "early-moods"
+    ],
+    "remaining": [
+      "H.O.G.",
+      "Stainless"
+    ]
+  },
+  "auto-twilight-2027-01-03-fb229dc23d12": {
+    "title": "Conjurer w/ Armed for Apocalypse & Guest",
+    "venue": "Twilight Cafe and Bar",
+    "date": "2027-01-03",
+    "url": "https://www.twilightcafeandbar.com/event/468546/conjurer-w-armed-for-apocalypse-guest",
+    "artists": [
+      "conjurer-uk",
+      "armed-for-apocalypse"
+    ],
+    "remaining": [
+      "Guest (TBA)"
+    ]
+  },
+  "auto-star-theater-2027-03-14-abc285d8be04": {
+    "title": "NERVOSA with Castrator & Anger Within",
+    "venue": "Star Theater",
+    "date": "2027-03-14",
+    "url": "https://www.startheaterportland.com/tm-event/nervosa-with-castrator-anger-within/",
+    "artists": [
+      "nervosa",
+      "castrator"
+    ],
+    "remaining": [
+      "Anger Within"
+    ]
+  }
+};
+  function artistReview(e) {
+    const binding = artistBills[e.id];
+    if (!binding || binding.title !== e.title || binding.venue !== e.venue ||
+        binding.url !== e.url || binding.date !== String(e.startsAt || "").slice(0,10)) return null;
+    const evidence = binding.artists.map(id => artists[id]);
+    if (!evidence.length || evidence.some(a => !a)) return null;
+    return {evidence, remaining: [...binding.remaining]};
+  }
+
   // Explicit event formats in the published bill. A tour name alone is not a guided tour.
   const titleTypes = [
     ["Karaoke", /\bkaraoke\b/i],
@@ -972,7 +1118,9 @@
     const baseTitle = e.title.replace(/ — \d{1,2}:\d{2} [AP]M show$/i,"");
     const bill = bills[e.id];
     const review = bill?.title === e.title ? bill : series.find(s => s.venue === e.venue && s.title === baseTitle);
-    const musicStyles = [...new Set([...(e.musicStyles || []), ...(review?.styles || [])])];
+    const artist = artistReview(e);
+    const musicStyles = [...new Set([...(e.musicStyles || []), ...(review?.styles || []),
+      ...(artist?.evidence.flatMap(a => a.styles) || [])])];
     for (const [style, pattern] of titleStyles) {
       if (pattern.test(e.title) && !musicStyles.includes(style)) musicStyles.push(style);
     }
@@ -982,7 +1130,10 @@
     if (e.eventFormat === "dj") types.add("DJ sets");
     if (categoryTypes[e.category]) types.add(categoryTypes[e.category]);
     if (musicStyles.length || types.has("Live music") || types.has("DJ sets") || types.has("Acoustic sets")) types.add("Music");
-    return {...e, musicStyles, eventTypes:[...types], tagReview:review};
+    const artistTagReview = artist && {styles: artist.evidence.flatMap(a => a.styles),
+      url: artist.evidence[0].url, basis: artist.evidence.map(a => a.name + ": " + a.basis).join(" ")};
+    return {...e, musicStyles, eventTypes:[...types], tagReview:review || artistTagReview || undefined,
+      ...(artist ? {artistGenreEvidence:artist.evidence, unreviewedArtists:artist.remaining} : {})};
   }
   const api = {apply, eligible};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
