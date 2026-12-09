@@ -1173,6 +1173,101 @@
     ],
     "url": "https://www.earshotmedia.com/bridge-city-sinners/",
     "basis": "The artist's publicity agency describes its blend of punk, Appalachian folk, bluegrass and early jazz."
+  },
+  "ignite-oc": {
+    "name": "Ignite",
+    "styles": [
+      "Hardcore",
+      "Punk"
+    ],
+    "url": "https://ignitebandofficial.com/",
+    "basis": "Official band site identifies Orange County hardcore punk and lists the December 10 Portland tour date.",
+    "identityUrls": [
+      "https://www.ignitebandofficial.com/"
+    ]
+  },
+  "berzerk-pdx": {
+    "name": "Berzerk",
+    "styles": [
+      "Punk",
+      "Hardcore"
+    ],
+    "url": "https://berzerk1.bandcamp.com/",
+    "basis": "Artist profile identifies the Portland punk and hardcore band; original Twilight bill lists Berzerk."
+  },
+  "witness-the-end-pdx": {
+    "name": "Witness The End",
+    "styles": [
+      "Punk",
+      "Hardcore"
+    ],
+    "url": "https://witnesstheendhc.bandcamp.com/album/human-error-ep-preview",
+    "basis": "Artist's EP describes Portland hardcore and carries punk and hardcore punk tags.",
+    "identityUrls": [
+      "https://witnesstheendhc.bandcamp.com/"
+    ]
+  },
+  "the-kops-or": {
+    "name": "The Kops",
+    "styles": [
+      "Punk"
+    ],
+    "url": "https://thekops.bandcamp.com/",
+    "basis": "Oregon artist describes its music as punk satire; Trans Panic's own event announcement confirms the shared Punkmas bill.",
+    "identityUrls": [
+      "https://www.thekops.band/"
+    ]
+  },
+  "trans-panic-pdx": {
+    "name": "Trans Panic",
+    "styles": [
+      "Punk"
+    ],
+    "url": "https://transpanic.com/",
+    "basis": "Band's site identifies Portland queer punk and confirms its December 12 Punkmas appearance.",
+    "identityUrls": [
+      "https://transpanicpunk.bandcamp.com/"
+    ]
+  },
+  "mount-saturn-pnw": {
+    "name": "Mount Saturn",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://mountsaturn.bandcamp.com/album/o-great-moon",
+    "basis": "Artist's release lists doom and heavy metal and identifies the Bellingham band.",
+    "identityUrls": [
+      "https://mountsaturn.bandcamp.com/"
+    ]
+  },
+  "clyde-milltailers": {
+    "name": "Clyde McGee & The Milltailers",
+    "styles": [
+      "Americana",
+      "Folk & bluegrass"
+    ],
+    "url": "https://flailrecords.com/pages/clyde-the-milltailers",
+    "basis": "Record label describes Americana, folk and Appalachian old-time music."
+  },
+  "drowsy-pdx": {
+    "name": "Drowsy",
+    "styles": [
+      "Indie & alternative",
+      "R&B & soul"
+    ],
+    "url": "https://www.bandsintown.com/e/109167827-deaf-dreamer-at-twilight-cafe-and-bar?came_from=274",
+    "basis": "Artist-specific concert announcement for the same December 13 Twilight release show describes Drowsy as Portland indie rock and alternative R&B."
+  },
+  "slender-gems-pdx": {
+    "name": "Slender Gems",
+    "styles": [
+      "Rock"
+    ],
+    "url": "https://slendergems.bandcamp.com/album/weaving-the-wind",
+    "basis": "Portland band's release is tagged rock.",
+    "identityUrls": [
+      "https://slendergems.bandcamp.com/"
+    ]
   }
 };
   const artistBills = {
@@ -1182,12 +1277,13 @@
     "date": "2026-12-10",
     "url": "https://twilightcafeandbar.com/event/467469/Ignite-w-Year-of-the-Cobra-Guest",
     "artists": [
-      "year-of-the-cobra"
+      "ignite-oc",
+      "year-of-the-cobra",
+      "berzerk-pdx",
+      "witness-the-end-pdx"
     ],
-    "remaining": [
-      "Ignite",
-      "Guest (TBA)"
-    ]
+    "remaining": [],
+    "currentListingUrl": "https://www.twilightcafeandbar.com/event/467469/ignite-w-year-of-the-cobra-berzerk-witness-the-end"
   },
   "auto-twilight-2026-12-17-0e8fa286da6f": {
     "title": "Wizzerd w/ LáGoon, Mount Saturn",
@@ -1196,11 +1292,10 @@
     "url": "https://www.twilightcafeandbar.com/event/469685/wizzerd-w-lagoon-mount-saturn",
     "artists": [
       "wizzerd",
-      "lagoon-pdx"
+      "lagoon-pdx",
+      "mount-saturn-pnw"
     ],
-    "remaining": [
-      "Mount Saturn"
-    ]
+    "remaining": []
   },
   "auto-soundcontrol-pdx-2026-12-20-7e9fe44c6451": {
     "title": "Early Moods, H.O.G., Stainless",
@@ -1422,12 +1517,12 @@
     "date": "2026-12-12",
     "url": "https://www.twilightcafeandbar.com/event/468999/punkmas-4-a-benefit-for-new-avenues-for-youth-w-systemic-collapse-the-seditionist-the-kops-trans-panic",
     "artists": [
-      "systemic-collapse"
+      "systemic-collapse",
+      "the-kops-or",
+      "trans-panic-pdx"
     ],
     "remaining": [
-      "The Seditionist",
-      "The Kops",
-      "Trans Panic"
+      "The Seditionist"
     ]
   },
   "auto-hawthorne-theatre-2027-03-09-16c009e325cf": {
@@ -1453,6 +1548,46 @@
     "remaining": [
       "Full supporting lineup not verified"
     ]
+  },
+  "auto-twilight-2026-12-11-a8be39e679a1": {
+    "title": "Clyde McGee & The Milltailers, Jesco Payne & the Pain Killers, Brooklyn Del & The Revelators",
+    "venue": "Twilight Cafe and Bar",
+    "date": "2026-12-11",
+    "url": "https://www.twilightcafeandbar.com/event/468545/clyde-mcgee-the-milltailers-jesco-payne-the-pain-killers-brooklyn-del-the-revelators",
+    "artists": [
+      "clyde-milltailers"
+    ],
+    "remaining": [
+      "Jesco Payne & the Pain Killers",
+      "Brooklyn Del & The Revelators"
+    ]
+  },
+  "auto-twilight-2026-12-13-29015bf556f4": {
+    "title": "Drowsy (Record Release Show) w/ Rapid Eye, Deaf Dreamer",
+    "venue": "Twilight Cafe and Bar",
+    "date": "2026-12-13",
+    "url": "https://www.twilightcafeandbar.com/event/468883/drowsy-record-release-show-w-rapid-eye-deaf-dreamer",
+    "artists": [
+      "drowsy-pdx"
+    ],
+    "remaining": [
+      "Rapid Eye",
+      "Deaf Dreamer"
+    ]
+  },
+  "auto-twilight-2026-12-18-6a765a48fe4d": {
+    "title": "Simple Shapes w/ Blister, Slender Gems, Mr. Boy",
+    "venue": "Twilight Cafe and Bar",
+    "date": "2026-12-18",
+    "url": "https://www.twilightcafeandbar.com/event/469098/simple-shapes-w-blister-slender-gems-mr-boy",
+    "artists": [
+      "slender-gems-pdx"
+    ],
+    "remaining": [
+      "Simple Shapes",
+      "Blister",
+      "Mr. Boy"
+    ]
   }
 };
   // A source-listed name is not identity evidence on its own. Match an explicit
@@ -1467,15 +1602,30 @@
   function identityName(value) {
     return typeof value === "string" ? value.normalize("NFC").trim().replace(/\s+/g," ").toLowerCase() : "";
   }
+  // Share the exact same match logic between ingestion and diagnostics.
+  function inspectArtistIdentity(performer) {
+    const name = typeof performer?.name === "string" ? performer.name.trim() : "";
+    const links = new Set((Array.isArray(performer?.urls) ? performer.urls : []).map(identityUrl).filter(Boolean));
+    const registry = Object.values(artists);
+    const nameMatches = registry.filter(a => identityName(a.name) === identityName(name));
+    const linkMatches = registry.filter(a => [a.url, ...(a.identityUrls || [])].some(url => links.has(identityUrl(url))));
+    const matches = name ? nameMatches.filter(a => linkMatches.includes(a)) : [];
+    const reason = !name ? "missing-name" : matches.length === 1 ? "matched" :
+      matches.length > 1 ? "ambiguous-identity" : !links.size ? "missing-identity-link" :
+      nameMatches.length ? "name-known-link-mismatch" :
+      linkMatches.length ? "link-known-name-mismatch" : "registry-gap";
+    return {name, links:[...links], matches, reason, nameCandidates:nameMatches.length, linkCandidates:linkMatches.length};
+  }
+  function diagnoseSourceArtist(performer) {
+    const {matches, ...diagnostic} = inspectArtistIdentity(performer);
+    return diagnostic;
+  }
   function sourceArtistReview(performers) {
     if (!Array.isArray(performers) || !performers.length) return null;
     const evidence = [], remaining = [];
     for (const performer of performers.slice(0,30)) {
-      const name = typeof performer?.name === "string" ? performer.name.trim() : "";
+      const {name,matches} = inspectArtistIdentity(performer);
       if (!name) continue;
-      const links = new Set((Array.isArray(performer.urls) ? performer.urls : []).map(identityUrl).filter(Boolean));
-      const matches = Object.values(artists).filter(a => identityName(a.name) === identityName(name) &&
-        [a.url, ...(a.identityUrls || [])].some(url => links.has(identityUrl(url))));
       if (matches.length === 1) {
         if (!evidence.includes(matches[0])) evidence.push(matches[0]);
       } else if (!remaining.includes(name)) remaining.push(name);
@@ -1553,7 +1703,7 @@
     return {...e, musicStyles, eventTypes:[...types], tagReview:review || artistTagReview || undefined,
       ...(artist ? {artistGenreEvidence:artist.evidence, unreviewedArtists:artist.remaining} : {})};
   }
-  const api = {apply, eligible, sourceArtistReview};
+  const api = {apply, eligible, sourceArtistReview, diagnoseSourceArtist};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.SHOWS_TAGS = api;
 })();
