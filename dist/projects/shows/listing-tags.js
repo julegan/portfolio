@@ -1455,10 +1455,40 @@
     ]
   }
 };
+  // A source-listed name is not identity evidence on its own. Match an explicit
+  // artist URL against a reviewed record, and reject ambiguous matches.
+  function identityUrl(value) {
+    try {
+      const u = new URL(value);
+      if (u.protocol !== "https:" || u.username || u.password || u.port || u.search || u.hash) return null;
+      return u.origin + u.pathname.replace(/\/+$/, "");
+    } catch (_) { return null; }
+  }
+  function identityName(value) {
+    return typeof value === "string" ? value.normalize("NFC").trim().replace(/\s+/g," ").toLowerCase() : "";
+  }
+  function sourceArtistReview(performers) {
+    if (!Array.isArray(performers) || !performers.length) return null;
+    const evidence = [], remaining = [];
+    for (const performer of performers.slice(0,30)) {
+      const name = typeof performer?.name === "string" ? performer.name.trim() : "";
+      if (!name) continue;
+      const links = new Set((Array.isArray(performer.urls) ? performer.urls : []).map(identityUrl).filter(Boolean));
+      const matches = Object.values(artists).filter(a => identityName(a.name) === identityName(name) &&
+        [a.url, ...(a.identityUrls || [])].some(url => links.has(identityUrl(url))));
+      if (matches.length === 1) {
+        if (!evidence.includes(matches[0])) evidence.push(matches[0]);
+      } else if (!remaining.includes(name)) remaining.push(name);
+    }
+    if (!evidence.length && !remaining.length) return null;
+    // JSON-LD may describe only the headliner. Never assert complete lineup coverage.
+    return {evidence, remaining:[...remaining,"Full source lineup not independently verified"]};
+  }
   function artistReview(e) {
     const binding = artistBills[e.id];
     if (!binding || binding.title !== e.title || binding.venue !== e.venue ||
-        binding.url !== e.url || binding.date !== String(e.startsAt || "").slice(0,10)) return null;
+        binding.url !== e.url || binding.date !== String(e.startsAt || "").slice(0,10))
+      return e.category === "Music" ? sourceArtistReview(e.sourcePerformers) : null;
     const evidence = binding.artists.map(id => artists[id]);
     if (!evidence.length || evidence.some(a => !a)) return null;
     return {evidence, remaining: [...binding.remaining]};
@@ -1518,12 +1548,12 @@
     if (e.eventFormat === "dj") types.add("DJ sets");
     if (categoryTypes[e.category]) types.add(categoryTypes[e.category]);
     if (musicStyles.length || types.has("Live music") || types.has("DJ sets") || types.has("Acoustic sets")) types.add("Music");
-    const artistTagReview = artist && {styles: artist.evidence.flatMap(a => a.styles),
-      url: artist.evidence[0].url, basis: artist.evidence.map(a => a.name + ": " + a.basis).join(" ")};
+    const artistTagReview = artist?.evidence.length ? {styles: artist.evidence.flatMap(a => a.styles),
+      url: artist.evidence[0].url, basis: artist.evidence.map(a => a.name + ": " + a.basis).join(" ")} : undefined;
     return {...e, musicStyles, eventTypes:[...types], tagReview:review || artistTagReview || undefined,
       ...(artist ? {artistGenreEvidence:artist.evidence, unreviewedArtists:artist.remaining} : {})};
   }
-  const api = {apply, eligible};
+  const api = {apply, eligible, sourceArtistReview};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.SHOWS_TAGS = api;
 })();
