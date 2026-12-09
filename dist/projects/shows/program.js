@@ -55,6 +55,21 @@
       accessUrl: "https://wonderballroom.com/ada-accessibility/"
     }
   };
+  // Source-confirmed lineup correction on the same provider occurrence. Keep
+  // the raw snapshot and stable ID unchanged until canonical data refresh.
+  // Apply after tag review so the original exact occurrence binding still works.
+  function currentLineup(e) {
+    if (e.id !== "twilight-cafe-and-bar-ignite-with-year-of-the-cobra-and-guest-2026-12-10" ||
+        e.title !== "Ignite with Year of the Cobra and guest" ||
+        e.venue !== "Twilight Cafe and Bar" ||
+        e.startsAt.slice(0,10) !== "2026-12-10" ||
+        e.url !== "https://twilightcafeandbar.com/event/467469/Ignite-w-Year-of-the-Cobra-Guest") return e;
+    const url = "https://www.twilightcafeandbar.com/event/467469/ignite-w-year-of-the-cobra-berzerk-witness-the-end";
+    return {...e,title:"Ignite w/ Year of the Cobra, Berzerk, Witness The End",
+      description:"West Coast tour opening night with Year of the Cobra, Berzerk and Witness The End. Doors 7:30 PM.",
+      url,sourceCheckedAt:"2026-12-08",
+      sources:[...(e.sources || []),{name:"Twilight Cafe and Bar — updated lineup",url,kind:"organizer",checkedAt:"2026-12-08"}]};
+  }
   function prepare(records) {
     const hasDestination = records.some(e => e.id === frost);
     return records.filter(e => e.id !== formerFrost || !hasDestination).map(e => {
@@ -62,7 +77,7 @@
       const sources = (e.sources || []).map(s => s.url === e.url ? {...s, checkedAt: notes[e.id].sourceCheckedAt} : s);
       if (e.id === frost) sources.push({name: "Wonder Ballroom move notice", url: wonderNotice, kind: "organizer", checkedAt: "2026-12-06"});
       return {...e, ...notes[e.id], sources};
-    }).map(listingTags.apply);
+    }).map(listingTags.apply).map(currentLineup);
   }
   function resolveId(id, records) {
     return id === formerFrost && records.some(e => e.id === frost) ? frost : id;
