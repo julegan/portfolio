@@ -998,6 +998,181 @@
     ],
     "url": "https://darkdescentrecords.bandcamp.com/album/defiled-in-oblivion",
     "basis": "Label's release identifies the band's old-school death metal."
+  },
+  "spirit-possession": {
+    "name": "Spirit Possession",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://profoundlorerecords.com/spirit-possession/",
+    "basis": "The band's label describes its black and underground heavy metal."
+  },
+  "puerta-negra": {
+    "name": "Puerta Negra",
+    "styles": [
+      "Goth & darkwave",
+      "Industrial & EBM"
+    ],
+    "url": "https://synthicide.bandcamp.com/album/playa-sola",
+    "basis": "The label describes the Portland duo's EBM and tags the release darkwave and industrial."
+  },
+  "high-on-fire": {
+    "name": "High on Fire",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://highonfireofficial.com/",
+    "basis": "The official band biography identifies its metal career."
+  },
+  "tesseract": {
+    "name": "TesseracT",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://kscopemusic.com/artists/tesseract/",
+    "basis": "The band's label describes its modern metal music."
+  },
+  "wolves-in-the-throne-room": {
+    "name": "Wolves in the Throne Room",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://www.relapse.com/pages/wolves-in-the-throne-room-crypt-of-ancestral-knowledge",
+    "basis": "The label describes its cinematic black metal."
+  },
+  "beyond-creation": {
+    "name": "Beyond Creation",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://season-of-mist.com/bands/beyond-creation/",
+    "basis": "The label identifies its progressive technical death metal."
+  },
+  "decrepit-birth": {
+    "name": "Decrepit Birth",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://agoniarecords.com/en_us/decrepit_birth",
+    "basis": "The band's label describes brutal technical death metal."
+  },
+  "acephalix": {
+    "name": "Acephalix",
+    "styles": [
+      "Metal",
+      "Hardcore"
+    ],
+    "url": "https://20buckspin.bandcamp.com/album/theothanatology",
+    "basis": "The label describes death metal and hardcore in the band's release."
+  },
+  "eluveitie": {
+    "name": "Eluveitie",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://www.eluveitie.ch/",
+    "basis": "The band's official site identifies its folk metal."
+  },
+  "nile": {
+    "name": "Nile",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://nile-official.com/",
+    "basis": "The official band site identifies technical death metal."
+  },
+  "coroner": {
+    "name": "Coroner",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://coronerofficial.com/band/",
+    "basis": "The band's official biography describes its thrash and industrial metal influences."
+  },
+  "black-flag": {
+    "name": "Black Flag",
+    "styles": [
+      "Hardcore"
+    ],
+    "url": "https://www.blackflagband.com/",
+    "basis": "The official band biography describes its American hardcore origins."
+  },
+  "saidan": {
+    "name": "Saidan",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://saidan.bandcamp.com/",
+    "basis": "The artist identifies its music as black metal."
+  },
+  "trha": {
+    "name": "Trhä",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://flowingdownward.bandcamp.com/album/novej-qalhnj-nno",
+    "basis": "The label tags Trhä's release as atmospheric and raw black metal."
+  },
+  "beast-in-black": {
+    "name": "Beast in Black",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://www.nuclearblast.com/pages/beast-in-black",
+    "basis": "The band's label identifies its metal music."
+  },
+  "haken": {
+    "name": "Haken",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://napalmrecords.com/english/haken-in-a-fever-dream-digipak-cd.html",
+    "basis": "The label identifies the tour's namesake release as progressive metal."
+  },
+  "tyr": {
+    "name": "Týr",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://napalmrecords.com/english/tyr-ragnarok-green-lp.html",
+    "basis": "The label describes progressive and folk metal."
+  },
+  "old-cross": {
+    "name": "Old Cross",
+    "styles": [
+      "Punk",
+      "Emo"
+    ],
+    "url": "https://oldcross.bandcamp.com/community",
+    "basis": "The Portland band describes its melodic punk and emo tendencies."
+  },
+  "systemic-collapse": {
+    "name": "Systemic Collapse",
+    "styles": [
+      "Punk",
+      "Hardcore",
+      "Reggae & ska"
+    ],
+    "url": "https://systemiccollapse.bandcamp.com/album/cut-it-out",
+    "basis": "The Portland band's release tags include hardcore punk, punk and ska."
+  },
+  "boundaries": {
+    "name": "Boundaries",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://chugcore.bandcamp.com/album/defector-ep",
+    "basis": "The Connecticut band's label tags its release metalcore, deathcore and metal."
+  },
+  "bridge-city-sinners": {
+    "name": "Bridge City Sinners",
+    "styles": [
+      "Punk",
+      "Folk & bluegrass",
+      "Jazz"
+    ],
+    "url": "https://www.earshotmedia.com/bridge-city-sinners/",
+    "basis": "The artist's publicity agency describes its blend of punk, Appalachian folk, bluegrass and early jazz."
   }
 };
   const artistBills = {
@@ -1064,6 +1239,219 @@
     ],
     "remaining": [
       "Anger Within"
+    ]
+  },
+  "auto-black-water-2026-12-18-b020152f227a": {
+    "title": "NIGHTFELL / SPIRIT POSSESSION / PUERTA NEGRA",
+    "venue": "Black Water",
+    "date": "2026-12-18",
+    "url": "https://bar.blackwaterpdx.com/",
+    "artists": [
+      "spirit-possession",
+      "puerta-negra"
+    ],
+    "remaining": [
+      "Nightfell"
+    ]
+  },
+  "auto-roseland-2026-12-30-e9b883896dc5": {
+    "title": "High On Fire",
+    "venue": "Roseland Theater",
+    "date": "2026-12-30",
+    "url": "https://roselandpdx.com/event/high-on-fire/roseland-theater/portland-oregon/",
+    "artists": [
+      "high-on-fire"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-roseland-2027-01-26-b6554e94fbdd": {
+    "title": "TesseracT",
+    "venue": "Roseland Theater",
+    "date": "2027-01-26",
+    "url": "https://roselandpdx.com/event/tesseract/roseland-theater/portland-oregon/",
+    "artists": [
+      "tesseract"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-wonder-ballroom-2027-02-09-cba3ae68a926": {
+    "title": "Wolves In The Throne Room",
+    "venue": "Wonder Ballroom",
+    "date": "2027-02-09",
+    "url": "https://wonderballroom.com/event/wolves-in-the-throne-room/wonder-ballroom/portland-oregon/",
+    "artists": [
+      "wolves-in-the-throne-room"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-dantes-2027-02-17-f1f798518f39": {
+    "title": "BEYOND CREATION “The Aura” 15th Anniversary Tour with Decrepit Birth & Vulvodynia",
+    "venue": "Dante's",
+    "date": "2027-02-17",
+    "url": "https://www.danteslive.com/tm-event/beyond-creation-the-aura-15th-anniversary-tour-with-decrepit-birth-vulvodynia/",
+    "artists": [
+      "beyond-creation",
+      "decrepit-birth"
+    ],
+    "remaining": [
+      "Vulvodynia"
+    ]
+  },
+  "auto-soundcontrol-pdx-2027-02-26-e47984094271": {
+    "title": "Acephalix, Sulfuric Cautery, Blood Monolith",
+    "venue": "High Water Mark Lounge",
+    "date": "2027-02-26",
+    "url": "https://www.treetix.com/event/204959/soundcontrol",
+    "artists": [
+      "acephalix"
+    ],
+    "remaining": [
+      "Sulfuric Cautery",
+      "Blood Monolith"
+    ]
+  },
+  "auto-hawthorne-theatre-2027-02-28-c5c8e46957cd": {
+    "title": "Eluveitie",
+    "venue": "Hawthorne Theatre",
+    "date": "2027-02-28",
+    "url": "https://hawthornetheatre.com/event/eluveitie-2/hawthorne-theatre/portland-oregon/",
+    "artists": [
+      "eluveitie"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-hawthorne-theatre-2027-03-15-b9adce3bdb00": {
+    "title": "Nile + Coroner",
+    "venue": "Hawthorne Theatre",
+    "date": "2027-03-15",
+    "url": "https://hawthornetheatre.com/event/nile-coroner/hawthorne-theatre/portland-oregon/",
+    "artists": [
+      "nile",
+      "coroner"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-hawthorne-theatre-2027-01-20-5a511860449a": {
+    "title": "Black Flag",
+    "venue": "Hawthorne Theatre",
+    "date": "2027-01-20",
+    "url": "https://hawthornetheatre.com/event/black-flag-3/hawthorne-theatre/portland-oregon/",
+    "artists": [
+      "black-flag"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-dantes-2027-01-29-a2aba6636b68": {
+    "title": "TRH&Auml; with Saidan & Barbelith",
+    "venue": "Dante's",
+    "date": "2027-01-29",
+    "url": "https://www.danteslive.com/tm-event/trha-with-saidan-barbelith/",
+    "artists": [
+      "trha",
+      "saidan"
+    ],
+    "remaining": [
+      "Barbelith"
+    ]
+  },
+  "auto-roseland-2027-02-25-612c04461719": {
+    "title": "Beast In Black: North American Tour 2027",
+    "venue": "Roseland Theater",
+    "date": "2027-02-25",
+    "url": "https://roselandpdx.com/event/beast-in-black-north-american-tour-2027/roseland-theater/portland-oregon/",
+    "artists": [
+      "beast-in-black"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-hawthorne-theatre-2027-03-12-60aa893a7e8a": {
+    "title": "Haken – In A Fever Dream Tour",
+    "venue": "Hawthorne Theatre",
+    "date": "2027-03-12",
+    "url": "https://hawthornetheatre.com/event/haken-in-a-fever-dream-tour/hawthorne-theatre/portland-oregon/",
+    "artists": [
+      "haken"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-hawthorne-theatre-2027-03-25-061990fa9aa6": {
+    "title": "Tyr & Dynazty",
+    "venue": "Hawthorne Theatre",
+    "date": "2027-03-25",
+    "url": "https://hawthornetheatre.com/event/tyr-dynazty/hawthorne-theatre/portland-oregon/",
+    "artists": [
+      "tyr"
+    ],
+    "remaining": [
+      "Dynazty"
+    ]
+  },
+  "auto-dantes-2026-12-12-0c46b982bc42": {
+    "title": "UGLY SWEATER SHOW! with Old Cross, Carden, Stab In The Dark, & STOP!",
+    "venue": "Dante's",
+    "date": "2026-12-12",
+    "url": "https://www.danteslive.com/tm-event/ugly-sweater-show-with-old-cross-carden-stab-in-the-dark-stop/",
+    "artists": [
+      "old-cross"
+    ],
+    "remaining": [
+      "Carden",
+      "Stab In The Dark",
+      "STOP!"
+    ]
+  },
+  "auto-twilight-2026-12-12-c36ba72e546d": {
+    "title": "PUNKMAS 4! A Benefit for New Avenues for Youth w/ Systemic Collapse, The Seditionist, The Kops, Trans Panic",
+    "venue": "Twilight Cafe and Bar",
+    "date": "2026-12-12",
+    "url": "https://www.twilightcafeandbar.com/event/468999/punkmas-4-a-benefit-for-new-avenues-for-youth-w-systemic-collapse-the-seditionist-the-kops-trans-panic",
+    "artists": [
+      "systemic-collapse"
+    ],
+    "remaining": [
+      "The Seditionist",
+      "The Kops",
+      "Trans Panic"
+    ]
+  },
+  "auto-hawthorne-theatre-2027-03-09-16c009e325cf": {
+    "title": "Boundaries",
+    "venue": "Hawthorne Theatre",
+    "date": "2027-03-09",
+    "url": "https://hawthornetheatre.com/event/boundaries-2/hawthorne-theatre/portland-oregon/",
+    "artists": [
+      "boundaries"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-roseland-2026-12-31-935c7a7a8b0f": {
+    "title": "The Bridge City Sinners",
+    "venue": "Roseland Theater",
+    "date": "2026-12-31",
+    "url": "https://roselandpdx.com/event/the-bridge-city-sinners/roseland-theater/portland-oregon/",
+    "artists": [
+      "bridge-city-sinners"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
     ]
   }
 };
