@@ -9,6 +9,7 @@
   --selected: #eeeae0;
   --selected-ink: #171717;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --program-heading-size: clamp(2.1rem, 4vw, 3.75rem);
 }
 html {
   scroll-behavior: auto;
@@ -59,7 +60,8 @@ html {
 .preview-day { margin: 0 0 2rem; }
 .handbill-list { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; }
 .preview-day-heading {
-  position: static;
+  position: sticky;
+  top: var(--masthead-height, 0px);
   justify-content: space-between;
   align-items: center;
   padding: .7rem 0 .9rem;
@@ -67,7 +69,7 @@ html {
 }
 .preview-day-heading h2, .venue-index h2 {
   margin: 0;
-  font-size: clamp(2.1rem, 4vw, 3.75rem);
+  font-size: var(--program-heading-size);
   letter-spacing: -.06em;
   line-height: 1;
 }
@@ -79,6 +81,8 @@ html {
   margin-top: .38rem;
 }
 .preview-day-heading > span { font: .7rem/1.4 var(--mono); }
+/* Leave room for the pinned weekday, date and padding when scrolling to a bill. */
+.handbill-list > [data-event] { scroll-margin-top: calc(var(--program-heading-size) + 3.2rem); }
 .preview-event {
   display: flex;
   align-items: center;
