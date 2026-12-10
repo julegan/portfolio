@@ -387,13 +387,13 @@
     $("filterPanel").hidden=!filterPanelOpen;
     $("filterToggle").setAttribute("aria-expanded",String(filterPanelOpen));
     const bar=$("activeFilters");
-    const offset=bar.querySelector(".active-filter-chips")?.scrollLeft || 0;
+    const offset=bar.querySelector?.(".active-filter-chips")?.scrollLeft || 0;
     bar.hidden=!filters.length;
     bar.innerHTML=filters.length ? '<div class="active-filter-chips">'+filters.map(({key,label,value})=>
       '<button type="button" class="preview-active-filter" data-remove-filter="'+esc(key)+'" data-filter-value="'+esc(value)+'" aria-label="Remove '+esc(label)+' filter">'+
       '<span class="active-filter-label">'+esc(label)+'</span><span aria-hidden="true">×</span></button>').join("")+
       '</div><button type="button" class="active-filter-clear" data-clear-active>Clear all</button>' : "";
-    const chips=bar.querySelector(".active-filter-chips");
+    const chips=bar.querySelector?.(".active-filter-chips");
     if(chips) chips.scrollLeft=offset;
   }
   function render() {
