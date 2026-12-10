@@ -46,8 +46,8 @@
   };
   const shiftDay=(day,n)=>{const d=new Date(day+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
   const weekBounds=now=>{const day=localDay(now),dow=new Date(day+"T12:00:00Z").getUTCDay(),start=shiftDay(day,-(dow+6)%7);return [start,shiftDay(start,6)];};
-  const core=/^(metal|punk|hardcore|metalcore|death metal|black metal|doom metal|thrash metal|crust|grindcore|post-hardcore|crossover)$/i;
-  const adjacent=/^(goth|darkwave|industrial|post-punk|noise|experimental|experimental & avant-garde)$/i;
+  const core=/^(metal|punk|hardcore|metalcore|death metal|black metal|doom metal|thrash metal|crust|grindcore|post-hardcore|crossover|goth|darkwave|goth & darkwave|deathrock|coldwave|industrial|industrial & ebm|ebm|post-punk)$/i;
+  const adjacent=/^(noise|noise & experimental|experimental|experimental & avant-garde)$/i;
   const tier=e=>e.musicStyles.some(t=>core.test(t))?0:e.musicStyles.some(t=>adjacent.test(t))?1:2;
   const billKey=e=>String(e.title||"").toLowerCase().replace(/\s*[—–-]\s*\d{1,2}:\d{2}\s*(?:am|pm)\s*show\s*$/i,"").trim();
   const hash=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;};
@@ -122,8 +122,15 @@
         {name:"Gaytheist / Hex Records — metallic hardcore, punk and noise rock",url:"https://hexrecords.bandcamp.com/album/gaytheist-the-mustache-stays",kind:"artist",checkedAt:"2026-12-09"}]};
   }
   function statusNote(e) {
-    if(e.id!=="auto-the-off-beat-2026-12-12-ccaeaa88a3da")return e;
-    return {...e,statusReview:"Status unconfirmed — original listing could not be reverified December 9. Check with The Off Beat before making plans."};
+    if(e.id==="auto-holocene-2026-12-10-fe011809e484" && e.title==="daine – w/ Eilish Constance – All Ages" && e.venue==="Holocene" && e.startsAt.slice(0,10)==="2026-12-10" && e.url==="https://www.holocene.org/event/daine-w-eilish-constance-all-ages/holocene/portland/") {
+      const source="https://www.holocene.org/events/2026-12-10-postponed-daine-w-eilish-constance";
+      return {...e,eventStatus:"postponed",statusReview:"Postponed — Holocene confirms illness; new date not announced. Original tickets will be honored.",sources:[...(e.sources||[]),{kind:"organizer",url:source,title:"Official postponement notice",checkedAt:"2026-12-10"}]};
+    }
+    // The original listing is inaccessible; absence from other calendars is not cancellation evidence.
+    // Match the dated occurrence so an organizer correction or reschedule cannot inherit this warning.
+    if(e.id!=="auto-the-off-beat-2026-12-12-ccaeaa88a3da" || e.title!=="12/12 Bleakfest" || e.venue!=="The Off Beat" || String(e.startsAt||"").slice(0,10)!=="2026-12-12" || e.url!=="https://calendar.friendsofnoise.org/shows/12-12-bleakfest-december-12-2026-756862")return e;
+    if(e.sourceCheckedAt>="2026-12-10" || /(?:cancel|postpon|reschedul|withdrawn)/i.test(String(e.eventStatus||e.status||"")))return e;
+    return {...e,statusReview:"Status unconfirmed — original listing could not be reverified December 10. Check with The Off Beat before making plans."};
   }
   const venues = {
     "jack-london-revue": {
