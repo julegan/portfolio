@@ -355,25 +355,46 @@
         '</article>';
       }).join("")+'</div>';
   }
-  function activeFilterLabels() {
-    const labels=[];
-    if(state.view !== "month" && state.start!==today) labels.push("From "+dateDisplayFormat.format(new Date(state.start+"T12:00:00Z")));
-    if(state.search) labels.push("Search “"+$("search").value.trim()+"”");
-    if(state.eventType) labels.push(state.eventType);
-    if(state.neighborhood) labels.push(state.neighborhood);
-    for(const style of state.styles) labels.push(style);
-    if(state.onlyFree) labels.push("Free");
-    if(state.onlySaved) labels.push("Saved");
-    return labels;
+  function activeFilters() {
+    const filters=[];
+    const add=(key,label,value="")=>filters.push({key,label,value});
+    if(state.view !== "month" && state.start!==today) add("date","From "+dateDisplayFormat.format(new Date(state.start+"T12:00:00Z")));
+    if(state.search) add("search","Search “"+$("search").value.trim()+"”");
+    if(state.eventType) add("eventType",state.eventType);
+    if(state.neighborhood) add("neighborhood",state.neighborhood);
+    for(const style of state.styles) add("style",style,style);
+    if(state.onlyFree) add("free","Free");
+    if(state.onlySaved) add("saved","Saved");
+    return filters;
+  }
+  function activeFilterLabels() { return activeFilters().map(filter=>filter.label); }
+  function clearFilter(key,value) {
+    switch(key) {
+      case "date": state.start=today;state.month=today.slice(0,7);break;
+      case "search": state.search="";$("search").value="";break;
+      case "eventType": state.eventType="";$("eventType").value="";break;
+      case "neighborhood": state.neighborhood="";$("neighborhood").value="";break;
+      case "style": state.styles.delete(value);break;
+      case "free": state.onlyFree=false;break;
+      case "saved": state.onlySaved=false;break;
+    }
+    state.limit=60;
   }
   function renderFilterDisclosure() {
-    const labels=activeFilterLabels();
+    const filters=activeFilters();
     $("searchToggle").setAttribute("aria-label",state.search ? "Search, query active" : "Search");
-    $("filterToggleCount").textContent=labels.length ? " ("+labels.length+")" : "";
+    $("filterToggleCount").textContent=filters.length ? " ("+filters.length+")" : "";
     $("filterPanel").hidden=!filterPanelOpen;
     $("filterToggle").setAttribute("aria-expanded",String(filterPanelOpen));
-    $("activeFilters").innerHTML=labels.slice(0,3).map(label=>'<span class="preview-active-filter">'+esc(label)+'</span>').join("")+
-      (labels.length>3?'<span class="preview-active-filter">+'+(labels.length-3)+' more</span>':"");
+    const bar=$("activeFilters");
+    const offset=bar.querySelector(".active-filter-chips")?.scrollLeft || 0;
+    bar.hidden=!filters.length;
+    bar.innerHTML=filters.length ? '<div class="active-filter-chips">'+filters.map(({key,label,value})=>
+      '<button type="button" class="preview-active-filter" data-remove-filter="'+esc(key)+'" data-filter-value="'+esc(value)+'" aria-label="Remove '+esc(label)+' filter">'+
+      '<span class="active-filter-label">'+esc(label)+'</span><span aria-hidden="true">×</span></button>').join("")+
+      '</div><button type="button" class="active-filter-clear" data-clear-active>Clear all</button>' : "";
+    const chips=bar.querySelector(".active-filter-chips");
+    if(chips) chips.scrollLeft=offset;
   }
   function render() {
     const candidates = matchingContext();
@@ -671,12 +692,36 @@
   $("nextMonth").addEventListener("click",() => changeMonth(1));
   $("freeOnly").addEventListener("click",() => {state.onlyFree=!state.onlyFree;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"free_only",filter_type:"free",filter_value:state.onlyFree,active_filter_count:state.onlyFree?1:0,results_count:filtered().length});});
   $("savedOnly").addEventListener("click",() => {state.onlySaved=!state.onlySaved;state.limit=60;render();});
-  $("clearFilters").addEventListener("click",() => {
+  function clearAllFilters() {
     state.start=today;
     if (state.view !== "month") state.month=today.slice(0,7);
     state.search="";state.neighborhood="";state.eventType="";$("eventType").value="";state.styles.clear();state.onlyFree=false;state.onlySaved=false;state.limit=60;
     stylesExpanded=false;
     $("search").value="";$("neighborhood").value="";render();
+  }
+  $("clearFilters").addEventListener("click",clearAllFilters);
+  $("activeFilters").addEventListener("click",event=>{
+    const button=event.target.closest("[data-remove-filter],[data-clear-active]");
+    if(!button)return;
+    if(button.hasAttribute("data-clear-active")){
+      clearAllFilters();
+      $("filterToggle").focus({preventScroll:true});
+      return;
+    }
+    const previous=[...$("activeFilters").querySelectorAll("[data-remove-filter]")];
+    const index=previous.indexOf(button);
+    clearFilter(button.dataset.removeFilter,button.dataset.filterValue);
+    render();
+    const remaining=[...$("activeFilters").querySelectorAll("[data-remove-filter]")];
+    const next=remaining[Math.min(index,remaining.length-1)] || $("filterToggle");
+    next.focus({preventScroll:true});
+    // Reveal the replacement focus target within the horizontal chip strip.
+    if(remaining.length){
+      const strip=$("activeFilters").querySelector(".active-filter-chips");
+      const a=next.getBoundingClientRect(),b=strip.getBoundingClientRect();
+      if(a.left<b.left)strip.scrollLeft-=b.left-a.left+4;
+      else if(a.right>b.right)strip.scrollLeft+=a.right-b.right+4;
+    }
   });
   $("showMore").addEventListener("click",() => {state.limit+=60;render();});
   $("exportVisible").addEventListener("click",() => download(filtered(),"shows-"+(state.view==="month"?state.month:state.start)+"-events"));
