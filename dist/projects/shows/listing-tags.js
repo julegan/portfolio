@@ -2,6 +2,34 @@
 (() => {
   "use strict";
   const bills = {
+  "auto-dantes-2026-12-17-edd17e3bee60": {
+    "title": "FLY OUT FOR YOUR FUNERAL with Sadboisam, Fa$t50, & Public Skills",
+    "venue": "Dante's",
+    "date": "2026-12-17",
+    "eventUrl": "https://www.danteslive.com/tm-event/fly-out-for-your-funeral-with-sadboisam-fat50-public-skills/",
+    "styles": [
+      "Hardcore"
+    ],
+    "types": [
+      "Live music"
+    ],
+    "url": "https://www.reddit.com/r/portlandmusic/comments/1ygh6fi/my_2_bands_are_headlining_these_2_shows_coming_up/",
+    "basis": "A self-identified band member's dated Dec 9 announcement describes the headliner as mathcore/progressive post-hardcore, corroborating an earlier band self-description (https://www.reddit.com/r/portlandmusic/comments/1lav4b6) and Dante's exact Dec 17 lineup. Supporting act genres not independently confirmed."
+  },
+  "auto-starday-tavern-2026-12-16-23a32e383d96": {
+    "title": "Gnosis",
+    "venue": "Starday Tavern",
+    "date": "2026-12-16",
+    "eventUrl": "https://www.google.com/calendar/event?eid=ZzNoNmYwM2VjMjFkaWk3aTBqcHZta2RkMDRfMjAyNjEyMTdUMDUwMDAwWiBtNTl2amh2Y3YwaWZscHYyaWtub3FsbXVxb0Bn",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "types": [
+      "DJ sets"
+    ],
+    "url": "https://beatoutlaws.com/Events/Starday-Tavern-Gnosis-Drum-Bass-Black-Mas-Party-Feat-Funk-Soul-Bruthaz-and-Gnosis-Crew-2892",
+    "basis": "Exact Dec 16 Starday 9 PM event announcement reproduces Gnosis drum-and-bass resident descriptions and links their own mixes; venue's calendar independently names the Gnosis Drum & Bass program. Full individual set roster not verified."
+  },
   "auto-mississippi-polaris-2026-12-19-0900e6f23921": {
     "title": "A Holiday Spectacular with Mitch & His Merry Melody Makers",
     "venue": "Mississippi Studios",
