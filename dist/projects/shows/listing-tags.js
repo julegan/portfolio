@@ -2,6 +2,76 @@
 (() => {
   "use strict";
   const bills = {
+  "auto-mississippi-polaris-2026-12-19-0900e6f23921": {
+    "title": "A Holiday Spectacular with Mitch & His Merry Melody Makers",
+    "venue": "Mississippi Studios",
+    "date": "2026-12-19",
+    "eventUrl": "https://www.etix.com/ticket/p/59949944/a-holiday-spectacular-with-mitch-his-merry-melody-makers-portland-mississippi-studios",
+    "styles": [
+      "Rock",
+      "R&B & soul"
+    ],
+    "types": [
+      "Live music"
+    ],
+    "url": "https://www.portlandcoverband.com/",
+    "basis": "Artist's own event page confirms Dec 19 Mississippi Studios, 60s/70s rock and soul band performing holiday repertoire with Buddy Jolly."
+  },
+  "auto-revolution-hall-2026-12-19-b6f40920a103": {
+    "title": "Snow Bar Chorale",
+    "venue": "Revolution Hall",
+    "date": "2026-12-19",
+    "eventUrl": "https://www.etix.com/ticket/p/57263739/snow-bar-chorale-portland-revolution-hall",
+    "styles": [],
+    "types": [
+      "Singalongs"
+    ],
+    "url": "https://www.lowbarchorale.com/",
+    "basis": "Organizer confirms Dec 19 Revolution Hall Snow Bar Chorale; organizer's about page describes participatory singing with a live band. Exact holiday repertoire not independently verified."
+  },
+  "auto-alberta-rose-theatre-2026-12-20-880d7509c49f": {
+    "title": "Stumptown Soul Holiday Spectacular — 3:00 PM show",
+    "venue": "Alberta Rose Theatre",
+    "date": "2026-12-20",
+    "eventUrl": "https://www.etix.com/ticket/p/41664852/stumptown-soul-holiday-spectacular-portland-alberta-rose-theatre",
+    "styles": [
+      "R&B & soul"
+    ],
+    "types": [
+      "Live music"
+    ],
+    "url": "https://albertarosetheatre.com/calendar/category/series/stumptown-soul-holiday-spectacular/alberta-rose-theatre/portland-oregon/",
+    "basis": "Original venue confirms 3 PM matinee with soulful holiday repertoire and Portland musicians, including Ural Thomas."
+  },
+  "auto-alberta-rose-theatre-2026-12-20-524c313ad127": {
+    "title": "Stumptown Soul Holiday Spectacular — 7:00 PM show",
+    "venue": "Alberta Rose Theatre",
+    "date": "2026-12-20",
+    "eventUrl": "https://www.etix.com/ticket/p/44031612/stumptown-soul-holiday-spectacular-portland-alberta-rose-theatre",
+    "styles": [
+      "R&B & soul"
+    ],
+    "types": [
+      "Live music"
+    ],
+    "url": "https://albertarosetheatre.com/calendar/category/series/stumptown-soul-holiday-spectacular/alberta-rose-theatre/portland-oregon/",
+    "basis": "Original venue confirms separate 7 PM evening show with soulful holiday repertoire and Portland musicians, including Ural Thomas."
+  },
+  "auto-high-water-2026-12-12-bb096780ab95": {
+    "title": "Left Of The Dial, Hot Honey",
+    "venue": "High Water Mark Lounge",
+    "date": "2026-12-12",
+    "eventUrl": "https://www.treetix.com/event/204953/highwatermark",
+    "styles": [
+      "Americana",
+      "Country"
+    ],
+    "types": [
+      "Live music"
+    ],
+    "url": "https://www.gigsalad.com/left_of_the_dial_portland",
+    "basis": "Original High Water Mark calendar confirms Left of the Dial and Hot Honey on Dec 12; band self-description lists an alt-country repertoire program; separately dated event announcement describes this specific alt-country hootenanny and Americana guest repertoire."
+  },
   "auto-lolas-room-2026-12-12-657be1a8ab69": {
     "title": "2000's Dance Flashback",
     "venue": "Lola's Room",
@@ -1870,6 +1940,59 @@
   // same-name artists, unrelated bills and changed lineups inheriting genres.
   // A nonempty remaining roster is explicitly NOT a complete genre review.
   const artists = {
+  "tracey-nelson-ny": {
+    "name": "Tracey Nelson",
+    "styles": [
+      "Country",
+      "Americana",
+      "Folk & bluegrass",
+      "Indie & alternative",
+      "Rock"
+    ],
+    "url": "https://traceynelson.bandcamp.com/album/hercules",
+    "basis": "Artist's album tags country, Americana, folk and indie rock; the official December 15 OpenDate event confirms Tracey Nelson with Joe Glass."
+  },
+  "joe-glass-chicago": {
+    "name": "Joe Glass",
+    "styles": [
+      "Indie & alternative",
+      "Rock",
+      "Pop",
+      "Singer-songwriter"
+    ],
+    "url": "https://joeglassetc.bandcamp.com/album/snakewards",
+    "basis": "Artist describes scrap-rock and tags indie rock, indie pop and singer-songwriter. Original OpenDate listing confirms the pairing with Tracey Nelson."
+  },
+  "jamoke-pdx": {
+    "name": "Jamoke",
+    "styles": [
+      "Punk",
+      "Rock",
+      "Indie & alternative"
+    ],
+    "url": "https://jamoketheband.bandcamp.com/album/brokenism",
+    "basis": "Portland band's album tags garage punk, garage rock, indie rock and pop punk; Kenton Club names the band on December 19."
+  },
+  "cranefist-pdx": {
+    "name": "Cranefist",
+    "styles": [
+      "Punk",
+      "Rock",
+      "Reggae & ska"
+    ],
+    "url": "https://cranefistridersclub.bandcamp.com/album/fist-and-the-furious",
+    "basis": "Portland band's release tags punk rock, pop punk and ska; Kenton Club names Cranefist on December 19."
+  },
+  "speckle-pdx": {
+    "name": "Speckle",
+    "styles": [
+      "Indie & alternative",
+      "Rock",
+      "Pop"
+    ],
+    "url": "https://speckletheband.bandcamp.com/album/the-last-good-month",
+    "basis": "Portland indie garage rock duo's release tags indie rock, noise pop and garage rock; original No Fun calendar links to this artist on Dec 19."
+  },
   "dr-time-palm-springs": {
     "name": "Dr. Time",
     "styles": [
@@ -3103,6 +3226,44 @@
   }
 };
   const artistBills = {
+  "auto-turn-turn-turn-2026-12-15-4d1cdfcd848e": {
+    "title": "Tracey Nelson + friends",
+    "venue": "Turn! Turn! Turn!",
+    "date": "2026-12-15",
+    "url": "https://app.opendate.io/e/tracey-nelson-friends-december-15-2026-779468",
+    "artists": [
+      "tracey-nelson-ny",
+      "joe-glass-chicago"
+    ],
+    "remaining": []
+  },
+  "auto-kenton-club-2026-12-19-c749993e6c2e": {
+    "title": "Jamoke Family Christmas Jamoke-Cranefist-Appendage-Burner Phone",
+    "venue": "Kenton Club",
+    "date": "2026-12-19",
+    "url": "https://www.kentonclub.com/",
+    "artists": [
+      "jamoke-pdx",
+      "cranefist-pdx"
+    ],
+    "remaining": [
+      "Appendage",
+      "Burner Phone"
+    ]
+  },
+  "auto-no-fun-2026-12-19-3b12f0ac9099": {
+    "title": "You, The Audience • TBA • TBA",
+    "venue": "No Fun",
+    "date": "2026-12-19",
+    "url": "https://www.nofunportland.com/events/you-the-audience-tba-tba",
+    "artists": [
+      "speckle-pdx"
+    ],
+    "remaining": [
+      "Baseball Methodist",
+      "You, The Audience"
+    ]
+  },
   "auto-nova-pdx-2026-12-11-514802050a77": {
     "title": "CHUNK",
     "venue": "Nova PDX",
