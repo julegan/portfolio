@@ -482,7 +482,7 @@
     out.push("END:VCALENDAR");
     return out.join("\r\n")+"\r\n";
   }
-  function download(items, filename) {
+  function download(items, filename, scope) {
     if (!items.length) return;
     const blob = new Blob([makeIcs(items)], {type:"text/calendar;charset=utf-8"});
     const url = URL.createObjectURL(blob);
@@ -490,6 +490,7 @@
     a.href = url; a.download = filename + ".ics";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
+    track("shows_calendar_export",{interaction:"calendar_export",component:"ics_download",value:scope,results_count:items.length});
   }
   function googleLink(e) {
     const u = new URL("https://calendar.google.com/calendar/render");
@@ -726,6 +727,7 @@
   $("neighborhood").addEventListener("change",e => {state.neighborhood=e.target.value;state.limit=60;render();track("shows_filter_apply",{interaction:"filter_apply",component:"neighborhood",filter_type:"neighborhood",filter_value:state.neighborhood||"all",active_filter_count:state.neighborhood?1:0,results_count:filtered().length});});
   $("jumpToday").addEventListener("click",() => {
     state.start=today;state.month=today.slice(0,7);state.view="dates";$("fromDate").value=today;state.limit=60;render();
+    track("shows_today_view",{interaction:"today_view",component:"jump_today",view:"dates"});
   });
   $("previousMonth").addEventListener("click",() => changeMonth(-1));
   $("nextMonth").addEventListener("click",() => changeMonth(1));
@@ -763,7 +765,7 @@
     }
   });
   $("showMore").addEventListener("click",() => {state.limit+=60;render();});
-  $("exportVisible").addEventListener("click",() => download(filtered(),"shows-"+(state.view==="month"?state.month:state.start)+"-events"));
+  $("exportVisible").addEventListener("click",() => download(filtered(),"shows-"+(state.view==="month"?state.month:state.start)+"-events","visible"));
   $("results").addEventListener("click",event => {
     if (event.target.closest("[data-leave-saved]")) {
       state.onlySaved = false;
@@ -792,8 +794,8 @@
       return;
     }
     const hit=event.target.closest("button");if(!hit)return;
-    if(hit.dataset.ics){const e=events.find(x=>x.id===hit.dataset.ics);if(e)download([e],"shows-"+e.id);}
-    if(hit.dataset.series){const list=events.filter(x=>x.seriesId===hit.dataset.series);download(list,"shows-series-"+hit.dataset.series);}
+    if(hit.dataset.ics){const e=events.find(x=>x.id===hit.dataset.ics);if(e)download([e],"shows-"+e.id,"single");}
+    if(hit.dataset.series){const list=events.filter(x=>x.seriesId===hit.dataset.series);download(list,"shows-series-"+hit.dataset.series,"series");}
     if (hit.dataset.save) {
       const id = hit.dataset.save;
       if (saved.has(id)) saved.delete(id); else saved.add(id);
@@ -844,6 +846,14 @@
     (poster || wrap).remove();
   },true);
   render();
+  // A rendered visit is not a session: GA4 supplies session identity and timing.
+  // Wait for the shared deferred analytics loader; no additional visitor identifiers.
+  function reportVisit() {
+    track("shows_visit",{interaction:"visit",component:"calendar_entry",view:state.view,
+      value:state.view==="dates"&&state.start===today?"today":state.view==="dates"?"other_date":"other_view"});
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",reportVisit,{once:true});
+  else reportVisit();
   // New share links use ?event=; keep existing bookmarked #event= links working.
   const queryEvent = new URL(location.href).searchParams.get("event");
   let hashEvent = null;
