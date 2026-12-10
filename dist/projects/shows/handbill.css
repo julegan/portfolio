@@ -55,7 +55,60 @@ html {
 .handbill-nav button:hover { color: var(--ink); }
 #searchPanel, #filterPanel { padding-block: 1rem; border-bottom: 1px solid var(--hair); }
 #filterPanel:not([hidden]) { display: block; }
-#activeFilters:not(:empty) { margin-block: .5rem; }
+/* Keep removable filters within the sticky masthead, without adding rows as tags accumulate. */
+#activeFilters[hidden] { display: none; }
+#activeFilters:not([hidden]) {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+  margin: 0;
+  padding: .3rem 0 .45rem;
+  border-top: 1px solid var(--hair);
+  overflow: visible;
+}
+.active-filter-chips {
+  display: flex;
+  flex: 1 1 0;
+  gap: .4rem;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+#activeFilters .preview-active-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 0 0 auto;
+  min-height: 44px;
+  max-width: 15rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 650;
+}
+.active-filter-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#activeFilters .preview-active-filter > [aria-hidden] { font-size: 1.15rem; line-height: 1; }
+.active-filter-clear {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 .2rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#activeFilters button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#activeFilters button:hover { border-color: var(--ink); }
 .preview-summary { margin: .7rem 0 .35rem; font: .69rem/1.5 var(--mono); color: var(--sub); }
 .preview-day { margin: 0 0 2rem; }
 .handbill-list { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; }
