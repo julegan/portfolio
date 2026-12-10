@@ -490,7 +490,7 @@
     a.href = url; a.download = filename + ".ics";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    track("shows_calendar_export",{interaction:"calendar_export",component:"ics_download",value:scope,results_count:items.length});
+    track("shows_calendar_export",{interaction:"calendar_export",component:"ics_"+scope});
   }
   function googleLink(e) {
     const u = new URL("https://calendar.google.com/calendar/render");
@@ -849,8 +849,8 @@
   // A rendered visit is not a session: GA4 supplies session identity and timing.
   // Wait for the shared deferred analytics loader; no additional visitor identifiers.
   function reportVisit() {
-    track("shows_visit",{interaction:"visit",component:"calendar_entry",view:state.view,
-      value:state.view==="dates"&&state.start===today?"today":state.view==="dates"?"other_date":"other_view"});
+    track("shows_visit",{interaction:"visit",component:"calendar_entry",
+      view:$("eventDialog").open?"event_detail":state.view==="dates"&&state.start===today?"today":state.view});
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",reportVisit,{once:true});
   else reportVisit();
