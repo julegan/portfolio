@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./styles.css?v=20261024a">
   <link rel="stylesheet" href="./preview.css?v=20261206-handbill">
   <link rel="stylesheet" href="./theme.css?v=20261206-handbill">
-  <link rel="stylesheet" href="./handbill.css?v=20261208-sticky-days">
+  <link rel="stylesheet" href="./handbill.css?v=20261209-filter-chips">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to events</a>
@@ -33,10 +33,10 @@
         <button type="button" id="searchToggle" aria-expanded="false" aria-controls="searchPanel">Search</button>
         <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">Filters<span id="filterToggleCount"></span></button>
       </nav>
+      <div class="preview-active-filters" id="activeFilters" role="group" aria-label="Active filters" hidden></div>
     </header>
     <label class="preview-search preview-search-primary" id="searchPanel" for="search" hidden>Search events or venues
       <input type="search" id="search" autocomplete="off" placeholder="Band, venue, genre, artist…"></label>
-    <div class="preview-active-filters" id="activeFilters" aria-live="polite"></div>
     <div id="filterPanel" hidden class="preview-filter-panel">
       <section class="preview-filters" aria-label="Find events">
         <label class="preview-date" for="fromDate" id="fromDateLabel">From date
@@ -113,7 +113,7 @@
   <script src="./program.js?v=5e4f3a1548fc"></script>
   <script src="./places.js?v=3979cf0171c4"></script>
   <script src="./events.js?v=dfb426fcf425"></script>
-  <script src="./app.js?v=20261206-tags"></script>
+  <script src="./app.js?v=20261209-filter-chips"></script>
   <script src="./feedback.js?v=20261104-turnstile"></script>
 </body>
 </html>
