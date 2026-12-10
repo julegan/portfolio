@@ -365,12 +365,14 @@
     "venue": "Mississippi Pizza / Atlantis Lounge",
     "date": "2026-12-18",
     "eventUrl": "https://mississippipizza.com/event/baz-moto/",
-    "styles": [],
+    "styles": [
+      "Rock"
+    ],
     "types": [
       "Live music"
     ],
-    "url": "https://mississippipizza.com/event/baz-moto/",
-    "basis": "Venue confirms instrumentalists and vocalists; earlier bands do not establish current genre."
+    "url": "https://www.bazmotomusic.com/",
+    "basis": "Band's dated Dec 18 calendar describes rocking holiday hits; official venue describes live cover repertoire including Time Warp. Separate Dec 27 darkwave program is not evidence for this date."
   },
   "auto-revolution-hall-2026-12-18-7f9e9175dc86": {
     "title": "Mohanad Elshieky: Green Books",
@@ -523,8 +525,8 @@
     "types": [
       "Live music"
     ],
-    "url": "https://www.nofunportland.com/",
-    "basis": "Official No Fun calendar confirms Dec 12 Softgaze and Greyhound Go with music starting at 8 PM. Artist genre not independently confirmed."
+    "url": "https://www.nofunportland.com/events/softgaze-greyhound-go",
+    "basis": "Updated official event confirms two acts, Dec 12, 7 PM doors and 8 PM music. Artist genres remain unverified."
   },
   "auto-revolution-hall-2026-12-15-205265c2a311": {
     "title": "Criminal Presents: Don't Worry with Phoebe Judge",
@@ -561,8 +563,8 @@
     "types": [
       "Live music"
     ],
-    "url": "https://portlandsongwritersguild.com/events",
-    "basis": "Original organizer confirms Dec 17 Mississippi Studios and original seasonal music written and performed by Portland artists. Diverse roster/genre not independently confirmed."
+    "url": "https://portlandsongwritersguild.com/events/holiday-hits-vol5",
+    "basis": "Organizer confirms Dec 17 live performance of twelve new collaboratively written holiday songs; no uniform genre or full artist roster established."
   },
   "auto-black-water-2026-12-17-dac6bc5e7035": {
     "title": "SAD GIRL : SOLSTICE DRAG",
