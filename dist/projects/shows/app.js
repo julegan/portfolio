@@ -209,11 +209,11 @@
       featuredCurrent=slides[featuredOffset].dataset.event;
       deck.closest(".weekly-bill").querySelector(".feature-counter").textContent=(featuredOffset+1)+" / "+slides.length;
     }
-    function go(index){update((index+slides.length)%slides.length);deck.scrollLeft=slides[featuredOffset].offsetLeft-deck.offsetLeft;}
+    function go(index){update((index+slides.length)%slides.length);deck.scrollLeft=slides[featuredOffset].offsetLeft;}
     go(featuredOffset);
     deck.addEventListener("scroll",()=>{
       let i=0,best=Infinity;
-      slides.forEach((s,n)=>{const d=Math.abs(s.offsetLeft-deck.offsetLeft-deck.scrollLeft);if(d<best){i=n;best=d;}});
+      slides.forEach((s,n)=>{const d=Math.abs(s.offsetLeft-deck.scrollLeft);if(d<best){i=n;best=d;}});
       if(i!==featuredOffset)update(i);
     },{passive:true});
     deck.addEventListener("keydown",event=>{
@@ -588,6 +588,7 @@
             ${e.subtitle && !importedSubtitle && !movedSubtitle ? '<p class="sheet-subtitle">'+esc(e.subtitle)+'</p>' : ""}
             <p class="sheet-venue">${esc(e.venue)}</p>
             ${e.movedFrom ? '<p class="sheet-move">Moved to '+esc(e.venue)+' from '+esc(e.movedFrom)+'</p>' : ""}
+            ${e.statusReview ? '<p class="sheet-move">'+esc(e.statusReview)+'</p>' : ""}
             <p class="sheet-time">${timing.map(t => "<span>"+esc(t)+"</span>").join("")}</p>
             <div class="sheet-actions">
               <a class="sheet-primary" data-outbound="official_listing" data-event-id="${id}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Official listing ${externalArrow}</a>
