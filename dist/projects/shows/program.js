@@ -150,6 +150,14 @@
   // the raw snapshot and stable ID unchanged until canonical data refresh.
   // Apply after tag review so the original exact occurrence binding still works.
   function currentLineup(e) {
+    if (e.id==="indie-no-softgaze-greyhound-go-support-tba-2026-12-12" && e.title==="Softgaze • Greyhound Go • support TBA" &&
+        e.venue==="No Fun" && e.startsAt.slice(0,10)==="2026-12-12" &&
+        e.url==="https://www.nofunportland.com/events/softgaze-tba-tba" && (e.sourceCheckedAt||"")<="2026-12-10") {
+      const url="https://www.nofunportland.com/events/softgaze-greyhound-go";
+      return {...e,title:"Softgaze • Greyhound Go",description:"Live music with Softgaze and Greyhound Go. $10 cash at the door, 21+; doors 7 PM, music 8 PM.",url,
+        startsAt:"2026-12-12T20:00:00-08:00",startTimeKind:"show",doorsAt:"2026-12-12T19:00:00-08:00",endsAt:"2026-12-12T23:00:00-08:00",age:"21+",price:"$10 at door (cash only)",
+        sourceCheckedAt:"2026-12-10",sources:[...(e.sources||[]),{name:"No Fun official updated lineup",url,kind:"organizer",checkedAt:"2026-12-10"}]};
+    }
     if (e.id==="auto-turn-turn-turn-2026-12-15-4d1cdfcd848e" && e.title==="Tracey Nelson + friends" &&
         e.venue==="Turn! Turn! Turn!" && e.startsAt.slice(0,10)==="2026-12-15" &&
         e.url==="https://app.opendate.io/e/tracey-nelson-friends-december-15-2026-779468" && (e.sourceCheckedAt||"")<="2026-12-10") {
