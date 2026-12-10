@@ -150,6 +150,22 @@
   // the raw snapshot and stable ID unchanged until canonical data refresh.
   // Apply after tag review so the original exact occurrence binding still works.
   function currentLineup(e) {
+    if (e.id==="auto-turn-turn-turn-2026-12-15-4d1cdfcd848e" && e.title==="Tracey Nelson + friends" &&
+        e.venue==="Turn! Turn! Turn!" && e.startsAt.slice(0,10)==="2026-12-15" &&
+        e.url==="https://app.opendate.io/e/tracey-nelson-friends-december-15-2026-779468" && (e.sourceCheckedAt||"")<="2026-12-10") {
+      const url="https://app.opendate.io/e/tracey-nelson-joe-glass-december-15-2026-779468";
+      return {...e,title:"Tracey Nelson + Joe Glass",description:"Tracey Nelson and Joe Glass; doors 7:30 PM, show 8 PM, 21+.",url,
+        startsAt:"2026-12-15T20:00:00-08:00",startTimeKind:"show",doorsAt:"2026-12-15T19:30:00-08:00",age:"21+",
+        sourceCheckedAt:"2026-12-10",sources:[...(e.sources||[]),{name:"Turn! Turn! Turn! official updated OpenDate listing",url,kind:"organizer",checkedAt:"2026-12-10"}]};
+    }
+    if (e.id==="auto-no-fun-2026-12-19-3b12f0ac9099" && e.title==="You, The Audience • TBA • TBA" &&
+        e.venue==="No Fun" && e.startsAt.slice(0,10)==="2026-12-19" &&
+        e.url==="https://www.nofunportland.com/events/you-the-audience-tba-tba" && (e.sourceCheckedAt||"")<="2026-12-10") {
+      const url="https://www.nofunportland.com/events/baseball-methodist-you-the-audience-speckle";
+      return {...e,title:"Baseball Methodist • You, The Audience • Speckle",description:"Live music with Baseball Methodist, You, The Audience and Speckle. $10 cash at door, 21+; doors 7 PM, music 8 PM.",url,
+        startsAt:"2026-12-19T20:00:00-08:00",startTimeKind:"show",doorsAt:"2026-12-19T19:00:00-08:00",endsAt:"2026-12-19T23:00:00-08:00",age:"21+",price:"$10 at door (cash only)",
+        sourceCheckedAt:"2026-12-10",sources:[...(e.sources||[]),{name:"No Fun official updated lineup",url,kind:"organizer",checkedAt:"2026-12-10"}]};
+    }
     if (e.id !== "twilight-cafe-and-bar-ignite-with-year-of-the-cobra-and-guest-2026-12-10" ||
         e.title !== "Ignite with Year of the Cobra and guest" ||
         e.venue !== "Twilight Cafe and Bar" ||
