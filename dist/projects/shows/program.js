@@ -37,10 +37,94 @@
       sourceCheckedAt: "2026-12-06"
     }
   };
-  const edition = {
-    from: "2026-12-06", through: "2026-12-10", eventId: mel,
-    artist: "Mel Brown", bill: "B3 Organ Group", image: "./organ-manuals.png"
+  const featuredExclusions = new Set(["auto-the-off-beat-2026-12-12-ccaeaa88a3da"]); // #288: unresolved status
+  const featuredOverrides = ["auto-black-water-2026-12-18-b020152f227a"];
+  const localDay = d => {
+    const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);
+    const p=t=>parts.find(x=>x.type===t).value;
+    return p("year")+"-"+p("month")+"-"+p("day");
   };
+  const shiftDay=(day,n)=>{const d=new Date(day+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+  const weekBounds=now=>{const day=localDay(now),dow=new Date(day+"T12:00:00Z").getUTCDay(),start=shiftDay(day,-(dow+6)%7);return [start,shiftDay(start,6)];};
+  const core=/^(metal|punk|hardcore|metalcore|death metal|black metal|doom metal|thrash metal|crust|grindcore|post-hardcore|crossover)$/i;
+  const adjacent=/^(goth|darkwave|industrial|post-punk|noise|experimental|experimental & avant-garde)$/i;
+  const tier=e=>e.musicStyles.some(t=>core.test(t))?0:e.musicStyles.some(t=>adjacent.test(t))?1:2;
+  const billKey=e=>String(e.title||"").toLowerCase().replace(/\s*[—–-]\s*\d{1,2}:\d{2}\s*(?:am|pm)\s*show\s*$/i,"").trim();
+  const hash=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;};
+  function selectFeatured(records,now=new Date()) {
+    const [start,end]=weekBounds(now),today=localDay(now),cutoff=shiftDay(today,-14);
+    const candidates=records.filter(e=>{
+      const time=Date.parse(e.startsAt);
+      if(!Number.isFinite(time))return false;
+      const day=localDay(new Date(time)),finish=e.endsAt?Date.parse(e.endsAt):time;
+      return day>=start&&day<=end&&day>=today&&
+        (e.startTimeKind==="date-only"||finish>now.getTime())&&listingTags.eligible(e)&&
+        !featuredExclusions.has(e.id)&&!e.statusReview&&
+        !/(cancel|postpon|reschedul|unconfirmed|withdrawn)/i.test(String(e.status||e.eventStatus||""))&&
+        !/\b(cancelled|canceled|postponed)\b/i.test(e.title||"")&&
+        e.sourceCheckedAt>=cutoff&&e.sourceCheckedAt<=today&&
+        /^https:\/\//i.test(e.url||"")&&(e.sources||[]).some(s=>s.kind==="organizer"&&s.url===e.url)&&
+        (e.musicStyles||[]).length>0&&e.eventFormat!=="dj"&&
+        !(e.eventTypes||[]).some(t=>/DJ sets|Karaoke/i.test(t))&&
+        (e.eventFormat==="live"||(e.eventTypes||[]).includes("Live music")||!!e.tagReview)&&
+        e.artwork&&e.artwork.usageApproved!==false&&
+        (e.artwork.usageApproved===true||["official-event-page","official-venue-calendar"].includes(e.artwork.origin))&&
+        /^https:\/\//i.test(e.artwork.sourceUrl||"")&&
+        (/^https:\/\//i.test(e.artwork.url||"")||/^\.\/flyers\/[a-z0-9-]+\.png$/i.test(e.artwork.url||""));
+    }).sort((a,b)=>tier(a)-tier(b)||Number(featuredOverrides.includes(b.id))-Number(featuredOverrides.includes(a.id))||
+      Number(!!b.tagReview)-Number(!!a.tagReview)||hash(start+a.id)-hash(start+b.id)||a.id.localeCompare(b.id));
+    const chosen=[],bills=new Set(),venues=new Set();
+    function add(pool,target){
+      for(const distinct of [true,false])for(const e of pool){
+        if(chosen.length>=target)return;
+        const key=billKey(e);
+        if(bills.has(key)||(distinct&&venues.has(e.venue)))continue;
+        chosen.push(e);bills.add(key);venues.add(e.venue);
+      }
+    }
+    add(candidates.filter(e=>tier(e)===0),3);
+    add(candidates,5);
+    return chosen;
+  }
+  // Owner-requested Dec 18 feature. Original flyer resolves the UTC calendar ambiguity.
+  // Remote reference only; no image is copied or mirrored. Rights remain unknown.
+  function reviewedBlackWater(e) {
+    if(e.id!=="auto-black-water-2026-12-18-b020152f227a"||
+      e.venue!=="Black Water"||e.startsAt.slice(0,10)!=="2026-12-18")return e;
+    const source="https://subvert.blackwaterpdx.com/";
+    const image="https://res.cloudinary.com/gksbz5nt/image/upload/v1795236334/subvert/fg9vm5yq9yrm3ywau4lj.jpg";
+    return {...e,title:"Spirit Possession (record release) / Nightfell / Puerta Negra",
+      subtitle:"Spirit Possession record release",startsAt:"2026-12-18T19:00:00-08:00",startTimeKind:"listed",
+      category:"Music",eventFormat:"live",age:"All ages",price:"$15",free:false,url:source,
+      description:"Spirit Possession celebrates its Cathedral Speech release with Portland death/doom metal band Nightfell and industrial/EBM duo Puerta Negra. The original flyer lists 7 PM without distinguishing doors from showtime.",
+      musicStyles:[...new Set([...(e.musicStyles||[]),"Metal","Industrial","Electronic & dance"])],
+      sourceCheckedAt:"2026-12-09",verificationMethod:"Black Water-linked PDX Subvert lineup and original event flyer; artist/label genre evidence",
+      sources:[...(e.sources||[]),{name:"PDX Subvert — Black Water event and original flyer",url:source,kind:"organizer",checkedAt:"2026-12-09"},
+        {name:"Original December 18 flyer",url:image,kind:"organizer",checkedAt:"2026-12-09"},
+        {name:"Spirit Possession / Profound Lore — black metal",url:"https://spiritpossession.bandcamp.com/album/cathedral-speech",kind:"artist",checkedAt:"2026-12-09"},
+        {name:"Nightfell — death/doom metal",url:"https://nightfell.bandcamp.com/album/never-comes-the-storm",kind:"artist",checkedAt:"2026-12-09"},
+        {name:"Puerta Negra — industrial / EBM",url:"https://puertanegramusica.bandcamp.com/album/metaf-sica",kind:"artist",checkedAt:"2026-12-09"}],
+      artwork:{url:image,sourceUrl:source,origin:"official-venue-calendar",credit:"Original event flyer via PDX Subvert / Black Water; artist credit not published",usageApproved:null}
+    };
+  }
+  function reviewedNasalrod(e) {
+    if(e.id!=="auto-mississippi-polaris-2026-12-18-2e5d18953a3c"||e.venue!=="Mississippi Studios"||e.startsAt.slice(0,10)!=="2026-12-18")return e;
+    return {...e,title:"Nasalrod (7-Inch Release) / Gaytheist / Creature Party",
+      subtitle:"Alternative Tentacles 7-inch release celebration",
+      eventFormat:"live",startTimeKind:"show",age:"21+",sourceCheckedAt:"2026-12-09",
+      description:"Portland art-punk band Nasalrod celebrates its 7-inch release with Gaytheist and Creature Party. Doors 7 PM; show 8 PM.",
+      musicStyles:[...new Set([...(e.musicStyles||[]),"Punk","Metal","Hardcore"])],
+      verificationMethod:"Original Mississippi Studios calendar and Nasalrod's artist calendar; artist and label genre evidence",
+      sources:[...(e.sources||[]),
+        {name:"Mississippi Studios — original calendar",url:"https://mississippistudios.com/calendar",kind:"organizer",checkedAt:"2026-12-09"},
+        {name:"Nasalrod — artist calendar",url:"https://nasalrod.com/calendar",kind:"artist",checkedAt:"2026-12-09"},
+        {name:"Nasalrod — art-punk",url:"https://nasalrod.bandcamp.com/album/the-friends-45",kind:"artist",checkedAt:"2026-12-09"},
+        {name:"Gaytheist / Hex Records — metallic hardcore, punk and noise rock",url:"https://hexrecords.bandcamp.com/album/gaytheist-the-mustache-stays",kind:"artist",checkedAt:"2026-12-09"}]};
+  }
+  function statusNote(e) {
+    if(e.id!=="auto-the-off-beat-2026-12-12-ccaeaa88a3da")return e;
+    return {...e,statusReview:"Status unconfirmed — original listing could not be reverified December 9. Check with The Off Beat before making plans."};
+  }
   const venues = {
     "jack-london-revue": {
       story: "Beneath downtown’s Alder Building, this jazz club pairs weekly nights for Northwest players with touring artists.",
@@ -77,12 +161,12 @@
       const sources = (e.sources || []).map(s => s.url === e.url ? {...s, checkedAt: notes[e.id].sourceCheckedAt} : s);
       if (e.id === frost) sources.push({name: "Wonder Ballroom move notice", url: wonderNotice, kind: "organizer", checkedAt: "2026-12-06"});
       return {...e, ...notes[e.id], sources};
-    }).map(listingTags.apply).map(currentLineup);
+    }).map(reviewedBlackWater).map(reviewedNasalrod).map(listingTags.apply).map(currentLineup).map(statusNote);
   }
   function resolveId(id, records) {
     return id === formerFrost && records.some(e => e.id === frost) ? frost : id;
   }
-  const program = {prepare, resolveId, edition, venues};
+  const program = {prepare, resolveId, selectFeatured, weekBounds, venues};
   if (typeof module !== "undefined" && module.exports) module.exports = program;
   else window.SHOWS_PROGRAM = program;
 })();

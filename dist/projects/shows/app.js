@@ -171,21 +171,58 @@
       '<span class="bill-clock">' + esc(time) + '</span>' +
       '<span class="preview-event-text"><span class="preview-event-title">' + esc(e.title) + '</span>' +
       (e.movedFrom ? '<strong class="bill-notice">Moved to '+esc(e.venue)+'</strong>' : "") +
+      (e.statusReview ? '<strong class="bill-notice">'+esc(e.statusReview)+'</strong>' : "") +
       '<span class="preview-meta">'+esc(e.movedFrom ? "Formerly "+e.movedFrom : e.venue)+(e.startTimeKind === "date-only" ? "" : " · "+timeLabel(e))+'</span>' +
       (detail ? '<span class="bill-note">'+esc(detail)+'</span>' : "") + '</span>' + art(e, false) +
       '<span class="bill-arrow"><span class="sr-only">View details</span><span aria-hidden="true">→</span></span></button>';
   }
+  let featuredOffset=0,featuredCurrent="",featuredVisit=0;
+  try {
+    const key="shows-feature-visit-v1";
+    featuredVisit=Number(localStorage.getItem(key)||0)%100000;
+    localStorage.setItem(key,String(featuredVisit+1));
+  }catch(_){}
   function weeklyFeature(items) {
-    const edition = program?.edition;
-    if (!edition || state.start < edition.from || state.start > edition.through) return "";
-    const e = items.find(event => event.id === edition.eventId);
-    if (!e) return "";
-    return '<button type="button" class="weekly-bill" data-event="'+esc(e.id)+'">' +
-      '<span class="feature-top"><span>On the bill this week</span><span>'+esc(dateShort.format(new Date(e.startsAt)))+'</span></span>' +
-      '<img class="feature-art" src="'+esc(edition.image)+'" alt="" width="786" height="342">' +
-      '<span class="feature-copy"><strong>'+esc(edition.artist)+'</strong><b>'+esc(edition.bill)+'</b>'+
-      '<span class="feature-facts">'+esc(e.venue)+' · '+esc(clock(e))+' · '+esc(e.age)+'</span>'+
-      '<span class="feature-story">'+esc(e.description)+'</span><span class="feature-link">Event details →</span></span></button>';
+    const allowed=new Set(items.map(e=>e.id));
+    const shortlist=(program?.selectFeatured?.(eligible,new Date())||[]).filter(e=>allowed.has(e.id));
+    if(!shortlist.length)return "";
+    const existing=shortlist.findIndex(e=>e.id===featuredCurrent);
+    featuredOffset=existing>=0?existing:featuredVisit%shortlist.length;
+    featuredCurrent=shortlist[featuredOffset].id;
+    return '<section class="weekly-bill" aria-label="On the bill this week">'+
+      '<div class="feature-top"><h2>On the bill this week</h2><span class="feature-counter" aria-live="polite">'+(featuredOffset+1)+' / '+shortlist.length+'</span></div>'+
+      '<div class="feature-deck" tabindex="0" aria-label="Featured shows; swipe or use arrow keys">'+
+      shortlist.map((e,i)=>'<button type="button" class="feature-slide" data-feature-index="'+i+'" data-event="'+esc(e.id)+'">'+
+      '<span class="feature-art-wrap"><img class="feature-art" src="'+esc(e.artwork.url)+'" alt="" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"></span>'+
+      '<span class="feature-copy"><span class="feature-genre">'+esc((e.musicStyles||[]).join(" / "))+'</span><strong>'+esc(e.title)+'</strong>'+
+      '<span class="feature-facts">'+esc(dateShort.format(new Date(e.startsAt)))+' · '+esc(e.venue)+' · '+esc(clock(e))+(e.age?' · '+esc(e.age):'')+'</span>'+
+      '<span class="feature-link">Event details →</span></span></button>').join("")+'</div>'+
+      (shortlist.length>1?'<div class="feature-controls"><button type="button" data-feature-step="-1" aria-label="Previous featured show">←</button>'+
+      '<span>Swipe or browse featured bills</span><button type="button" data-feature-step="1" aria-label="Next featured show">→</button></div>':'')+'</section>';
+  }
+  function syncFeaturedDeck() {
+    const deck=$("results").querySelector?.(".feature-deck");
+    if(!deck?.querySelectorAll)return;
+    const slides=[...deck.querySelectorAll(".feature-slide")];
+    if(!slides.length)return;
+    function update(index){
+      featuredOffset=Math.max(0,Math.min(slides.length-1,index));
+      featuredCurrent=slides[featuredOffset].dataset.event;
+      deck.closest(".weekly-bill").querySelector(".feature-counter").textContent=(featuredOffset+1)+" / "+slides.length;
+    }
+    function go(index){update((index+slides.length)%slides.length);deck.scrollLeft=slides[featuredOffset].offsetLeft;}
+    go(featuredOffset);
+    deck.addEventListener("scroll",()=>{
+      let i=0,best=Infinity;
+      slides.forEach((s,n)=>{const d=Math.abs(s.offsetLeft-deck.scrollLeft);if(d<best){i=n;best=d;}});
+      if(i!==featuredOffset)update(i);
+    },{passive:true});
+    deck.addEventListener("keydown",event=>{
+      if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
+      event.preventDefault();go(featuredOffset+(event.key==="ArrowRight"?1:-1));
+    });
+    deck.closest(".weekly-bill").querySelectorAll("[data-feature-step]").forEach(b=>b.addEventListener("click",()=>go(featuredOffset+Number(b.dataset.featureStep))));
+    deck.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{img.closest(".feature-art-wrap").hidden=true;}));
   }
   function emptyListings(title) {
     if (state.onlySaved) {
@@ -412,6 +449,7 @@
       (state.view === "month" ? " in "+monthLabel : " from "+state.start+" onward · ordered by date");
     $("results").innerHTML = state.view === "dates" ? renderDates(items) :
       state.view === "places" ? renderPlaces(items) : (state.onlySaved && !items.length ? emptyListings("") : "") + renderMonth(items);
+    syncFeaturedDeck();
     $("showMore").hidden = state.view !== "dates" || items.length <= state.limit;
     $("showMore").textContent = "Show more events (" + Math.min(60, items.length - state.limit) + " next) ↓";
     $("exportVisible").disabled = !items.length;
@@ -551,6 +589,7 @@
             ${e.subtitle && !importedSubtitle && !movedSubtitle ? '<p class="sheet-subtitle">'+esc(e.subtitle)+'</p>' : ""}
             <p class="sheet-venue">${esc(e.venue)}</p>
             ${e.movedFrom ? '<p class="sheet-move">Moved to '+esc(e.venue)+' from '+esc(e.movedFrom)+'</p>' : ""}
+            ${e.statusReview ? '<p class="sheet-move">'+esc(e.statusReview)+'</p>' : ""}
             <p class="sheet-time">${timing.map(t => "<span>"+esc(t)+"</span>").join("")}</p>
             <div class="sheet-actions">
               <a class="sheet-primary" data-outbound="official_listing" data-event-id="${id}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Official listing ${externalArrow}</a>
