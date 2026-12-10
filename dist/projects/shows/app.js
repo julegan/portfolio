@@ -202,8 +202,9 @@
   }
   function syncFeaturedDeck() {
     const deck=$("results").querySelector?.(".feature-deck");
-    if(!deck)return;
+    if(!deck?.querySelectorAll)return;
     const slides=[...deck.querySelectorAll(".feature-slide")];
+    if(!slides.length)return;
     function update(index){
       featuredOffset=Math.max(0,Math.min(slides.length-1,index));
       featuredCurrent=slides[featuredOffset].dataset.event;
