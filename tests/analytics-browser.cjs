@@ -50,6 +50,28 @@ async function main(){
           assert.equal(await page.getByRole("button",{name:"Analytics preferences"}).count(),0);
           assert.equal(await page.locator("#portfolio-analytics-choices").count(),0);
           assert.equal(await page.locator(".portfolio-analytics-notice").count(),1);
+          if(route==="/projects/shows/"){
+            const before=await page.evaluate(()=>Array.from(window.dataLayer||[],x=>Array.from(x)).filter(x=>x[0]==="event"&&x[1]==="shows_visit"));
+            assert.equal(before.length,shouldLoad?1:0,label+" one rendered visit on SHOWS");
+            if(shouldLoad){
+              assert.equal(before[0][2].project,"shows");
+              assert.equal(before[0][2].view,"today");
+              assert.equal(before[0][2].component,"calendar_entry");
+            }
+            await page.locator("#jumpToday").evaluate(el=>el.click());
+            const after=await page.evaluate(()=>Array.from(window.dataLayer||[],x=>Array.from(x)).filter(x=>x[0]==="event"));
+            assert.equal(after.filter(x=>x[1]==="shows_visit").length,shouldLoad?1:0,label+" re-render must not duplicate visit");
+            assert.equal(after.filter(x=>x[1]==="shows_today_view").length,shouldLoad?1:0,label+" explicit Today event respects privacy");
+            // Use the real nonempty export flow against the existing calendar fixture.
+            if(!(await page.locator("#exportVisible").isDisabled())){
+              const downloaded=page.waitForEvent("download");
+              await page.locator("#exportVisible").evaluate(el=>el.click());
+              await downloaded;
+              const exports=await page.evaluate(()=>Array.from(window.dataLayer||[],x=>Array.from(x)).filter(x=>x[0]==="event"&&x[1]==="shows_calendar_export"));
+              assert.equal(exports.length,shouldLoad?1:0,label+" calendar export privacy");
+              if(shouldLoad)assert.deepEqual(exports[0][2],{project:"shows",interaction:"calendar_export",component:"ics_visible"});
+            }
+          }
           const flags=await page.evaluate(()=>({
             disabled:window["ga-disable-G-LMS6LWDK63"],
             data:(window.dataLayer||[]).map(x=>Array.from(x)),
