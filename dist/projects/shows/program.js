@@ -95,7 +95,7 @@
     const image="https://res.cloudinary.com/gksbz5nt/image/upload/v1795236334/subvert/fg9vm5yq9yrm3ywau4lj.jpg";
     return {...e,title:"Spirit Possession (record release) / Nightfell / Puerta Negra",
       subtitle:"Spirit Possession record release",startsAt:"2026-12-18T19:00:00-08:00",startTimeKind:"listed",
-      category:"Music",eventFormat:"live",age:"All ages",price:"$15",free:false,
+      category:"Music",eventFormat:"live",age:"All ages",price:"$15",free:false,url:source,
       description:"Spirit Possession celebrates its Cathedral Speech release with Portland death/doom metal band Nightfell and industrial/EBM duo Puerta Negra. The original flyer lists 7 PM without distinguishing doors from showtime.",
       musicStyles:[...new Set([...(e.musicStyles||[]),"Metal","Industrial","Electronic & dance"])],
       sourceCheckedAt:"2026-12-09",verificationMethod:"Black Water-linked PDX Subvert lineup and original event flyer; artist/label genre evidence",
@@ -106,6 +106,20 @@
         {name:"Puerta Negra — industrial / EBM",url:"https://puertanegramusica.bandcamp.com/album/metaf-sica",kind:"artist",checkedAt:"2026-12-09"}],
       artwork:{url:image,sourceUrl:source,origin:"official-venue-calendar",credit:"Original event flyer via PDX Subvert / Black Water; artist credit not published",usageApproved:null}
     };
+  }
+  function reviewedNasalrod(e) {
+    if(e.id!=="auto-mississippi-polaris-2026-12-18-2e5d18953a3c"||e.venue!=="Mississippi Studios"||e.startsAt.slice(0,10)!=="2026-12-18")return e;
+    return {...e,title:"Nasalrod (7-Inch Release) / Gaytheist / Creature Party",
+      subtitle:"Alternative Tentacles 7-inch release celebration",
+      eventFormat:"live",startTimeKind:"show",age:"21+",sourceCheckedAt:"2026-12-09",
+      description:"Portland art-punk band Nasalrod celebrates its 7-inch release with Gaytheist and Creature Party. Doors 7 PM; show 8 PM.",
+      musicStyles:[...new Set([...(e.musicStyles||[]),"Punk","Metal","Hardcore"])],
+      verificationMethod:"Original Mississippi Studios calendar and Nasalrod's artist calendar; artist and label genre evidence",
+      sources:[...(e.sources||[]),
+        {name:"Mississippi Studios — original calendar",url:"https://mississippistudios.com/calendar",kind:"organizer",checkedAt:"2026-12-09"},
+        {name:"Nasalrod — artist calendar",url:"https://nasalrod.com/calendar",kind:"artist",checkedAt:"2026-12-09"},
+        {name:"Nasalrod — art-punk",url:"https://nasalrod.bandcamp.com/album/the-friends-45",kind:"artist",checkedAt:"2026-12-09"},
+        {name:"Gaytheist / Hex Records — metallic hardcore, punk and noise rock",url:"https://hexrecords.bandcamp.com/album/gaytheist-the-mustache-stays",kind:"artist",checkedAt:"2026-12-09"}]};
   }
   function statusNote(e) {
     if(e.id!=="auto-the-off-beat-2026-12-12-ccaeaa88a3da")return e;
@@ -147,7 +161,7 @@
       const sources = (e.sources || []).map(s => s.url === e.url ? {...s, checkedAt: notes[e.id].sourceCheckedAt} : s);
       if (e.id === frost) sources.push({name: "Wonder Ballroom move notice", url: wonderNotice, kind: "organizer", checkedAt: "2026-12-06"});
       return {...e, ...notes[e.id], sources};
-    }).map(reviewedBlackWater).map(listingTags.apply).map(currentLineup).map(statusNote);
+    }).map(reviewedBlackWater).map(reviewedNasalrod).map(listingTags.apply).map(currentLineup).map(statusNote);
   }
   function resolveId(id, records) {
     return id === formerFrost && records.some(e => e.id === frost) ? frost : id;
