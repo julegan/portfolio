@@ -2,6 +2,58 @@
 (() => {
   "use strict";
   const bills = {
+  "auto-mississippi-polaris-2026-12-10-1c52a596b20a": {
+    "title": "Nori Reed: Nori Is Present LIVE at Mississippi Studios",
+    "venue": "Mississippi Studios",
+    "date": "2026-12-10",
+    "eventUrl": "https://www.etix.com/ticket/p/95870738/nori-reednori-is-present-live-at-mississippi-studios-portland-mississippi-studios",
+    "styles": [],
+    "types": [
+      "Comedy"
+    ],
+    "url": "https://www.norireed.com/bio",
+    "basis": "Artist bio identifies Nori Reed as a comedian; Mississippi Studios calendar confirms Dec 10 Nori Is Present https://mississippistudios.com/calendar."
+  },
+  "auto-revolution-hall-2026-12-11-b8bf1a34003c": {
+    "title": "DESI BANKS: YOUR FAVORITE COUSIN",
+    "venue": "Revolution Hall",
+    "date": "2026-12-11",
+    "eventUrl": "https://www.etix.com/ticket/p/69921224/desi-banksyour-favorite-cousin-portland-revolution-hall",
+    "styles": [],
+    "types": [
+      "Comedy"
+    ],
+    "url": "https://desibanks.net/",
+    "basis": "Artist's site identifies stand-up comedy and the Your Favorite Cousin tour; Revolution Hall calendar confirms December 11 https://www.revolutionhall.com/?calendar_date=2721772800&style=grid."
+  },
+  "auto-holocene-2026-12-11-27bdd1b7ade6": {
+    "title": "Candi Pop Christmas Party: A Girly Pop Dance Party – 21+",
+    "venue": "Holocene",
+    "date": "2026-12-11",
+    "eventUrl": "https://www.holocene.org/event/candi-pop-christmas-party-a-girly-pop-dance-party-21/holocene/portland/",
+    "styles": [
+      "Pop"
+    ],
+    "types": [
+      "Dance parties"
+    ],
+    "url": "https://www.holocene.org/event/candi-pop-christmas-party-a-girly-pop-dance-party-21/holocene/portland/",
+    "basis": "Original December 11 venue listing explicitly identifies bubblegum pop dance programming. Performer identities are not established; this is program repertoire, not a performer claim."
+  },
+  "auto-45-east-2027-01-09-d702b3735fbf": {
+    "title": "REGGAETON RAVE",
+    "venue": "45 East",
+    "date": "2027-01-09",
+    "eventUrl": "https://tixr.com/groups/45east/reggaeton0109",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "types": [
+      "Dance parties"
+    ],
+    "url": "https://www.reggaetonrave.com/about",
+    "basis": "Organizer explicitly describes a reggaeton and EDM festival; Red Cube confirms January 9 Portland at https://www.redcubepresents.com/events/. Individual DJ roster not verified."
+  },
   "auto-mississippi-polaris-2026-12-06-43f15c1a85de": {
     "title": "School of Rock Vancouver - Fall 2026 Mid-Season Showcase",
     "styles": ["Rock", "Metal", "Pop"],
@@ -934,6 +986,365 @@
   // same-name artists, unrelated bills and changed lineups inheriting genres.
   // A nonempty remaining roster is explicitly NOT a complete genre review.
   const artists = {
+  "daine-melbourne": {
+    "name": "daine",
+    "styles": [
+      "Emo",
+      "Electronic & dance",
+      "Pop"
+    ],
+    "url": "https://www.holocene.org/events/2026-12-10-sold-out-daine-w-eilish-constance",
+    "basis": "Original Dec 10 venue biography identifies the Melbourne performer and describes emo, electronic and pop repertoire."
+  },
+  "that-1-guy": {
+    "name": "That 1 Guy",
+    "styles": [
+      "Noise & experimental",
+      "R&B & soul",
+      "Rock"
+    ],
+    "url": "https://www.mcmenamins.com/events/279608-that-1-guy",
+    "basis": "Dec 10 venue page identifies Mike Silverman and explicitly describes experimental music, funk and rock."
+  },
+  "missio-austin": {
+    "name": "MISSIO",
+    "styles": [
+      "Rock",
+      "Electronic & dance",
+      "Indie & alternative",
+      "Hip-hop & rap"
+    ],
+    "url": "https://nettwerk.com/news/texas-duo-missio-announces-cinematic-album-love-heartbreak-out-july-3rd",
+    "basis": "Label identifies the Austin duo and describes rock, electronic, indie and hip-hop elements in the Love & Heartbreak release; exact tour bill verified by Star Theater."
+  },
+  "ryan-oakes": {
+    "name": "Ryan Oakes",
+    "styles": [
+      "Hip-hop & rap",
+      "Rock"
+    ],
+    "url": "https://www.ryanoakesmusic.com/bio",
+    "basis": "Artist biography describes his rock-rap hybrid; original Star Theater bill explicitly names him."
+  },
+  "willi-carlisle": {
+    "name": "Willi Carlisle",
+    "styles": [
+      "Folk & bluegrass"
+    ],
+    "url": "https://www.willicarlisle.com/about",
+    "basis": "Official biography identifies Carlisle as a folksinger and describes The Universal Bubba; Mississippi Studios calendar lists the Dec 11 sold-out date https://mississippistudios.com/full-view/4."
+  },
+  "forrest-nolan": {
+    "name": "Forrest Nolan",
+    "styles": [
+      "Pop",
+      "Indie & alternative",
+      "Rock"
+    ],
+    "url": "https://monqui.com/event/forrest-nolan-indie-movie-soundtrack-live/doug-fir-lounge/portland-oregon/",
+    "basis": "The March 21 original promoter event biography identifies Nolan's bedroom pop and alternative rock."
+  },
+  "the-palms-la": {
+    "name": "The Palms",
+    "styles": [
+      "Pop",
+      "Blues",
+      "Hip-hop & rap",
+      "Rock",
+      "Reggae & ska"
+    ],
+    "url": "https://monqui.com/event/the-palms/doug-fir-lounge/portland-oregon/",
+    "basis": "The April 27 original promoter event identifies the Los Angeles duo and describes pop, blues, hip-hop, rock and reggae elements."
+  },
+  "garcia-birthday-band-pdx": {
+    "name": "Garcia Birthday Band",
+    "styles": [
+      "Rock"
+    ],
+    "url": "https://www.garciabirthdayband.com/band-media",
+    "basis": "Band identifies itself as a Portland interpreter of the Grateful Dead repertoire; rock classification corroborated by venue and https://www.jambase.com/band/garcia-birthday-band. Original promoter confirms both March 26 and 27 at https://monqui.com/event/garcia-birthday-band/doug-fir-lounge/portland-oregon/ and https://monqui.com/event/garcia-birthday-band-2/doug-fir-lounge/portland-oregon/."
+  },
+  "omar-plus-uk": {
+    "name": "Omar+",
+    "styles": [
+      "Electronic & dance",
+      "R&B & soul"
+    ],
+    "url": "https://oltrebooking.com/artists/omar",
+    "basis": "Booking agency describes Omar+'s house and R&B vocal blend. Red Cube lists the distinctive billed name for February 13 Portland at https://www.redcubepresents.com/events/."
+  },
+  "hills-house-duo": {
+    "name": "HILLS",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://globaldancefestival.com/artist/hills/",
+    "basis": "Festival artist profile identifies the electronic duo and their tech house and melodic techno. Red Cube confirms February 20 Portland at https://www.redcubepresents.com/events/."
+  },
+  "sidequest-house": {
+    "name": "Sidequest",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://www.insomniac.com/music/artists/sidequest/",
+    "basis": "Insomniac identifies the DJ/producer's genre as house; Red Cube confirms April 24 at 45 East https://www.redcubepresents.com/events/."
+  },
+  "delivery-melbourne": {
+    "name": "Delivery",
+    "styles": [
+      "Punk",
+      "Post-punk",
+      "Rock"
+    ],
+    "url": "https://heavenlyrecordings.com/delivery-announce-brand-new-album-zone-3/",
+    "basis": "Label identifies Melbourne five-piece and describes punk, post-punk and garage rock; March 29 Portland date corroborated by tour announcement and Monqui https://monqui.com/event/delivery/doug-fir-lounge/portland-oregon/."
+  },
+  "victor-jones-brooklyn": {
+    "name": "Victor Jones",
+    "styles": [
+      "Punk",
+      "Rock",
+      "Pop"
+    ],
+    "url": "https://www.therecordbar.com/shows/victor-jones-broken-brain-tour-17-mar",
+    "basis": "RecordBar's same Broken Brain tour biography describes dance punk, funk rock and synth pop; Portland occurrence confirmed by Monqui https://monqui.com/event/victor-jones-broken-brain-tour/doug-fir-lounge/portland-oregon/."
+  },
+  "the-apricots-pdx": {
+    "name": "The Apricots",
+    "styles": [
+      "Indie & alternative",
+      "Folk & bluegrass",
+      "Rock"
+    ],
+    "url": "https://www.theapricotsband.com/epk",
+    "basis": "Portland band's own press kit describes indie-folk-rock; May 28 Doug Fir bill confirmed by Monqui https://monqui.com/event/the-apricots/doug-fir-lounge/portland-oregon/."
+  },
+  "aname-nordic": {
+    "name": "anamē",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://anjunabeats.com/products/554026-malibu",
+    "basis": "Anjunabeats identifies the Nordic duo's melodic house and techno; original promoter https://www.redcubepresents.com/events/ lists April 17 Portland. Only the April occurrence is bound; January duplicate remains unresolved pending explicit correction evidence."
+  },
+  "seth-david": {
+    "name": "Seth David",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://www.sethdavid.net/about",
+    "basis": "Artist bio describes modern electronic bass music with R&B vocal influences."
+  },
+  "bryce-alakai": {
+    "name": "Bryce Alakai",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://brycealakai.com/",
+    "basis": "Artist bio describes house and UK garage."
+  },
+  "gravedgr": {
+    "name": "GRAVEDGR",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://grayarea.co/events/gravedgr-and-guests-dec-19-2026",
+    "basis": "Tour promoter describes hard techno and hard dance."
+  },
+  "getter": {
+    "name": "Getter",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://www.insomniac.com/music/artists/Getter/",
+    "basis": "Promoter biography identifies dubstep, trap and bass house."
+  },
+  "drinkurwater": {
+    "name": "DRINKURWATER",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://www.insomniac.com/music/artists/drinkurwater/",
+    "basis": "Promoter biography describes heavy dubstep and bass music."
+  },
+  "matt-sassari": {
+    "name": "Matt Sassari",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://www.purplewall.com/roster/matt-sassari",
+    "basis": "Booking roster biography describes techno and tech house."
+  },
+  "durante": {
+    "name": "Durante",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://anjunadeep.com/artists/304288-durante",
+    "basis": "Record label describes house and techno."
+  },
+  "romain-garcia": {
+    "name": "Romain Garcia",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://anjunadeep.com/gb/artists/196565-romain-garcia",
+    "basis": "Record label identifies melodic and progressive electronic music."
+  },
+  "artifakts": {
+    "name": "Artifakts",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://www.philosrecords.com/artifakts",
+    "basis": "Label identifies the Wisconsin artist's electronic genre fusion."
+  },
+  "parkbreezy": {
+    "name": "parkbreezy",
+    "styles": [
+      "Electronic & dance"
+    ],
+    "url": "https://www.parkbreezy.com/about-3",
+    "basis": "Artist biography describes live electronic and bass music."
+  },
+  "horse-feathers-pdx": {
+    "name": "Horse Feathers",
+    "styles": [
+      "Americana"
+    ],
+    "url": "https://killrockstars.com/products/house-with-no-home-deluxe-reissue",
+    "basis": "Label describes the band's release as minimalist Americana."
+  },
+  "cloud-nothings": {
+    "name": "Cloud Nothings",
+    "styles": [
+      "Indie & alternative",
+      "Rock"
+    ],
+    "url": "https://www.carparkrecords.com/press/cloud-nothings-2/",
+    "basis": "Label identifies Dylan Baldi's Cleveland indie-rock project; Monqui's calendar confirms the February 24 Doug Fir bill with Spite House."
+  },
+  "fat-dog-uk": {
+    "name": "Fat Dog",
+    "styles": [
+      "Punk",
+      "Electronic & dance",
+      "Pop",
+      "Rock"
+    ],
+    "url": "https://wildcard.dominomusic.com/news/us/fat-dog-release-new-song-shit-love",
+    "basis": "Label describes the London band's electro-punk, art-pop, rock and rave elements."
+  },
+  "kumo-99": {
+    "name": "KUMO 99",
+    "styles": [
+      "Electronic & dance",
+      "Noise & experimental"
+    ],
+    "url": "https://kumo99.bandcamp.com/album/kumo-99",
+    "basis": "Artist's album tags include electronic, experimental, jungle and techno."
+  },
+  "gotts-street-park": {
+    "name": "Gotts Street Park",
+    "styles": [
+      "R&B & soul",
+      "Hip-hop & rap",
+      "Jazz"
+    ],
+    "url": "https://www.blueflowersmusic.com/products/gotts-street-park-volume-two",
+    "basis": "Label describes the band's combination of soul, hip-hop, R&B and jazz."
+  },
+  "flooding-kc": {
+    "name": "Flooding",
+    "styles": [
+      "Noise & experimental",
+      "Rock",
+      "Post-punk",
+      "Hardcore"
+    ],
+    "url": "https://www.bighassle.com/flooding",
+    "basis": "Artist's publicity agency describes noise rock, post-punk and post-hardcore."
+  },
+  "her-new-knife": {
+    "name": "Her New Knife",
+    "styles": [
+      "Indie & alternative",
+      "Noise & experimental",
+      "Rock"
+    ],
+    "url": "https://hernewknife.bandcamp.com/track/lyre-3",
+    "basis": "Artist's release tags include alternative, noise rock and shoegaze; the same joint tour bill is confirmed by the April 1 Substation promoter listing."
+  },
+  "jerrys-middle-finger": {
+    "name": "Jerry’s Middle Finger",
+    "styles": [
+      "Blues",
+      "Reggae & ska",
+      "R&B & soul",
+      "Rock"
+    ],
+    "url": "https://jerrysmiddlefinger.com/about",
+    "basis": "Band's official biography describes its performances of the Jerry Garcia Band repertoire, including blues, reggae, Motown and psychedelic rock."
+  },
+  "deerhoof": {
+    "name": "Deerhoof",
+    "styles": [
+      "Rock",
+      "Noise & experimental"
+    ],
+    "url": "https://deerhoof.bandcamp.com/album/milk-man",
+    "basis": "Artist's release tags identify experimental rock."
+  },
+  "stephen-malkmus": {
+    "name": "Stephen Malkmus",
+    "styles": [
+      "Rock"
+    ],
+    "url": "https://stephenmalkmus.bandcamp.com/album/traditional-techniques",
+    "basis": "Artist's solo release notes describe his rock and roll sound."
+  },
+  "brant-bjork": {
+    "name": "Brant Bjork",
+    "styles": [
+      "Rock"
+    ],
+    "url": "https://www.soundofliberation.com/artists/brant-bjork",
+    "basis": "Artist's booking agency describes his stoner rock and desert rock career."
+  },
+  "ural-thomas-the-pain": {
+    "name": "Ural Thomas & The Pain",
+    "styles": [
+      "R&B & soul"
+    ],
+    "url": "https://www.marmosetmusic.com/artists/ural-thomas-and-the-pain",
+    "basis": "Artist licensing agency identifies the group's soul music."
+  },
+  "quasi-pdx": {
+    "name": "Quasi",
+    "styles": [
+      "Indie & alternative",
+      "Rock"
+    ],
+    "url": "https://www.subpop.com/news/2022/03/21/sub_pop_signs_quasi_for_the_world_and_beyond",
+    "basis": "Record label identifies the Portland duo as indie rock and roll."
+  },
+  "earth-tongue": {
+    "name": "Earth Tongue",
+    "styles": [
+      "Rock"
+    ],
+    "url": "https://earthtongue.bandcamp.com/music",
+    "basis": "Artist profile identifies the New Zealand duo's heavy psychedelic rock."
+  },
+  "blitzen-trapper": {
+    "name": "Blitzen Trapper",
+    "styles": [
+      "Folk & bluegrass",
+      "Indie & alternative"
+    ],
+    "url": "https://dougfirlounge.com/event/blitzen-trapper/doug-fir/portland-oregon/",
+    "basis": "Original Doug Fir June 4 bill biography identifies the Portland group with indie folk; the June 5 date is separately listed by the venue."
+  },
   "year-of-the-cobra": {
     "name": "Year of the Cobra",
     "styles": [
@@ -1268,9 +1679,654 @@
     "identityUrls": [
       "https://slendergems.bandcamp.com/"
     ]
+  },
+  "eyes-set-to-kill": {
+    "name": "Eyes Set To Kill",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://theduckclub.com/show/eyes-set-to-kill/",
+    "basis": "Tour promoter describes the Tempe band as alternative metal; Hawthorne confirms the December 12 bill."
+  },
+  "sicksense": {
+    "name": "Sicksense",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://sicksense.com/",
+    "basis": "Official band site describes metalcore, nu metal and djent."
+  },
+  "twist-it-philadelphia": {
+    "name": "Twist It",
+    "styles": [
+      "Rock"
+    ],
+    "url": "https://twistitband.com/home",
+    "basis": "Official artist site describes Philadelphia hard rock and lists the exact Hawthorne Theatre tour date."
+  },
+  "as-the-life-leaves-your-eyes": {
+    "name": "asthelifeleavesyoureyes",
+    "styles": [
+      "Metal",
+      "Hardcore"
+    ],
+    "url": "https://asthelifeleavesyoureyes.bandcamp.com/album/you-left-a-sinner-covered-in-the-blood",
+    "basis": "Portland band's own release is tagged metalcore, metal and northwest hardcore.",
+    "identityUrls": [
+      "https://asthelifeleavesyoureyes.bandcamp.com/"
+    ]
+  },
+  "nightfell-pdx": {
+    "name": "Nightfell",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://southernlord.com/nightfell-portland-outfit-to-co-release-debut-album-via-southern-lord-parasitic/",
+    "basis": "Label identifies the Portland metal duo and describes its debut as extreme metal.",
+    "identityUrls": [
+      "https://nightfell.bandcamp.com/music",
+      "https://nightfell.bandcamp.com/"
+    ]
+  },
+  "hog-pdx": {
+    "name": "HÖG",
+    "styles": [
+      "Metal",
+      "Rock",
+      "Punk"
+    ],
+    "url": "https://hogpdx.bandcamp.com/album/blackhole",
+    "basis": "Portland artist's album identifies its local origin and tags heavy metal, hard rock and punk rock.",
+    "identityUrls": [
+      "https://hogpdx.bandcamp.com/"
+    ]
+  },
+  "stainless-pdx": {
+    "name": "Stainless",
+    "styles": [
+      "Metal",
+      "Rock"
+    ],
+    "url": "https://stainlesspdx.bandcamp.com/album/lady-of-lust-steel",
+    "basis": "Portland band's own album description specifies heavy metal and hard rock.",
+    "identityUrls": [
+      "https://stainlesspdx.bandcamp.com/"
+    ]
+  },
+  "barbelith-baltimore": {
+    "name": "Barbelith",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://barbelith.bandcamp.com/album/barbelith-trh",
+    "basis": "Artist's split release with billed headliner Trhä identifies the Baltimore atmospheric black metal band.",
+    "identityUrls": [
+      "https://barbelith.bandcamp.com/"
+    ]
+  },
+  "vulvodynia": {
+    "name": "Vulvodynia",
+    "styles": [
+      "Metal"
+    ],
+    "url": "https://uniqueleaderrecords.bandcamp.com/track/eulogy-of-ashes",
+    "basis": "Record label describes the band's melodic death metal direction."
   }
 };
   const artistBills = {
+  "auto-holocene-2026-12-10-fe011809e484": {
+    "title": "daine – w/ Eilish Constance – All Ages",
+    "venue": "Holocene",
+    "date": "2026-12-10",
+    "url": "https://www.holocene.org/event/daine-w-eilish-constance-all-ages/holocene/portland/",
+    "artists": [
+      "daine-melbourne"
+    ],
+    "remaining": [
+      "Eilish Constance"
+    ]
+  },
+  "auto-mission-theater-2026-12-10-965c9024450a": {
+    "title": "That 1 Guy",
+    "venue": "Mission Theater",
+    "date": "2026-12-10",
+    "url": "https://www.mcmenamins.com/events/279608-that-1-guy",
+    "artists": [
+      "that-1-guy"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-star-theater-2026-12-10-932fa9eab451": {
+    "title": "MISSIO: Love & Heartbreak Tour w/ Ryan Oakes, Wrung",
+    "venue": "Star Theater",
+    "date": "2026-12-10",
+    "url": "https://www.startheaterportland.com/tm-event/missio-love-heartbreak-tour-w-fifteenoeight-kent-osborne/",
+    "artists": [
+      "missio-austin",
+      "ryan-oakes"
+    ],
+    "remaining": [
+      "Wrung (identity not independently confirmed)"
+    ]
+  },
+  "auto-mississippi-polaris-2026-12-11-0eaab71d30e9": {
+    "title": "SOLD OUT: Willi Carlisle - The Universal Bubba Tour",
+    "venue": "Mississippi Studios",
+    "date": "2026-12-11",
+    "url": "https://www.etix.com/ticket/p/93180478/sold-outwilli-carlisle-the-universal-bubba-tour-portland-mississippi-studios",
+    "artists": [
+      "willi-carlisle"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-21-bdee9c3a3528": {
+    "title": "Forrest Nolan – Indie Movie Soundtrack Live",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-21",
+    "url": "https://dougfirlounge.com/event/forrest-nolan-indie-movie-soundtrack-live/doug-fir/portland-oregon/",
+    "artists": [
+      "forrest-nolan"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-04-27-e2bb175f0132": {
+    "title": "The Palms",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-04-27",
+    "url": "https://dougfirlounge.com/event/the-palms/doug-fir/portland-oregon/",
+    "artists": [
+      "the-palms-la"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-26-f47bcb2deb72": {
+    "title": "Garcia Birthday Band",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-26",
+    "url": "https://dougfirlounge.com/event/garcia-birthday-band/doug-fir/portland-oregon/",
+    "artists": [
+      "garcia-birthday-band-pdx"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-27-e1c97825b03f": {
+    "title": "Garcia Birthday Band",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-27",
+    "url": "https://dougfirlounge.com/event/garcia-birthday-band-2/doug-fir/portland-oregon/",
+    "artists": [
+      "garcia-birthday-band-pdx"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-02-13-f61584b6e73d": {
+    "title": "OMAR+",
+    "venue": "45 East",
+    "date": "2027-02-13",
+    "url": "https://tixr.com/groups/45east/omar0213",
+    "artists": [
+      "omar-plus-uk"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-02-20-837c3bc7f23e": {
+    "title": "HILLS",
+    "venue": "45 East",
+    "date": "2027-02-20",
+    "url": "https://tixr.com/groups/45east/hills0220",
+    "artists": [
+      "hills-house-duo"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-04-24-b0f8cc7395d9": {
+    "title": "SIDEQUEST",
+    "venue": "45 East",
+    "date": "2027-04-24",
+    "url": "https://tixr.com/groups/45east/sidequest0424",
+    "artists": [
+      "sidequest-house"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-29-d13bf26e3656": {
+    "title": "Delivery",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-29",
+    "url": "https://dougfirlounge.com/event/delivery/doug-fir/portland-oregon/",
+    "artists": [
+      "delivery-melbourne"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-25-15dc41734b3b": {
+    "title": "Victor Jones – Broken Brain Tour",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-25",
+    "url": "https://dougfirlounge.com/event/victor-jones-broken-brain-tour/doug-fir/portland-oregon/",
+    "artists": [
+      "victor-jones-brooklyn"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-05-28-dad4c8f07686": {
+    "title": "The Apricots",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-05-28",
+    "url": "https://dougfirlounge.com/event/the-apricots/doug-fir/portland-oregon/",
+    "artists": [
+      "the-apricots-pdx"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-04-17-891fa70afae4": {
+    "title": "ANAMĒ",
+    "venue": "45 East",
+    "date": "2027-04-17",
+    "url": "https://tixr.com/groups/45east/aname0116",
+    "artists": [
+      "aname-nordic"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2026-12-11-a212e6ef4892": {
+    "title": "SETH DAVID + SCHMUX",
+    "venue": "45 East",
+    "date": "2026-12-11",
+    "url": "https://tixr.com/groups/45east/sethdavid1211",
+    "artists": [
+      "seth-david"
+    ],
+    "remaining": [
+      "Schmux"
+    ]
+  },
+  "auto-45-east-2026-12-12-9974fc64b0a4": {
+    "title": "BRYCE ALAKAI",
+    "venue": "45 East",
+    "date": "2026-12-12",
+    "url": "https://tixr.com/groups/45east/brycealakai1212",
+    "artists": [
+      "bryce-alakai"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2026-12-18-97541c796451": {
+    "title": "GRAVEDGR",
+    "venue": "45 East",
+    "date": "2026-12-18",
+    "url": "https://tixr.com/groups/45east/gravedgr1218",
+    "artists": [
+      "gravedgr"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2026-12-19-1052d89058b8": {
+    "title": "GETTER",
+    "venue": "45 East",
+    "date": "2026-12-19",
+    "url": "https://tixr.com/groups/45east/getter1219",
+    "artists": [
+      "getter"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-01-15-011a1415fd0f": {
+    "title": "DRINKURWATER",
+    "venue": "45 East",
+    "date": "2027-01-15",
+    "url": "https://tixr.com/groups/45east/drinkurwater0115",
+    "artists": [
+      "drinkurwater"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-01-16-9a23a44015b9": {
+    "title": "MATT SASSARI",
+    "venue": "45 East",
+    "date": "2027-01-16",
+    "url": "https://tixr.com/groups/45east/mattsassari0116",
+    "artists": [
+      "matt-sassari"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-01-22-9a1844e9e43d": {
+    "title": "DURANTE",
+    "venue": "45 East",
+    "date": "2027-01-22",
+    "url": "https://tixr.com/groups/45east/durante0122",
+    "artists": [
+      "durante"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-01-29-37346f15fd41": {
+    "title": "ROMAIN GARCIA",
+    "venue": "45 East",
+    "date": "2027-01-29",
+    "url": "https://tixr.com/groups/45east/romaingarcia0129",
+    "artists": [
+      "romain-garcia"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-45-east-2027-01-23-73de29c28655": {
+    "title": "ARTIFAKTS X PARKBREEZY",
+    "venue": "45 East",
+    "date": "2027-01-23",
+    "url": "https://tixr.com/groups/45east/artifakts0123",
+    "artists": [
+      "artifakts",
+      "parkbreezy"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-02-18-9ec2a6f3cf11": {
+    "title": "Horse Feathers",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-18",
+    "url": "https://dougfirlounge.com/event/horse-feathers/doug-fir/portland-oregon/",
+    "artists": [
+      "horse-feathers-pdx"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-02-19-efba97e10acf": {
+    "title": "Horse Feathers",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-19",
+    "url": "https://dougfirlounge.com/event/horse-feathers-2/doug-fir/portland-oregon/",
+    "artists": [
+      "horse-feathers-pdx"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-02-24-ca3d4befe4b3": {
+    "title": "Cloud Nothings",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-24",
+    "url": "https://dougfirlounge.com/event/cloud-nothings/doug-fir/portland-oregon/",
+    "artists": [
+      "cloud-nothings"
+    ],
+    "remaining": [
+      "Spite House"
+    ]
+  },
+  "auto-doug-fir-2027-04-02-ee7cce2eb32c": {
+    "title": "Fat Dog",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-04-02",
+    "url": "https://dougfirlounge.com/event/fat-dog/doug-fir/portland-oregon/",
+    "artists": [
+      "fat-dog-uk"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-04-16-8dbe7661466e": {
+    "title": "KUMO 99 – UP FOR AIR TOUR",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-04-16",
+    "url": "https://dougfirlounge.com/event/kumo-99-up-for-air-tour/doug-fir/portland-oregon/",
+    "artists": [
+      "kumo-99"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-04-05-e3483c8a0ce2": {
+    "title": "Gotts Street Park Presents: Somewhere Here Tour 2027 USA",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-04-05",
+    "url": "https://dougfirlounge.com/event/gotts-street-park-presents-somewhere-here-tour-2027-usa/doug-fir/portland-oregon/",
+    "artists": [
+      "gotts-street-park"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-31-1a3e19c588c8": {
+    "title": "Flooding + Her New Knife",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-31",
+    "url": "https://dougfirlounge.com/event/flooding-her-new-knife/doug-fir/portland-oregon/",
+    "artists": [
+      "flooding-kc",
+      "her-new-knife"
+    ],
+    "remaining": []
+  },
+  "auto-doug-fir-2027-05-21-ed99a15f2bbb": {
+    "title": "Jerry’s Middle Finger",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-05-21",
+    "url": "https://dougfirlounge.com/event/jerrys-middle-finger/doug-fir/portland-oregon/",
+    "artists": [
+      "jerrys-middle-finger"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-05-22-6a4ff024a078": {
+    "title": "Jerry’s Middle Finger",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-05-22",
+    "url": "https://dougfirlounge.com/event/jerrys-middle-finger-2/doug-fir/portland-oregon/",
+    "artists": [
+      "jerrys-middle-finger"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-02-20-5d5c526f99db": {
+    "title": "Deerhoof (Masks Requested by Artist)",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-20",
+    "url": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist/doug-fir/portland-oregon/",
+    "artists": [
+      "deerhoof"
+    ],
+    "remaining": [
+      "Earthball"
+    ]
+  },
+  "auto-doug-fir-2027-02-21-45f0264df9a6": {
+    "title": "Deerhoof (Masks Requested by Artist)",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-21",
+    "url": "https://dougfirlounge.com/event/deerhoof-masks-requested-by-artist-2/doug-fir/portland-oregon/",
+    "artists": [
+      "deerhoof"
+    ],
+    "remaining": [
+      "Earthball"
+    ]
+  },
+  "auto-doug-fir-2027-02-26-3fd799e45faa": {
+    "title": "Stephen Malkmus",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-26",
+    "url": "https://dougfirlounge.com/event/stephen-malkmus-4/doug-fir/portland-oregon/",
+    "artists": [
+      "stephen-malkmus"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-02-27-5dc1a32e427f": {
+    "title": "Stephen Malkmus",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-27",
+    "url": "https://dougfirlounge.com/event/stephen-malkmus/doug-fir/portland-oregon/",
+    "artists": [
+      "stephen-malkmus"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-02-28-cb310cc2a902": {
+    "title": "Stephen Malkmus",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-02-28",
+    "url": "https://dougfirlounge.com/event/stephen-malkmus-2/doug-fir/portland-oregon/",
+    "artists": [
+      "stephen-malkmus"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-01-ebb5b769451c": {
+    "title": "Stephen Malkmus",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-01",
+    "url": "https://dougfirlounge.com/event/stephen-malkmus-3/doug-fir/portland-oregon/",
+    "artists": [
+      "stephen-malkmus"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-11-d867a0261f26": {
+    "title": "Brant Bjork",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-11",
+    "url": "https://dougfirlounge.com/event/brant-bjork/doug-fir/portland-oregon/",
+    "artists": [
+      "brant-bjork"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-03-12-157aabc1560b": {
+    "title": "Ural Thomas & The Pain",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-03-12",
+    "url": "https://dougfirlounge.com/event/ural-thomas-the-pain/doug-fir/portland-oregon/",
+    "artists": [
+      "ural-thomas-the-pain"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-04-23-c1e535d9d6b4": {
+    "title": "Quasi",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-04-23",
+    "url": "https://dougfirlounge.com/event/quasi/doug-fir/portland-oregon/",
+    "artists": [
+      "quasi-pdx"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-04-24-165496c63f0a": {
+    "title": "Quasi",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-04-24",
+    "url": "https://dougfirlounge.com/event/quasi-2/doug-fir/portland-oregon/",
+    "artists": [
+      "quasi-pdx"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-05-04-39a0cd589c81": {
+    "title": "Earth Tongue",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-05-04",
+    "url": "https://dougfirlounge.com/event/earth-tongue/doug-fir/portland-oregon/",
+    "artists": [
+      "earth-tongue"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-06-04-9198abf25ef7": {
+    "title": "Blitzen Trapper",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-06-04",
+    "url": "https://dougfirlounge.com/event/blitzen-trapper/doug-fir/portland-oregon/",
+    "artists": [
+      "blitzen-trapper"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
+  "auto-doug-fir-2027-06-05-309d3b1ac98b": {
+    "title": "Blitzen Trapper",
+    "venue": "Doug Fir Lounge",
+    "date": "2027-06-05",
+    "url": "https://dougfirlounge.com/event/blitzen-trapper-2/doug-fir/portland-oregon/",
+    "artists": [
+      "blitzen-trapper"
+    ],
+    "remaining": [
+      "Full supporting lineup not verified"
+    ]
+  },
   "twilight-cafe-and-bar-ignite-with-year-of-the-cobra-and-guest-2026-12-10": {
     "title": "Ignite with Year of the Cobra and guest",
     "venue": "Twilight Cafe and Bar",
@@ -1303,12 +2359,11 @@
     "date": "2026-12-20",
     "url": "https://www.treetix.com/event/204929/soundcontrol",
     "artists": [
-      "early-moods"
+      "early-moods",
+      "hog-pdx",
+      "stainless-pdx"
     ],
-    "remaining": [
-      "H.O.G.",
-      "Stainless"
-    ]
+    "remaining": []
   },
   "auto-twilight-2027-01-03-fb229dc23d12": {
     "title": "Conjurer w/ Armed for Apocalypse & Guest",
@@ -1343,11 +2398,10 @@
     "url": "https://bar.blackwaterpdx.com/",
     "artists": [
       "spirit-possession",
-      "puerta-negra"
+      "puerta-negra",
+      "nightfell-pdx"
     ],
-    "remaining": [
-      "Nightfell"
-    ]
+    "remaining": []
   },
   "auto-roseland-2026-12-30-e9b883896dc5": {
     "title": "High On Fire",
@@ -1392,11 +2446,10 @@
     "url": "https://www.danteslive.com/tm-event/beyond-creation-the-aura-15th-anniversary-tour-with-decrepit-birth-vulvodynia/",
     "artists": [
       "beyond-creation",
-      "decrepit-birth"
+      "decrepit-birth",
+      "vulvodynia"
     ],
-    "remaining": [
-      "Vulvodynia"
-    ]
+    "remaining": []
   },
   "auto-soundcontrol-pdx-2027-02-26-e47984094271": {
     "title": "Acephalix, Sulfuric Cautery, Blood Monolith",
@@ -1455,11 +2508,10 @@
     "url": "https://www.danteslive.com/tm-event/trha-with-saidan-barbelith/",
     "artists": [
       "trha",
-      "saidan"
+      "saidan",
+      "barbelith-baltimore"
     ],
-    "remaining": [
-      "Barbelith"
-    ]
+    "remaining": []
   },
   "auto-roseland-2027-02-25-612c04461719": {
     "title": "Beast In Black: North American Tour 2027",
@@ -1588,6 +2640,19 @@
       "Blister",
       "Mr. Boy"
     ]
+  },
+  "auto-hawthorne-theatre-2026-12-12-defccee49b8b": {
+    "title": "Eyes Set To Kill",
+    "venue": "Hawthorne Theatre",
+    "date": "2026-12-12",
+    "url": "https://hawthornetheatre.com/event/eyes-set-to-kill/hawthorne-theatre/portland-oregon/",
+    "artists": [
+      "eyes-set-to-kill",
+      "sicksense",
+      "twist-it-philadelphia",
+      "as-the-life-leaves-your-eyes"
+    ],
+    "remaining": []
   }
 };
   // A source-listed name is not identity evidence on its own. Match an explicit
@@ -1685,7 +2750,9 @@
   function apply(e) {
     const baseTitle = e.title.replace(/ — \d{1,2}:\d{2} [AP]M show$/i,"");
     const bill = bills[e.id];
-    const review = bill?.title === e.title ? bill : series.find(s => s.venue === e.venue && s.title === baseTitle);
+    const exactBill = bill?.title === e.title && (!bill.venue || bill.venue === e.venue) &&
+      (!bill.date || bill.date === String(e.startsAt || "").slice(0,10)) && (!bill.eventUrl || bill.eventUrl === e.url);
+    const review = exactBill ? bill : series.find(s => s.venue === e.venue && s.title === baseTitle);
     const artist = artistReview(e);
     const musicStyles = [...new Set([...(e.musicStyles || []), ...(review?.styles || []),
       ...(artist?.evidence.flatMap(a => a.styles) || [])])];
