@@ -86,6 +86,64 @@
     add(candidates,5);
     return chosen;
   }
+  // These release references were checked on the artists' or labels' Bandcamp
+  // pages. The IDs come from Bandcamp's published 120px player URLs.
+  const recordingCheckedAt = "2026-12-12";
+  const bandcampRecordings = {
+    "spirit-possession": {
+      name: "Spirit Possession", genre: "Metal", release: "Cathedral Speech", albumId: "675822096",
+      url: "https://spiritpossession.bandcamp.com/album/cathedral-speech",
+      links: [{label: "Label profile", url: "https://profoundlorerecords.com/spirit-possession/"}]
+    },
+    "nightfell-pdx": {
+      name: "Nightfell", genre: "Metal", release: "Never Comes the Storm", albumId: "1011665258",
+      url: "https://nightfell.bandcamp.com/album/never-comes-the-storm"
+    },
+    "puerta-negra": {
+      name: "Puerta Negra", genre: "Industrial & EBM", release: "Metafísica", albumId: "3604646518",
+      url: "https://puertanegramusica.bandcamp.com/album/metaf-sica"
+    },
+    "nasalrod": {
+      name: "Nasalrod", genre: "Punk", release: "The “Friends” 45", albumId: "1016580102",
+      url: "https://nasalrod.bandcamp.com/album/the-friends-45",
+      links: [{label: "Artist website", url: "https://nasalrod.com/"}]
+    },
+    "gaytheist": {
+      name: "Gaytheist", genre: "Hardcore", release: "The Mustache Stays", albumId: "352746245",
+      url: "https://hexrecords.bandcamp.com/album/gaytheist-the-mustache-stays"
+    },
+    "wizzerd": {
+      name: "Wizzerd", genre: "Metal", release: "Wizzerd", albumId: "11605405",
+      url: "https://wizzerd.bandcamp.com/album/wizzerd",
+      links: [{label: "Artist links", url: "https://linktr.ee/wizzerdrocks"}]
+    },
+    "lagoon-pdx": {
+      name: "LáGoon", genre: "Metal", release: "Forget What You Heard", albumId: "1559637656",
+      url: "https://lagoonpdx.bandcamp.com/album/forget-what-you-heard"
+    },
+    "mount-saturn-pnw": {
+      name: "Mount Saturn", genre: "Metal", release: "O, Great Moon", albumId: "652606480",
+      url: "https://mountsaturn.bandcamp.com/album/o-great-moon"
+    },
+    "larry-yes-pdx": {
+      name: "Larry Yes", genre: "Singer-songwriter", release: "Everyone on This Planet Is Family", albumId: "717681830",
+      url: "https://larryyes.bandcamp.com/album/everyone-on-this-planet-is-family"
+    },
+    "cool-nutz-portland": {
+      name: "Cool Nutz", genre: "Hip-hop & rap", release: "Harsh Game For The People", albumId: "936904358",
+      url: "https://coolnutz.bandcamp.com/album/harsh-game-for-the-people"
+    },
+    "creature-party": {
+      name: "Creature Party", genre: "Post-punk", release: "The Meaning of Being", albumId: "1459806709",
+      url: "https://creatureparty.bandcamp.com/album/the-meaning-of-being",
+      links: [{label: "Artist links", url: "https://linktr.ee/Creatureparty"}]
+    }
+  };
+  function musicLineup(...artistIds) {
+    return artistIds.filter(id => Object.hasOwn(bandcampRecordings, id)).map(artistId => ({
+      artistId, provider: "bandcamp", checkedAt: recordingCheckedAt, ...bandcampRecordings[artistId]
+    }));
+  }
   // Owner-requested Dec 18 feature. Original flyer resolves the UTC calendar ambiguity.
   // Remote reference only; no image is copied or mirrored. Rights remain unknown.
   function reviewedBlackWater(e) {
@@ -94,6 +152,7 @@
     const source="https://subvert.blackwaterpdx.com/";
     const image="https://res.cloudinary.com/gksbz5nt/image/upload/v1795236334/subvert/fg9vm5yq9yrm3ywau4lj.jpg";
     return {...e,title:"Spirit Possession (record release) / Nightfell / Puerta Negra",
+      musicLineup:musicLineup("spirit-possession", "nightfell-pdx", "puerta-negra"),
       subtitle:"Spirit Possession record release",startsAt:"2026-12-18T19:00:00-08:00",startTimeKind:"listed",
       category:"Music",eventFormat:"live",age:"All ages",price:"$15",free:false,url:source,
       description:"Spirit Possession celebrates its Cathedral Speech release with Portland death/doom metal band Nightfell and industrial/EBM duo Puerta Negra. The original flyer lists 7 PM without distinguishing doors from showtime.",
@@ -110,6 +169,7 @@
   function reviewedNasalrod(e) {
     if(e.id!=="auto-mississippi-polaris-2026-12-18-2e5d18953a3c"||e.venue!=="Mississippi Studios"||e.startsAt.slice(0,10)!=="2026-12-18")return e;
     return {...e,title:"Nasalrod (7-Inch Release) / Gaytheist / Creature Party",
+      musicLineup:musicLineup("nasalrod", "gaytheist", "creature-party"),
       subtitle:"Alternative Tentacles 7-inch release celebration",
       eventFormat:"live",startTimeKind:"show",age:"21+",sourceCheckedAt:"2026-12-09",
       description:"Portland art-punk band Nasalrod celebrates its 7-inch release with Gaytheist and Creature Party. Doors 7 PM; show 8 PM.",
@@ -192,7 +252,12 @@
       const sources = (e.sources || []).map(s => s.url === e.url ? {...s, checkedAt: notes[e.id].sourceCheckedAt} : s);
       if (e.id === frost) sources.push({name: "Wonder Ballroom move notice", url: wonderNotice, kind: "organizer", checkedAt: "2026-12-06"});
       return {...e, ...notes[e.id], sources};
-    }).map(reviewedBlackWater).map(reviewedNasalrod).map(listingTags.apply).map(currentLineup).map(statusNote);
+    }).map(reviewedBlackWater).map(reviewedNasalrod).map(listingTags.apply).map(currentLineup).map(statusNote).map(e => {
+      if (e.musicLineup) return e;
+      const bill = listingTags.reviewedArtistBill(e);
+      const lineup = bill ? musicLineup(...bill.artists) : [];
+      return lineup.length ? {...e, musicLineup: lineup} : e;
+    });
   }
   function resolveId(id, records) {
     return id === formerFrost && records.some(e => e.id === frost) ? frost : id;

@@ -546,7 +546,93 @@
   function externalLink(url, label) {
     return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+" "+externalArrow+"</a>";
   }
+  let activePlayer = null;
+  function unloadPlayer() {
+    if (!activePlayer) return;
+    const {button, player, mount} = activePlayer;
+    activePlayer = null;
+    player.remove();
+    mount.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = "Load player";
+    button.setAttribute("aria-label", "Load player for " + button.dataset.artistName);
+  }
+  function renderMusicLineup(dlg, e) {
+    const slot = dlg.querySelector("[data-music-lineup]");
+    if (!e.musicLineup?.length || !program.selectFeatured(eligible).some(show => show.id === e.id)) return;
+    const trackArtist = (name, act, extra = {}) => track(name, {
+      component: "featured_lineup", item_id: e.id, artist_id: act.artistId,
+      item_type: act.genre, provider: act.provider, featured: true, ...extra
+    });
+    slot.hidden = false;
+    slot.innerHTML = `
+      <h3 id="musicLineupHeading">Listen to the lineup</h3>
+      <p id="bandcampNotice">Loading a player connects to Bandcamp.</p>
+      <ul>${e.musicLineup.map((act, index) => {
+        const canPlay = act.provider === "bandcamp" && /^[0-9]+$/.test(act.albumId);
+        const mountId = "bandcampPlayer-" + index;
+        const artistLinks = [{label: "Open on Bandcamp", url: act.url, destination: "bandcamp"},
+          ...(act.links || []).map(link => ({...link, destination: "artist_site"}))];
+        return `<li><div class="sheet-artist-name"><strong id="musicArtist-${index}">${esc(act.name)}</strong>
+          ${act.release ? '<span>'+esc(act.release)+'</span>' : ""}</div>
+          <div class="sheet-artist-actions" role="group" aria-labelledby="musicArtist-${index}">
+            ${canPlay ? `<button type="button" data-music-load="${index}" data-artist-name="${esc(act.name)}" aria-label="Load player for ${esc(act.name)}" aria-expanded="false"
+              aria-controls="${mountId}" aria-describedby="bandcampNotice">Load player</button>` : ""}
+            ${artistLinks.filter(link => /^https:\/\//.test(link.url)).map(link =>
+              `<a href="${esc(link.url)}" data-music-artist="${index}" data-destination="${link.destination}"
+                target="_blank" rel="noopener noreferrer">${esc(link.label)} ${externalArrow}</a>`).join("")}
+          </div>
+          ${canPlay ? `<div class="sheet-player" id="${mountId}" hidden></div>` : ""}</li>`;
+      }).join("")}</ul>
+      <p class="sr-only" role="status" data-music-status></p>`;
+    const status = slot.querySelector("[data-music-status]");
+    // A rendered listening offer in an opened sheet. This does not imply playback.
+    slot.querySelectorAll("[data-music-load]").forEach(button => {
+      const act = e.musicLineup[Number(button.dataset.musicLoad)];
+      const impression = () => {
+        if (dlg.open && button.isConnected) trackArtist("shows_music_impression", act);
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", impression, {once: true});
+      else impression();
+      button.addEventListener("click", () => {
+        const wasOpen = activePlayer?.button === button;
+        unloadPlayer();
+        status.textContent = "";
+        if (wasOpen) return;
+        const mount = $(button.getAttribute("aria-controls"));
+        const player = document.createElement("iframe");
+        player.title = "Bandcamp player for " + act.name + " — " + act.release;
+        player.referrerPolicy = "no-referrer";
+        player.src = "https://bandcamp.com/EmbeddedPlayer/v=2/album=" + act.albumId +
+          "/size=large/tracklist=false/artwork=small/";
+        player.addEventListener("error", () => {
+          if (activePlayer?.player !== player) return;
+          unloadPlayer();
+          status.textContent = "Player unavailable. Use the Bandcamp link.";
+          trackArtist("shows_music_error", act);
+        });
+        activePlayer = {button, player, mount};
+        mount.append(player);
+        mount.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+        button.textContent = "Close player";
+        button.setAttribute("aria-label", "Close player for " + act.name);
+        status.textContent = "Bandcamp player opened for " + act.name + ".";
+        trackArtist("shows_music_request", act);
+      });
+    });
+    const trackLink = event => {
+      const link = event.target.closest("[data-music-artist]");
+      if (!link) return;
+      trackArtist("shows_artist_outbound", e.musicLineup[Number(link.dataset.musicArtist)], {
+        destination_type: link.dataset.destination
+      });
+    };
+    slot.addEventListener("click", trackLink);
+    slot.addEventListener("auxclick", event => { if (event.button === 1) trackLink(event); });
+  }
   function detail(e, opener = null) {
+    unloadPlayer();
     eventOpener = opener;
     const dlg = $("eventDialog");
     const sources = e.sources?.length ? e.sources : [{name:e.source || "Event source", url:e.url}];
@@ -607,6 +693,7 @@
             ${missingAdmission ? '<p class="sheet-unknown">Check the official listing for '+missingAdmission+'.</p>' : ""}
           </div>
         </div>
+        <section class="sheet-music" data-music-lineup aria-labelledby="musicLineupHeading" hidden></section>
         <details class="sheet-fold"><summary>Add to calendar</summary><div class="sheet-fold-body">
           <div class="sheet-tools">${externalLink(googleLink(e), "Google Calendar")}
             <button type="button" data-ics="${id}">Apple / Outlook (.ics)</button>
@@ -625,6 +712,7 @@
         </div></details>
       </div>`;
     if (!dlg.open) dlg.showModal();
+    renderMusicLineup(dlg, e);
     lockEventPage();
     dlg.scrollTop = 0;
     const eventLocation = new URL(location.href);
@@ -634,6 +722,7 @@
     dlg.querySelector("[data-close]").focus();
   }
   function closeDialog() {
+    unloadPlayer();
     if ($("eventDialog").open) $("eventDialog").close();
     unlockEventPage();
     clearEventLocation();
@@ -828,7 +917,9 @@
       }
     }
   });
+  $("eventDialog").addEventListener("cancel", unloadPlayer);
   $("eventDialog").addEventListener("close",() => {
+    unloadPlayer();
     unlockEventPage(); // Also handles native Escape and platform close gestures.
     clearEventLocation();
     if (!document.querySelector?.("dialog[open]")) {
