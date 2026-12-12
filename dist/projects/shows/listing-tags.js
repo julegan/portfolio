@@ -4866,11 +4866,16 @@
     // JSON-LD may describe only the headliner. Never assert complete lineup coverage.
     return {evidence, remaining:[...remaining,"Full source lineup not independently verified"]};
   }
-  function artistReview(e) {
+  function reviewedArtistBill(e) {
     const binding = artistBills[e.id];
     if (!binding || binding.title !== e.title || binding.venue !== e.venue ||
         binding.url !== e.url || binding.date !== String(e.startsAt || "").slice(0,10))
-      return e.category === "Music" ? sourceArtistReview(e.sourcePerformers) : null;
+      return null;
+    return binding;
+  }
+  function artistReview(e) {
+    const binding = reviewedArtistBill(e);
+    if (!binding) return e.category === "Music" ? sourceArtistReview(e.sourcePerformers) : null;
     const evidence = binding.artists.map(id => artists[id]);
     if (!evidence.length || evidence.some(a => !a)) return null;
     return {evidence, remaining: [...binding.remaining]};
@@ -4937,7 +4942,7 @@
     return {...e, musicStyles, eventTypes:[...types], tagReview:review || artistTagReview || undefined,
       ...(artist ? {artistGenreEvidence:artist.evidence, unreviewedArtists:artist.remaining} : {})};
   }
-  const api = {apply, eligible, sourceArtistReview, diagnoseSourceArtist};
+  const api = {apply, eligible, sourceArtistReview, diagnoseSourceArtist, reviewedArtistBill};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.SHOWS_TAGS = api;
 })();

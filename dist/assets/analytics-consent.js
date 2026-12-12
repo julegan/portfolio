@@ -19,7 +19,7 @@
   const SAFE_PARAMETERS = new Set([
     "project", "interaction", "component", "item_id", "item_type", "position",
     "value", "view", "filter_type", "filter_value", "active_filter_count",
-    "results_count", "destination_type", "share_method"
+    "results_count", "destination_type", "share_method", "artist_id", "provider", "featured"
   ]);
   window.portfolioAnalytics = {
     enabled: false,
