@@ -22,6 +22,15 @@
   const today = state.start;
   const params = new URL(location.href).searchParams;
   const initialDate = params.get("date");
+  // Preview links can exercise a weekly edition before it begins.
+  // Only versioned Cloudflare previews of this Worker accept the override.
+  const previewHost = /^[0-9a-f]{8}-julieowens-portfolio\.julegan\.workers\.dev$/;
+  const previewDate = previewHost.test(location.hostname) ? params.get("previewDate") : null;
+  const previewTime = /^\d{4}-\d{2}-\d{2}$/.test(previewDate)
+    ? new Date(previewDate + "T20:00:00Z") : null;
+  const validPreviewTime = previewTime && Number.isFinite(previewTime.getTime()) &&
+    previewTime.toISOString().slice(0, 10) === previewDate;
+  const featuredNow = () => validPreviewTime ? previewTime : new Date();
   if (/^\d{4}-\d{2}-\d{2}$/.test(initialDate) && Number.isFinite(Date.parse(initialDate)) &&
       new Date(initialDate).toISOString().slice(0,10) === initialDate) {
     state.start = initialDate;
@@ -184,7 +193,7 @@
   }catch(_){}
   function weeklyFeature(items) {
     const allowed=new Set(items.map(e=>e.id));
-    const shortlist=(program?.selectFeatured?.(eligible,new Date())||[]).filter(e=>allowed.has(e.id));
+    const shortlist=(program?.selectFeatured?.(eligible, featuredNow())||[]).filter(e=>allowed.has(e.id));
     if(!shortlist.length)return "";
     const existing=shortlist.findIndex(e=>e.id===featuredCurrent);
     featuredOffset=existing>=0?existing:featuredVisit%shortlist.length;
@@ -559,7 +568,7 @@
   }
   function renderMusicLineup(dlg, e) {
     const slot = dlg.querySelector("[data-music-lineup]");
-    if (!e.musicLineup?.length || !program.selectFeatured(eligible).some(show => show.id === e.id)) return;
+    if (!e.musicLineup?.length || !program.selectFeatured(eligible, featuredNow()).some(show => show.id === e.id)) return;
     const trackArtist = (name, act, extra = {}) => track(name, {
       component: "featured_lineup", item_id: e.id, artist_id: act.artistId,
       item_type: act.genre, provider: act.provider, featured: true, ...extra
