@@ -2,12 +2,12 @@
  * See EVENT-SOURCES.md, MUSIC-SOURCES.md, VENUE-COVERAGE.md and EDITORIAL.md for source checks and priorities.
  * Unknown cost/end times remain null. startTimeKind="doors" explicitly labels doors-only times. */
 window.SHOWS_DATASET = {
-  "sourceCheckedAt": "2026-12-10",
+  "sourceCheckedAt": "2026-12-12",
   "coverageThrough": "2027-12-07",
-  "totalOccurrences": 2072,
-  "addedOccurrences": 4,
-  "batchId": "auto-discovery-2026-12-10-128",
-  "editorialReview": "Explicit reviewed additions require human PR approval; trusted-source policy is unchanged",
+  "totalOccurrences": 2077,
+  "addedOccurrences": 1,
+  "batchId": "trusted-original-2026-12-12",
+  "editorialReview": "Only append-only original source additions passed the approved trusted policy; all other changes require review",
   "previousBatches": [
     {
       "batchId": "2026-10-17-expansion",
@@ -288,11 +288,15 @@ window.SHOWS_DATASET = {
     {
       "batchId": "auto-discovery-2026-12-10-127",
       "addedOccurrences": 15
+    },
+    {
+      "batchId": "auto-discovery-2026-12-10-128",
+      "addedOccurrences": 4
     }
   ],
   "newLiveBills": 0,
   "newDjNights": 0,
-  "musicOccurrences": 649
+  "musicOccurrences": 653
 };
 window.SHOWS_EVENTS = [
   {
@@ -56303,6 +56307,66 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-the-1905-2026-12-13-c8bee17b79a3",
+    "title": "Wyatt Button Trio — 5:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-13T17:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48489 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $30 | ALL AGES On December 13, the Wyatt Button Trio returns to The 1905 with a collection of original music, holiday classics, and reimagined jazz standards. Wyatt Button is a Portland-and San Francisco-based pianist, vocalist, and songwrit",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13298/2026-12-13",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-11",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13298/2026-12-13",
+        "kind": "organizer",
+        "checkedAt": "2026-12-11",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13298/wyatt_b.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13298/2026-12-13",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48489",
+    "sourceShowId": "13298",
+    "addedIn": "auto-discovery-2026-12-11",
+    "discovery": {
+      "sourceId": "the-1905",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-atlantis-lounge-2026-12-13-7d3e7cfa1b74",
     "title": "The Loeffelmen",
     "subtitle": "Source-discovered venue event · details need review",
@@ -56601,6 +56665,67 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-21",
     "discovery": {
       "sourceId": "hawthorne-theatre",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-the-1905-2026-12-13-923f155eb5e5",
+    "title": "Wyatt Button Trio — 7:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Time needs confirmation",
+      "Format needs confirmation",
+      "Separate same-day source listing; review bill and room"
+    ],
+    "musicStyles": [
+      "Jazz"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-13T19:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48490 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $30 | ALL AGES On December 13, the Wyatt Button Trio returns to The 1905 with a collection of original music, holiday classics, and reimagined jazz standards. Wyatt Button is a Portland-and San Francisco-based pianist, vocalist, and songwrit",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13298/2026-12-13",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-11",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13298/2026-12-13",
+        "kind": "organizer",
+        "checkedAt": "2026-12-11",
+        "originalCategories": [
+          "Jazz"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13298/wyatt_b.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13298/2026-12-13",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48490",
+    "sourceShowId": "13298",
+    "addedIn": "auto-discovery-2026-12-11",
+    "discovery": {
+      "sourceId": "the-1905",
       "method": "primary-source-collection"
     }
   },
@@ -67557,6 +67682,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-turn-turn-turn-2026-12-31-bd7f5be03643",
+    "title": "Dirt Twins + The Fur Coats + Sad Horse + RLLRBLL",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-31T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Turn! Turn! Turn!",
+    "address": "8 NE Killingsworth St, Portland, OR 97211",
+    "neighborhood": "Kenton",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official venue-embedded OpenDate listing explicitly labels separate doors and show times; scheduled show time is the event start. Original OpenDate event detail: Best Friends NYE Party",
+    "source": "Turn! Turn! Turn!",
+    "url": "https://app.opendate.io/e/dirt-twins-the-fur-coats-sad-horse-rllrbll-december-31-2026-817030",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-11",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Turn! Turn! Turn!",
+        "url": "https://app.opendate.io/e/dirt-twins-the-fur-coats-sad-horse-rllrbll-december-31-2026-817030",
+        "kind": "organizer",
+        "checkedAt": "2026-12-11",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://s3.amazonaws.com/opendate-aws-assets/confirms/main_event_images/000/817/030/compressed/2027_%282%29.jpg?1796975189",
+      "sourceUrl": "https://app.opendate.io/e/dirt-twins-the-fur-coats-sad-horse-rllrbll-december-31-2026-817030",
+      "origin": "official-event-page",
+      "credit": "Organizer-provided OpenDate event image",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-11",
+    "discovery": {
+      "sourceId": "turn-turn-turn",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-aladdin-theater-2026-12-31-dc59c8cb47c5",
     "title": "Jenny Don't and the Spurs Cowboy Prom NYE 2026",
     "subtitle": "Source-discovered venue event · details need review",
@@ -70857,6 +71033,55 @@ window.SHOWS_EVENTS = [
       "policyVersion": 1,
       "mode": "trusted-original-addition",
       "sourceId": "alberta-rose-theatre"
+    }
+  },
+  {
+    "id": "auto-jack-london-revue-2027-01-08-3ee497fb98b7",
+    "title": "HENRY IVIE-GARDNER",
+    "subtitle": "Original venue listing · showtime verified",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "show",
+    "startsAt": "2027-01-08T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Jack London Revue",
+    "address": "529 SW 4th Ave, Portland, OR 97204",
+    "neighborhood": "Downtown",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original JLR event detail verifies full date, venue and showtime separately from doors; the date and clocks match the first-party roster. Original venue event: Soul'd Out Presents - The Henry Ivie-Gardner Trio Doors: 7:00 Show: 8:00 21+ Henry Ivie-Gardner is a 23 year old guitarist, and composer from Bend, OR. His music blends elements of folk, jazz, ambient, and impressionism to create a nourishing tapestry of sou",
+    "source": "Jack London Revue",
+    "url": "https://www.jacklondonrevue.com/tm-event/henry-ivie-gardner/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-12",
+    "verificationMethod": "SHOWS trusted original calendar plus independent schedule checks",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Jack London Revue",
+        "url": "https://www.jacklondonrevue.com/tm-event/henry-ivie-gardner/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-12",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-12",
+    "discovery": {
+      "sourceId": "jack-london-revue",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
+    },
+    "trustPublication": {
+      "policyVersion": 1,
+      "mode": "trusted-original-addition",
+      "sourceId": "jack-london-revue"
     }
   },
   {
@@ -94315,6 +94540,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-24",
     "discovery": {
       "sourceId": "alberta-street-pub",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-turn-turn-turn-2027-03-30-1c6315bde6f4",
+    "title": "American Culture (Denver) + Spiderling + Bory + How Strange It Is",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-30T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Turn! Turn! Turn!",
+    "address": "8 NE Killingsworth St, Portland, OR 97211",
+    "neighborhood": "Kenton",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official venue-embedded OpenDate listing explicitly labels separate doors and show times; scheduled show time is the event start. Original OpenDate event detail: Event-specific description not published.",
+    "source": "Turn! Turn! Turn!",
+    "url": "https://app.opendate.io/e/american-culture-denver-spiderling-bory-how-strange-it-is-march-30-2027-816998",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-11",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Turn! Turn! Turn!",
+        "url": "https://app.opendate.io/e/american-culture-denver-spiderling-bory-how-strange-it-is-march-30-2027-816998",
+        "kind": "organizer",
+        "checkedAt": "2026-12-11",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://s3.amazonaws.com/opendate-aws-assets/confirms/main_event_images/000/816/998/compressed/Screenshot_2026-12-10_at_4.56.17%E2%80%AFPM.jpg?1796950728",
+      "sourceUrl": "https://app.opendate.io/e/american-culture-denver-spiderling-bory-how-strange-it-is-march-30-2027-816998",
+      "origin": "official-event-page",
+      "credit": "Organizer-provided OpenDate event image",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-11",
+    "discovery": {
+      "sourceId": "turn-turn-turn",
       "method": "primary-source-collection"
     }
   },
