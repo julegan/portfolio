@@ -5,6 +5,7 @@
   const frost = "auto-roseland-2026-12-06-a591690035b5";
   const formerFrost = "auto-wonder-ballroom-2026-12-06-8f2936b90f3e";
   const mel = "auto-jack-london-revue-2026-12-10-eac29624fe87";
+  const yob = "auto-revolution-hall-2026-12-17-30c067f000a2";
   const wonderNotice = "https://wonderballroom.com/event/moved-to-roseland-theater-frost-children/wonder-ballroom/portland-oregon/";
   const notes = {
     "auto-high-water-2026-12-06-7f26094d8c9d": {
@@ -38,7 +39,14 @@
     }
   };
   const featuredExclusions = new Set(["auto-the-off-beat-2026-12-12-ccaeaa88a3da"]); // #288: unresolved status
-  const featuredOverrides = ["auto-black-water-2026-12-18-b020152f227a"];
+  const featuredOverrides = [
+    "auto-black-water-2026-12-18-b020152f227a",
+    "auto-twilight-2026-12-17-0e8fa286da6f",
+    yob,
+    "auto-mississippi-polaris-2026-12-18-2e5d18953a3c"
+  ];
+  const featuredRank = new Map(featuredOverrides.map((id, index) => [id, index]));
+  const overrideRank = id => featuredRank.get(id) ?? featuredOverrides.length;
   const localDay = d => {
     const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);
     const p=t=>parts.find(x=>x.type===t).value;
@@ -71,7 +79,7 @@
         (e.artwork.usageApproved===true||["official-event-page","official-venue-calendar"].includes(e.artwork.origin))&&
         /^https:\/\//i.test(e.artwork.sourceUrl||"")&&
         (/^https:\/\//i.test(e.artwork.url||"")||/^\.\/flyers\/[a-z0-9-]+\.png$/i.test(e.artwork.url||""));
-    }).sort((a,b)=>tier(a)-tier(b)||Number(featuredOverrides.includes(b.id))-Number(featuredOverrides.includes(a.id))||
+    }).sort((a,b)=>tier(a)-tier(b)||overrideRank(a.id)-overrideRank(b.id)||
       Number(!!b.tagReview)-Number(!!a.tagReview)||hash(start+a.id)-hash(start+b.id)||a.id.localeCompare(b.id));
     const chosen=[],bills=new Set(),venues=new Set();
     function add(pool,target){
@@ -181,6 +189,19 @@
         {name:"Nasalrod — art-punk",url:"https://nasalrod.bandcamp.com/album/the-friends-45",kind:"artist",checkedAt:"2026-12-09"},
         {name:"Gaytheist / Hex Records — metallic hardcore, punk and noise rock",url:"https://hexrecords.bandcamp.com/album/gaytheist-the-mustache-stays",kind:"artist",checkedAt:"2026-12-09"}]};
   }
+  function reviewedYob(e) {
+    const checkedAt = "2026-12-14";
+    if (e.id !== yob || e.title !== "YOB" || e.venue !== "Revolution Hall" ||
+        e.startsAt.slice(0,10) !== "2026-12-17" || e.sourceCheckedAt > checkedAt ||
+        e.url !== "https://www.etix.com/ticket/p/50454498/yob-portland-revolution-hall") return e;
+    return {...e, category:"Music", eventFormat:"live", subtitle:"With Wayfarer",
+      tags:(e.tags || []).filter(tag=>!["Category needs review","Time needs confirmation","Format needs confirmation"].includes(tag)),
+      startTimeKind:"show", startsAt:"2026-12-17T20:00:00-08:00", doorsAt:"2026-12-17T19:00:00-08:00", age:"All ages",
+      description:"Oregon doom metal band YOB plays Revolution Hall with Wayfarer. Doors at 7 PM, show at 8 PM.",
+      classificationEvidence:"Original venue bill and artist/label genre evidence",
+      sourceCheckedAt:checkedAt, verificationMethod:"Original Revolution Hall calendar with its event-specific ticket link",
+      sources:[...(e.sources || []),{name:"Revolution Hall — original calendar",url:"https://www.revolutionhall.com/",kind:"organizer",checkedAt}]};
+  }
   function statusNote(e) {
     if(e.id==="auto-holocene-2026-12-10-fe011809e484" && e.title==="daine – w/ Eilish Constance – All Ages" && e.venue==="Holocene" && e.startsAt.slice(0,10)==="2026-12-10" && e.url==="https://www.holocene.org/event/daine-w-eilish-constance-all-ages/holocene/portland/") {
       const source="https://www.holocene.org/events/2026-12-10-postponed-daine-w-eilish-constance";
@@ -252,7 +273,7 @@
       const sources = (e.sources || []).map(s => s.url === e.url ? {...s, checkedAt: notes[e.id].sourceCheckedAt} : s);
       if (e.id === frost) sources.push({name: "Wonder Ballroom move notice", url: wonderNotice, kind: "organizer", checkedAt: "2026-12-06"});
       return {...e, ...notes[e.id], sources};
-    }).map(reviewedBlackWater).map(reviewedNasalrod).map(listingTags.apply).map(currentLineup).map(statusNote).map(e => {
+    }).map(reviewedBlackWater).map(reviewedNasalrod).map(reviewedYob).map(listingTags.apply).map(currentLineup).map(statusNote).map(e => {
       if (e.musicLineup) return e;
       const bill = listingTags.reviewedArtistBill(e);
       const lineup = bill ? musicLineup(...bill.artists) : [];
