@@ -95,7 +95,7 @@
     return chosen;
   }
   // These release references were checked on the artists' or labels' Bandcamp
-  // pages. The IDs come from Bandcamp's published 120px player URLs.
+  // pages. The IDs come from Bandcamp's published player URLs.
   const recordingCheckedAt = "2026-12-12";
   const bandcampRecordings = {
     "spirit-possession": {
@@ -145,6 +145,16 @@
       name: "Creature Party", genre: "Post-punk", release: "The Meaning of Being", albumId: "1459806709",
       url: "https://creatureparty.bandcamp.com/album/the-meaning-of-being",
       links: [{label: "Artist links", url: "https://linktr.ee/Creatureparty"}]
+    },
+    "yob-eugene": {
+      name: "YOB", genre: "Metal", release: "Our Raw Heart", albumId: "3416817803", checkedAt: "2026-12-14",
+      url: "https://yobislove.bandcamp.com/album/our-raw-heart",
+      links: [{label: "Artist website", url: "https://www.yobislove.com/"}]
+    },
+    "wayfarer-denver": {
+      name: "Wayfarer", genre: "Metal", release: "American Gothic", albumId: "4154533619", checkedAt: "2026-12-14",
+      url: "https://wayfarercolorado.bandcamp.com/album/american-gothic",
+      links: [{label: "Label profile", url: "https://profoundlorerecords.com/wayfarer-complete-work-on-new-album-american-gothic/"}]
     }
   };
   function musicLineup(...artistIds) {
