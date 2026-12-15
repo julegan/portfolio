@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - name: Unit-test account-free SHOWS feedback receiver
-        run: node --test tests/shows-feedback.test.mjs
+        run: node --test tests/shows-feedback.test.mjs tests/shows-share.test.mjs
       - name: Check static security headers and pinned Actions
         run: |
           node --check dist/assets/analytics-consent.js
