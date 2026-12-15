@@ -99,3 +99,20 @@ test("the former venue's link produces one canonical social preview for the new 
   assert.match(html,new RegExp('rel="canonical" href="[^"]*'+current));
   assert.match(html,/Moved to Roseland Theater/);
 });
+
+test('owner-enabled cutover redirects only legacy calendar pages and preserves the query', async () => {
+  const {default:worker} = await import('../src/shows-feedback.mjs');
+  const env = {SHOWS_STANDALONE_REDIRECTS:'1', ASSETS:{fetch:async () => new Response('legacy asset')}};
+  for (const path of ['/projects/shows', '/projects/shows/', '/projects/shows/index.html']) {
+    const query = '?event=a%2Fb&date=2026-12-18&view=places&venue=black-water&previewDate=2026-12-18';
+    const response = await worker.fetch(new Request('https://julieowens.me'+path+query), env);
+    assert.equal(response.status,307);
+    assert.equal(response.headers.get('location'),'https://shows.city/'+query);
+    assert.equal(response.headers.get('cache-control'),'no-store');
+    assert.equal((await worker.fetch(new Request('https://julieowens.me'+path,{method:'HEAD'}),env)).status,307);
+  }
+  const legacy = new Request('https://julieowens.me/projects/shows/');
+  assert.equal(await (await worker.fetch(legacy,{ASSETS:env.ASSETS})).text(),'legacy asset');
+  assert.equal((await worker.fetch(new Request('https://julieowens.me/api/shows/feedback/config'),env)).status,200);
+  assert.equal((await worker.fetch(new Request('https://julieowens.me/projects/shows/events.js'),env)).headers.get('location'),null);
+});

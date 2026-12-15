@@ -31,6 +31,14 @@ function quote(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (env.SHOWS_STANDALONE_REDIRECTS === "1" &&
+        (request.method === "GET" || request.method === "HEAD") &&
+        ["/projects/shows", "/projects/shows/", "/projects/shows/index.html"].includes(url.pathname)) {
+      return new Response(null, { status: 307, headers: {
+        "Location": "https://shows.city/" + url.search,
+        "Cache-Control": "no-store"
+      }});
+    }
     if (isDrapingPath(url.pathname)) return drapingAsset(request, env);
     // Only the exact SHOWS page route runs Worker-first for event previews.
     if (url.pathname === "/projects/shows/") {

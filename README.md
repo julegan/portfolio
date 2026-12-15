@@ -55,7 +55,7 @@ Tests: `node --test tests/analytics-consent.test.mjs` (static structure) and `no
 
 ## SHOWS: source of truth and updates
 
-[`julegan/shows`](https://github.com/julegan/shows) is the canonical development repository. This portfolio contains the approved deployment snapshot under `dist/projects/shows/`.
+[`julegan/shows`](https://github.com/julegan/shows) is the canonical development repository. The independent product address is [shows.city](https://shows.city/). This portfolio retains the legacy deployment snapshot under `dist/projects/shows/` during cutover verification and rollback.
 
 The [review-only sync workflow](.github/workflows/sync-shows.yml) polls the canonical `main` branch **every two hours** for newly approved event data and creates or refreshes **one rolling portfolio publication PR**. An open proposal stays current rather than blocking the next snapshot; routine action runs are automatic. The workflow never merges, publishes, or changes application CSS/logic itself. The portfolio PR still needs a human merge before the hosted copy changes. Do not assume a historical event count or a fixed October–December window represents the current collection.
 

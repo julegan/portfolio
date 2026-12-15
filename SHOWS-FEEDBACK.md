@@ -1,5 +1,7 @@
 # SHOWS in-app feedback — existing Turnstile widget
 
+This guide covers the legacy portfolio receiver retained during the standalone cutover and rollback period. The independent receiver is operated from [julegan/shows](https://github.com/julegan/shows).
+
 SHOWS offers account-free feedback for listing corrections, missing shows, bugs and ideas. Visitor submissions become **public GitHub Issues** in `julegan/shows`, not automatically published events.
 
 ## Integration status

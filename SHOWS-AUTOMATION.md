@@ -1,5 +1,13 @@
 # SHOWS portfolio sync: approved data only
 
+## Standalone transition
+
+The cutover PR updates portfolio project links to [shows.city](https://shows.city/) after owner approval. In the `julieowens-portfolio` Worker, add the plain-text variable `SHOWS_STANDALONE_REDIRECTS=1` only after the standalone calendar is validated and the owner approves redirecting traffic. The Worker issues an uncached 307 for the old calendar addresses and copies their entire query string. Browsers carry the existing fragment to the destination. Calendar assets, the legacy receiver and Portfolio sync remain available during verification.
+
+To roll back, remove or set `SHOWS_STANDALONE_REDIRECTS=0` and deploy the binding change, then revert the cutover PR if project links also need to point back. Keep the scheduled sync until the standalone asset and canonical data agree through both reviewed and narrowly trusted publications. Disable the legacy sync in a separate reviewed step after the rollback observation period. Existing source and editorial rules continue in [julegan/shows](https://github.com/julegan/shows).
+
+## Legacy publication during transition and rollback
+
 SHOWS has two repositories. `julegan/shows` is the canonical source; `julegan/portfolio` holds the deployed website snapshot in `dist/projects/shows/`. Do not deploy unreviewed canonical discovery candidates.
 
 ## Connected operating cycle

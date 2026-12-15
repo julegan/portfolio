@@ -6,6 +6,10 @@ Julie Owens directs and approves this independent, personal creative and profess
 
 Color Lab (`/projects/color-lab/`) is the accessible digital color picker and readability explorer. Draping mirror (`/projects/draping-mirror/`) is a separate personal-color project for portraits, clothing and virtual drapes. Keep their routes, navigation, styles, runtime code, saved palettes and product plans independent. Do not make personal color analysis a mode of Color Lab. Draping mirror uses a guided, phone-oriented consultation with original prepared drapes: strong comparisons first, then closer season/flow checks. Drapes are study materials independent of the portfolio UI palette; do not add hex pickers or brand-tint the drapes. Preserve uncertain observations rather than forcing a season, and keep photos on-device. See `DRAPING-MIRROR.md` for its scope and privacy model.
 
+## SHOWS standalone cutover
+
+After owner approval, product links point to `https://shows.city/`. Preserve the legacy snapshot and its checks during cutover verification and rollback. The production redirect is controlled by `SHOWS_STANDALONE_REDIRECTS` on the portfolio Worker. See [SHOWS-AUTOMATION.md](SHOWS-AUTOMATION.md) for the release sequence.
+
 ## SHOWS snapshot
 
 `julegan/shows` is the canonical development source. This repository deploys its snapshot at `dist/projects/shows/`. Keep app logic, styles, and event data aligned with the corresponding SHOWS PR, while preserving the portfolio's return link to `/projects/`.
