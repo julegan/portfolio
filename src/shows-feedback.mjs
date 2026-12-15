@@ -31,18 +31,18 @@ function quote(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (env.SHOWS_STANDALONE_REDIRECTS === "1" &&
-        (request.method === "GET" || request.method === "HEAD") &&
-        ["/projects/shows", "/projects/shows/", "/projects/shows/index.html"].includes(url.pathname)) {
+    const legacyCalendar = ["/projects/shows", "/projects/shows/", "/projects/shows/index.html"].includes(url.pathname);
+    if (legacyCalendar && env.SHOWS_STANDALONE_REDIRECTS === "1" &&
+        (request.method === "GET" || request.method === "HEAD")) {
       return new Response(null, { status: 307, headers: {
         "Location": "https://shows.city/" + url.search,
         "Cache-Control": "no-store"
       }});
     }
     if (isDrapingPath(url.pathname)) return drapingAsset(request, env);
-    // Only the exact SHOWS page route runs Worker-first for event previews.
-    if (url.pathname === "/projects/shows/") {
-      if (request.method === "GET" && url.searchParams.has("event"))
+    // Preserve asset routing for the legacy aliases while the cutover is disabled.
+    if (legacyCalendar) {
+      if (url.pathname === "/projects/shows/" && request.method === "GET" && url.searchParams.has("event"))
         return serveEventPreview(request, env);
       return env.ASSETS.fetch(request);
     }

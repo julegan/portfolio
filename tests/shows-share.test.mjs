@@ -110,6 +110,8 @@ test('owner-enabled cutover redirects only legacy calendar pages and preserves t
     assert.equal(response.headers.get('location'),'https://shows.city/'+query);
     assert.equal(response.headers.get('cache-control'),'no-store');
     assert.equal((await worker.fetch(new Request('https://julieowens.me'+path,{method:'HEAD'}),env)).status,307);
+    const rollback = await worker.fetch(new Request('https://julieowens.me'+path), {...env,SHOWS_STANDALONE_REDIRECTS:'0'});
+    assert.equal(await rollback.text(),'legacy asset');
   }
   const legacy = new Request('https://julieowens.me/projects/shows/');
   assert.equal(await (await worker.fetch(legacy,{ASSETS:env.ASSETS})).text(),'legacy asset');
