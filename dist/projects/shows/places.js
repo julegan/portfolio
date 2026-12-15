@@ -172,8 +172,10 @@ window.SHOWS_PLACES = [
   {
     "id": "doug-fir",
     "name": "Doug Fir Lounge",
-    "aliases": [],
-    "calendarUrl": "https://dougfirlounge.com/"
+    "aliases": [
+      "Doug Fir"
+    ],
+    "calendarUrl": "https://dougfirlounge.com/events/"
   },
   {
     "id": "azoth",
@@ -204,7 +206,7 @@ window.SHOWS_PLACES = [
       "The Six",
       "Midnight PDX Bar"
     ],
-    "calendarUrl": null
+    "calendarUrl": "https://themidnightsocietypdx.net/the-sx/"
   },
   {
     "id": "starthrow",
@@ -348,5 +350,20 @@ window.SHOWS_PLACES = [
       "Mississippi Pizza & Atlantis Lounge"
     ],
     "calendarUrl": "https://mississippipizza.com/events/"
+  },
+  {
+    "id": "realm-pdx",
+    "name": "REALM PDX",
+    "aliases": [
+      "REALM",
+      "Realm Nightclub"
+    ],
+    "calendarUrl": "https://realmpdx.com/events/"
+  },
+  {
+    "id": "oregon-convention-center",
+    "name": "Oregon Convention Center",
+    "aliases": [],
+    "calendarUrl": "https://www.oregoncc.org/attend/events"
   }
 ];

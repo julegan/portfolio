@@ -2,12 +2,12 @@
  * See EVENT-SOURCES.md, MUSIC-SOURCES.md, VENUE-COVERAGE.md and EDITORIAL.md for source checks and priorities.
  * Unknown cost/end times remain null. startTimeKind="doors" explicitly labels doors-only times. */
 window.SHOWS_DATASET = {
-  "sourceCheckedAt": "2026-12-12",
+  "sourceCheckedAt": "2026-12-14",
   "coverageThrough": "2027-12-07",
-  "totalOccurrences": 2110,
+  "totalOccurrences": 2123,
   "addedOccurrences": 6,
-  "batchId": "2026-12-14-subvert-original-review",
-  "editorialReview": "Explicit reviewed additions require human PR approval; trusted-source policy is unchanged",
+  "batchId": "2026-12-14-scene-lookahead-review",
+  "editorialReview": "Original source reconciliation and owner-reviewed scene look-ahead additions",
   "previousBatches": [
     {
       "batchId": "2026-10-17-expansion",
@@ -300,11 +300,19 @@ window.SHOWS_DATASET = {
     {
       "batchId": "auto-discovery-2026-12-12-132",
       "addedOccurrences": 27
+    },
+    {
+      "batchId": "2026-12-14-subvert-original-review",
+      "addedOccurrences": 6
+    },
+    {
+      "batchId": "auto-discovery-2026-12-14-134",
+      "addedOccurrences": 7
     }
   ],
   "newLiveBills": 0,
   "newDjNights": 0,
-  "musicOccurrences": 672
+  "musicOccurrences": 679
 };
 window.SHOWS_EVENTS = [
   {
@@ -60028,6 +60036,70 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-the-1905-2026-12-18-2285c7f11f9f",
+    "title": "Austin Ford Quintet Featuring Noah Myers — 6:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Source-mentioned Blues",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Jazz",
+      "Blues"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-18T18:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48495 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $35 - ALL AGES Austin Ford is an internationally acclaimed Jazz trumpet player from Portland, Oregon currently based in New York City. Austin attended the University of North Texas, where he was a two-year member, arranger, and composer for ",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13301/2026-12-18",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz",
+      "Blues"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13301/2026-12-18",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": [
+          "Jazz",
+          "Blues"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13301/austin_f.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13301/2026-12-18",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48495",
+    "sourceShowId": "13301",
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "the-1905",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-turn-turn-turn-2026-12-18-be1c61a7ee2a",
     "title": "A Solstice + Stevie Nicks Celebration",
     "subtitle": "Source-discovered venue event · details need review",
@@ -60704,6 +60776,71 @@ window.SHOWS_EVENTS = [
       }
     ],
     "classificationSourceUrl": "https://www.treetix.com/event/204965/highwatermark"
+  },
+  {
+    "id": "auto-the-1905-2026-12-18-bfb58cc7db03",
+    "title": "Austin Ford Quintet Featuring Noah Myers — 8:30 PM show",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Jazz",
+      "Source-mentioned Blues",
+      "Time needs confirmation",
+      "Format needs confirmation",
+      "Separate same-day source listing; review bill and room"
+    ],
+    "musicStyles": [
+      "Jazz",
+      "Blues"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-18T20:30:00-08:00",
+    "endsAt": null,
+    "venue": "The 1905",
+    "address": "830 N Shaver St, Portland, OR 97227",
+    "neighborhood": "Boise",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original The 1905 performance 48496 supplies a ticketed show time (not doors) with independently matching Pacific and UTC timestamps. Original ticketed performance. TICKETS $35 - ALL AGES Austin Ford is an internationally acclaimed Jazz trumpet player from Portland, Oregon currently based in New York City. Austin attended the University of North Texas, where he was a two-year member, arranger, and composer for ",
+    "source": "The 1905",
+    "url": "https://the1905.turntabletickets.com/shows/13301/2026-12-18",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [
+      "Jazz",
+      "Blues"
+    ],
+    "sources": [
+      {
+        "name": "The 1905",
+        "url": "https://the1905.turntabletickets.com/shows/13301/2026-12-18",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": [
+          "Jazz",
+          "Blues"
+        ]
+      }
+    ],
+    "artwork": {
+      "url": "https://assets-prod.turntabletickets.com/media/the1905/show-13301/austin_f.jpg",
+      "sourceUrl": "https://the1905.turntabletickets.com/shows/13301/2026-12-18",
+      "origin": "official-event-page",
+      "credit": "The 1905 original ticket listing",
+      "usageApproved": null
+    },
+    "sourcePerformanceId": "48496",
+    "sourceShowId": "13301",
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "the-1905",
+      "method": "primary-source-collection"
+    }
   },
   {
     "id": "the-coffin-club-krampus-nacht-2026-12-18",
@@ -65944,6 +66081,58 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-19",
     "discovery": {
       "sourceId": "showdown",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-dantes-2026-12-26-6c81c800ae05",
+    "title": "CYPRESS JONES with The Westicana Collective",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation",
+      "Separate same-day source listing; review bill and room"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2026-12-26T21:00:00-08:00",
+    "endsAt": null,
+    "venue": "Dante's",
+    "address": "350 W Burnside St, Portland, OR 97209",
+    "neighborhood": "Old Town",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Primary Dante's event detail explicitly specifies showtime and Pacific date Official Dante's event detail listing; show type, performance time and cancellation status remain subject to editorial review",
+    "source": "Dante's",
+    "url": "https://www.danteslive.com/tm-event/cypress-jones-with-the-westicana-collective/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Dante's",
+        "url": "https://www.danteslive.com/tm-event/cypress-jones-with-the-westicana-collective/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/70/35/13_Original.jpg?v=2",
+      "sourceUrl": "https://www.danteslive.com/tm-event/cypress-jones-with-the-westicana-collective/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "dantes",
       "method": "primary-source-collection"
     }
   },
@@ -71314,6 +71503,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-12-09",
     "discovery": {
       "sourceId": "showdown",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-dantes-2027-01-07-3a1dae316bd6",
+    "title": "DALARAN with Stunt Drummer, The Misery Science, & The Grenades&",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-01-07T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Dante's",
+    "address": "350 W Burnside St, Portland, OR 97209",
+    "neighborhood": "Old Town",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Primary Dante's event detail explicitly specifies showtime and Pacific date Official Dante's event detail listing; show type, performance time and cancellation status remain subject to editorial review",
+    "source": "Dante's",
+    "url": "https://www.danteslive.com/tm-event/dalaran-with-stunt-drummer-the-misery-science-the-grenades/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Dante's",
+        "url": "https://www.danteslive.com/tm-event/dalaran-with-stunt-drummer-the-misery-science-the-grenades/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/70/35/43_Original.jpg?v=2",
+      "sourceUrl": "https://www.danteslive.com/tm-event/dalaran-with-stunt-drummer-the-misery-science-the-grenades/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "dantes",
       "method": "primary-source-collection"
     }
   },
@@ -77166,6 +77406,56 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-oregon-convention-center-2027-01-23-51bbac598810",
+    "tags": [
+      "Oddities market",
+      "Artisans",
+      "Workshops",
+      "Live entertainment"
+    ],
+    "musicStyles": [],
+    "endsAt": "2027-01-23T19:00:00-08:00",
+    "free": null,
+    "age": "Not published",
+    "price": "$20 general admission / $25 VIP listed",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceCategories": [],
+    "addedIn": "2026-12-14-scene-lookahead-review",
+    "title": "World Oddities Expo",
+    "subtitle": "Hall E",
+    "category": "Markets",
+    "eventFormat": "market",
+    "startsAt": "2027-01-23T11:00:00-08:00",
+    "startTimeKind": "listed",
+    "seriesId": "world-oddities-expo-portland-2027",
+    "seriesIndex": 1,
+    "seriesTotal": 2,
+    "venue": "Oregon Convention Center",
+    "address": "777 NE Martin Luther King Jr Blvd, Portland, OR 97232",
+    "neighborhood": "Lloyd District",
+    "source": "Oregon Convention Center",
+    "url": "https://www.oregoncc.org/attend/events/2027/01/world-oddities-expo",
+    "icon": "◇",
+    "description": "An oddities market with independent artists and vendors, workshops and live entertainment. Public hours are 11 AM–7 PM on both days, with VIP entry at 10 AM.",
+    "verificationMethod": "Official venue confirms Hall E and both dates. Organizer confirms public hours and listed pricing.",
+    "sources": [
+      {
+        "name": "Oregon Convention Center — Hall E",
+        "url": "https://www.oregoncc.org/attend/events/2027/01/world-oddities-expo",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "World Oddities Expo organizer — public hours and pricing",
+        "url": "https://worldodditiesexpo.com/portland-or/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ]
+  },
+  {
     "id": "auto-nova-pdx-2027-01-23-3f2916f03867",
     "title": "OREGON FIGHT NIGHT 2027 - MUAY THAI",
     "subtitle": "Source-discovered venue event · details need review",
@@ -77834,6 +78124,56 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-oregon-convention-center-2027-01-24-51bbac598810",
+    "tags": [
+      "Oddities market",
+      "Artisans",
+      "Workshops",
+      "Live entertainment"
+    ],
+    "musicStyles": [],
+    "endsAt": "2027-01-24T19:00:00-08:00",
+    "free": null,
+    "age": "Not published",
+    "price": "$20 general admission / $25 VIP listed",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceCategories": [],
+    "addedIn": "2026-12-14-scene-lookahead-review",
+    "title": "World Oddities Expo",
+    "subtitle": "Hall E",
+    "category": "Markets",
+    "eventFormat": "market",
+    "startsAt": "2027-01-24T11:00:00-08:00",
+    "startTimeKind": "listed",
+    "seriesId": "world-oddities-expo-portland-2027",
+    "seriesIndex": 2,
+    "seriesTotal": 2,
+    "venue": "Oregon Convention Center",
+    "address": "777 NE Martin Luther King Jr Blvd, Portland, OR 97232",
+    "neighborhood": "Lloyd District",
+    "source": "Oregon Convention Center",
+    "url": "https://www.oregoncc.org/attend/events/2027/01/world-oddities-expo",
+    "icon": "◇",
+    "description": "An oddities market with independent artists and vendors, workshops and live entertainment. Public hours are 11 AM–7 PM on both days, with VIP entry at 10 AM.",
+    "verificationMethod": "Official venue confirms Hall E and both dates. Organizer confirms public hours and listed pricing.",
+    "sources": [
+      {
+        "name": "Oregon Convention Center — Hall E",
+        "url": "https://www.oregoncc.org/attend/events/2027/01/world-oddities-expo",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "World Oddities Expo organizer — public hours and pricing",
+        "url": "https://worldodditiesexpo.com/portland-or/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ]
+  },
+  {
     "id": "auto-mission-theater-2027-01-24-fbbf3440bd36",
     "title": "Mission Theater History & Art Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -77985,6 +78325,85 @@ window.SHOWS_EVENTS = [
       "sourceId": "alberta-rose-theatre",
       "method": "primary-source-collection"
     }
+  },
+  {
+    "id": "high-limit-room-girl-of-glass-2027-01-26",
+    "tags": [
+      "Live music"
+    ],
+    "musicStyles": [
+      "Metal"
+    ],
+    "endsAt": null,
+    "free": null,
+    "age": "Not published",
+    "price": "See organizer for current admission",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceCategories": [],
+    "addedIn": "2026-12-14-scene-lookahead-review",
+    "title": "Girl of Glass / Azshara / Surfaced",
+    "startsAt": "2027-01-26T00:00:00-08:00",
+    "startTimeKind": "date-only",
+    "category": "Music",
+    "eventFormat": "live",
+    "musicStyleEvidence": {
+      "basis": "Girl of Glass tags its release deathcore and metal.",
+      "urls": [
+        "https://girlofglass.bandcamp.com/album/girl-of-glass"
+      ]
+    },
+    "venue": "High Limit Room",
+    "address": "720 SE Hawthorne Blvd, Portland, OR 97214",
+    "neighborhood": "Central Eastside",
+    "source": "High Limit Room · Afton",
+    "url": "https://aftontickets.com/event/buyticket/38jyey77x7",
+    "icon": "♫",
+    "verificationMethod": "Venue-linked original ticket and dated tour reports support the bill. Direct ticket page is access-challenged; the start clock and ticket availability remain unverified.",
+    "description": "Live music at High Limit Room. Confirm doors, showtime and admission on the original ticket listing.",
+    "sources": [
+      {
+        "name": "High Limit Room original ticket — current availability unverified",
+        "url": "https://aftontickets.com/event/buyticket/38jyey77x7",
+        "kind": "official-ticketing",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "High Limit Room — venue information",
+        "url": "https://highlimitroompdx.com/info/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Girl of Glass’s original tour announcement",
+        "url": "https://www.instagram.com/p/DgfvXOnJimj/",
+        "kind": "artist",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Tour announcement and separate support legs",
+        "url": "https://www.theprp.com/2026/12/03/news/girl-of-glass-azshara-surfaced-katywentmissing-tour-announced/",
+        "kind": "supporting-reference",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Local billing and original ticket link",
+        "url": "https://dopdx.com/events/2027/1/26/girl-of-glass-azshara-surfaced-guests-hlr-tickets",
+        "kind": "supporting-reference",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Artist or label genre evidence",
+        "url": "https://girlofglass.bandcamp.com/album/girl-of-glass",
+        "kind": "artist",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ]
   },
   {
     "id": "auto-the-off-beat-2027-01-26-31fabe60e0f2",
@@ -78494,6 +78913,78 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "high-limit-room-empty-shell-casing-2027-01-28",
+    "tags": [
+      "Live music"
+    ],
+    "musicStyles": [
+      "Metal"
+    ],
+    "endsAt": null,
+    "free": null,
+    "age": "Not published",
+    "price": "See organizer for current admission",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceCategories": [],
+    "addedIn": "2026-12-14-scene-lookahead-review",
+    "title": "Empty Shell Casing / Since My Beloved / Guilt",
+    "startsAt": "2027-01-28T00:00:00-08:00",
+    "startTimeKind": "date-only",
+    "category": "Music",
+    "eventFormat": "live",
+    "musicStyleEvidence": {
+      "basis": "BMI’s artist profile identifies Empty Shell Casing as nü-metal and metalcore.",
+      "urls": [
+        "https://www.bmi.com/spotlight/empty-shell-casing"
+      ]
+    },
+    "venue": "High Limit Room",
+    "address": "720 SE Hawthorne Blvd, Portland, OR 97214",
+    "neighborhood": "Central Eastside",
+    "source": "High Limit Room · Afton",
+    "url": "https://aftontickets.com/event/buyticket/7pj6g431xr",
+    "icon": "♫",
+    "verificationMethod": "Venue-linked original ticket and dated tour reports support the bill. Direct ticket page is access-challenged; the start clock and ticket availability remain unverified.",
+    "description": "Live music at High Limit Room. Confirm doors, showtime and admission on the original ticket listing.",
+    "sources": [
+      {
+        "name": "High Limit Room original ticket — current availability unverified",
+        "url": "https://aftontickets.com/event/buyticket/7pj6g431xr",
+        "kind": "official-ticketing",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "High Limit Room — venue information",
+        "url": "https://highlimitroompdx.com/info/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Dated winter tour announcement",
+        "url": "https://metalgigs.us/empty-shell-casing-announce-winter-2027-tour-with-since-my-beloved-and-guilt/",
+        "kind": "supporting-reference",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Local billing and original ticket link",
+        "url": "https://dopdx.com/events/2027/1/28/empty-shell-casing-since-my-beloved-guilt-tba-the-high-limit-room-tickets",
+        "kind": "supporting-reference",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Artist or label genre evidence",
+        "url": "https://www.bmi.com/spotlight/empty-shell-casing",
+        "kind": "artist",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ]
+  },
+  {
     "id": "auto-mission-theater-2027-01-28-c61de5f1a48c",
     "title": "Mission Theater History & Art Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -78803,39 +79294,46 @@ window.SHOWS_EVENTS = [
   },
   {
     "id": "auto-dantes-2027-01-28-5a75079c6046",
-    "title": "THE DROWNS with Guests",
-    "subtitle": "Source-discovered venue event · details need review",
-    "category": "Unclassified",
+    "title": "The Drowns with My Life in Black & White",
+    "subtitle": "",
+    "category": "Music",
     "tags": [
-      "Category needs review",
-      "Time needs confirmation",
-      "Format needs confirmation"
+      "Live music"
     ],
-    "musicStyles": [],
-    "eventFormat": "unverified",
-    "classificationEvidence": "No verified event type or genre",
-    "startTimeKind": "listed",
+    "musicStyles": [
+      "Punk"
+    ],
+    "eventFormat": "live",
+    "classificationEvidence": "Dante’s official live bill and The Drowns’ artist biography",
+    "startTimeKind": "show",
     "startsAt": "2027-01-28T21:00:00-08:00",
     "endsAt": null,
     "venue": "Dante's",
     "address": "350 W Burnside St, Portland, OR 97209",
     "neighborhood": "Old Town",
-    "price": "See organizer for current admission",
+    "price": "$24.18 listed",
     "free": null,
-    "age": "Not published",
-    "description": "Automatically discovered from a primary venue or promoter listing. Primary Dante's event detail explicitly specifies showtime and Pacific date Official Dante's event detail listing; show type, performance time and cancellation status remain subject to editorial review",
+    "age": "21+",
+    "description": "The Drowns with My Life in Black & White. Dante’s lists 8 PM doors and 9 PM music.",
     "source": "Dante's",
     "url": "https://www.danteslive.com/tm-event/the-drowns-with-guests/",
-    "icon": "◇",
-    "sourceCheckedAt": "2026-11-14",
-    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Dante’s original event detail confirms the full bill, exact date, venue, doors and showtime.",
     "sourceCategories": [],
     "sources": [
       {
-        "name": "Dante's",
+        "name": "Dante’s original event page",
         "url": "https://www.danteslive.com/tm-event/the-drowns-with-guests/",
         "kind": "organizer",
-        "checkedAt": "2026-11-14",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "The Drowns’ official artist biography",
+        "url": "https://thedrownsrock.com/",
+        "kind": "artist",
+        "checkedAt": "2026-12-14",
         "originalCategories": []
       }
     ],
@@ -78850,7 +79348,19 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "dantes",
       "method": "primary-source-collection"
-    }
+    },
+    "sourceBilling": {
+      "headliner": "The Drowns",
+      "support": "with My Life in Black & White"
+    },
+    "billingCheckedAt": "2026-12-14",
+    "musicStyleEvidence": {
+      "basis": "The Drowns describes itself as a punk rock band.",
+      "urls": [
+        "https://thedrownsrock.com/"
+      ]
+    },
+    "doorsAt": "2027-01-28T20:00:00-08:00"
   },
   {
     "id": "auto-45-east-2027-01-29-37346f15fd41",
@@ -81603,6 +82113,66 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-02-05-68b24701a140",
+    "tags": [
+      "DJ set"
+    ],
+    "musicStyles": [
+      "Electronic & dance",
+      "Pop"
+    ],
+    "endsAt": null,
+    "free": null,
+    "age": "21+",
+    "price": "See organizer for current admission",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceCategories": [],
+    "addedIn": "2026-12-14-scene-lookahead-review",
+    "title": "Purity Ring (DJ set)",
+    "category": "Music",
+    "eventFormat": "dj",
+    "musicStyleEvidence": {
+      "basis": "REALM bills the event as a DJ set and lists synth pop and dream pop.",
+      "urls": [
+        "https://realmpdx.com/events/"
+      ]
+    },
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "url": "https://realmpdx.com/purityring/",
+    "source": "REALM PDX",
+    "icon": "♫",
+    "startsAt": "2027-02-05T21:00:00-08:00",
+    "doorsAt": "2027-02-05T21:00:00-08:00",
+    "startTimeKind": "show",
+    "description": "Purity Ring plays a DJ set. The official ticket page lists 9 PM doors and set time.",
+    "verificationMethod": "REALM calendar and organizer ticket listing match the date, format, room and start clock. Source end-time fields disagree.",
+    "sources": [
+      {
+        "name": "REALM’s original event link",
+        "url": "https://realmpdx.com/purityring/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "REALM’s official event calendar",
+        "url": "https://realmpdx.com/events/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "REALM’s official Eventim ticket",
+        "url": "https://wl.eventim.us/event/purity-ring-dj-set/710440?afflky=RealmNightclub",
+        "kind": "official-ticketing",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ]
+  },
+  {
     "id": "auto-45-east-2027-02-06-2eda1714e871",
     "title": "BRESH",
     "subtitle": "Source-discovered venue event · details need review",
@@ -84164,6 +84734,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-24",
     "discovery": {
       "sourceId": "holocene",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-revolution-hall-2027-02-15-cabca8bc6bdb",
+    "title": "Andrea Gibson’s Love Letter from the Afterlife",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-15T19:30:00-08:00",
+    "endsAt": null,
+    "venue": "Revolution Hall",
+    "address": "1300 SE Stark St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Revolution Hall event card with complete year, exact room and explicitly labeled show time Official venue listing; lineup and show format need editorial review. Supporting artists: with Megan Falley, the Goosebump Orchestra, and extremely special guests",
+    "source": "Revolution Hall",
+    "url": "https://www.etix.com/ticket/p/41119896/andrea-gibsons-love-letter-from-the-afterlife-portland-revolution-hall",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Revolution Hall",
+        "url": "https://www.etix.com/ticket/p/41119896/andrea-gibsons-love-letter-from-the-afterlife-portland-revolution-hall",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/a8116ae358103b2093a466921b9f485f.jpg",
+      "sourceUrl": "https://www.revolutionhall.com/",
+      "origin": "official-event-page",
+      "credit": "Official Revolution Hall event flyer via venue-linked Etix",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "revolution-hall",
       "method": "primary-source-collection"
     }
   },
@@ -86857,6 +87478,85 @@ window.SHOWS_EVENTS = [
       "sourceId": "high-water",
       "method": "primary-source-collection"
     }
+  },
+  {
+    "id": "high-limit-room-madball-2027-02-24",
+    "tags": [
+      "Live music"
+    ],
+    "musicStyles": [
+      "Hardcore"
+    ],
+    "endsAt": null,
+    "free": null,
+    "age": "Not published",
+    "price": "See organizer for current admission",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceCategories": [],
+    "addedIn": "2026-12-14-scene-lookahead-review",
+    "title": "Madball / Brick by Brick / Cutthroat",
+    "startsAt": "2027-02-24T00:00:00-08:00",
+    "startTimeKind": "date-only",
+    "category": "Music",
+    "eventFormat": "live",
+    "musicStyleEvidence": {
+      "basis": "Nuclear Blast identifies Madball as New York hardcore.",
+      "urls": [
+        "https://www.nuclearblast.com/pages/madball"
+      ]
+    },
+    "venue": "High Limit Room",
+    "address": "720 SE Hawthorne Blvd, Portland, OR 97214",
+    "neighborhood": "Central Eastside",
+    "source": "High Limit Room · Afton",
+    "url": "https://aftontickets.com/event/buyticket/g3xlk1e5j6",
+    "icon": "♫",
+    "verificationMethod": "Venue-linked original ticket and dated tour reports support the bill. Direct ticket page is access-challenged; the start clock and ticket availability remain unverified.",
+    "description": "Live music at High Limit Room. Confirm doors, showtime and admission on the original ticket listing.",
+    "sources": [
+      {
+        "name": "High Limit Room original ticket — current availability unverified",
+        "url": "https://aftontickets.com/event/buyticket/g3xlk1e5j6",
+        "kind": "official-ticketing",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "High Limit Room — venue information",
+        "url": "https://highlimitroompdx.com/info/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Brick by Brick’s original tour announcement",
+        "url": "https://www.instagram.com/p/Dgso7_zMGTv/",
+        "kind": "artist",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Tour announcement corroboration",
+        "url": "https://www.theprp.com/2026/12/10/news/madball-announce-west-coast-north-american-tour-with-brick-by-brick-cutthroat/",
+        "kind": "supporting-reference",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Local billing and original ticket link",
+        "url": "https://dopdx.com/events/2027/2/24/madball-tickets",
+        "kind": "supporting-reference",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      },
+      {
+        "name": "Artist or label genre evidence",
+        "url": "https://www.nuclearblast.com/pages/madball",
+        "kind": "artist",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ]
   },
   {
     "id": "auto-alberta-rose-theatre-2027-02-24-b8cb2f325655",
@@ -93540,6 +94240,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "holocene",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-doug-fir-2027-03-19-89802ec011df",
+    "title": "Natalie Jinju – The Make Me Blush Tour",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-19T20:00:00-07:00",
+    "endsAt": null,
+    "venue": "Doug Fir Lounge",
+    "address": "301 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Doug Fir month/year and weekday agree with explicitly labeled SHOW time at the exact Portland room. Original Doug Fir event listing. Event format and details require editorial review.",
+    "source": "Doug Fir Lounge",
+    "url": "https://dougfirlounge.com/event/natalie-jinju-the-make-me-blush-tour/doug-fir/portland-oregon/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Doug Fir Lounge",
+        "url": "https://dougfirlounge.com/event/natalie-jinju-the-make-me-blush-tour/doug-fir/portland-oregon/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://dougfirlounge.com/wp-content/uploads/2026/12/natalie-jinju-the-make-me-blush-tour.jfif",
+      "sourceUrl": "https://dougfirlounge.com/event/natalie-jinju-the-make-me-blush-tour/doug-fir/portland-oregon/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "doug-fir",
       "method": "primary-source-collection"
     }
   },
@@ -104317,6 +105068,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "aladdin-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-high-water-2027-05-24-8fa7e7fa9800",
+    "title": "Runner and Bobby",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-05-24T20:30:00-07:00",
+    "endsAt": null,
+    "venue": "High Water Mark Lounge",
+    "address": "6800 NE Martin Luther King Jr Blvd, Portland, OR 97211",
+    "neighborhood": "Woodlawn",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. TreeTix published an event start clock; doors versus performance time still requires confirmation. ",
+    "source": "High Water Mark",
+    "url": "https://www.treetix.com/event/204973/highwatermark",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "High Water Mark",
+        "url": "https://www.treetix.com/event/204973/highwatermark",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "sourceArtworkUrl": "https://www.treetix.com/templates/highwatermark/images/events/2027-05-24-204973-1000019859.png",
+    "sourceEventId": 204973,
+    "sourceCalendar": "highwatermark",
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "high-water",
       "method": "primary-source-collection"
     }
   },
