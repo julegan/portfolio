@@ -4,10 +4,10 @@
 window.SHOWS_DATASET = {
   "sourceCheckedAt": "2026-12-14",
   "coverageThrough": "2027-12-07",
-  "totalOccurrences": 2123,
-  "addedOccurrences": 6,
-  "batchId": "2026-12-14-scene-lookahead-review",
-  "editorialReview": "Original source reconciliation and owner-reviewed scene look-ahead additions",
+  "totalOccurrences": 2159,
+  "addedOccurrences": 34,
+  "batchId": "auto-discovery-2026-12-14-135",
+  "editorialReview": "Automatically discovered candidates require explicit human PR approval",
   "previousBatches": [
     {
       "batchId": "2026-10-17-expansion",
@@ -308,11 +308,15 @@ window.SHOWS_DATASET = {
     {
       "batchId": "auto-discovery-2026-12-14-134",
       "addedOccurrences": 7
+    },
+    {
+      "batchId": "trusted-original-2026-12-14",
+      "addedOccurrences": 2
     }
   ],
   "newLiveBills": 0,
   "newDjNights": 0,
-  "musicOccurrences": 679
+  "musicOccurrences": 712
 };
 window.SHOWS_EVENTS = [
   {
@@ -59897,6 +59901,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2026-12-18-cba5d2cf385c",
+    "title": "HEDEX: NU ERA TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2026-12-18T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/hedex/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/hedex/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-black-water-2026-12-18-b020152f227a",
     "title": "NIGHTFELL / SPIRIT POSSESSION / PUERTA NEGRA",
     "subtitle": "Source-discovered venue event · details need review",
@@ -61185,6 +61236,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-12-01",
     "discovery": {
       "sourceId": "dantes",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2026-12-19-7aeffcc39025",
+    "title": "BEATS ANTIQUE",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2026-12-19T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/beatsantique/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/beatsantique/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -62596,7 +62694,7 @@ window.SHOWS_EVENTS = [
   },
   {
     "id": "auto-dantes-2026-12-19-074d3b8d9ed5",
-    "title": "MAGENTA WAVE with guests",
+    "title": "Magenta Wave with Marble",
     "subtitle": "Source-discovered venue event · details need review",
     "category": "Unclassified",
     "tags": [
@@ -62642,7 +62740,12 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "dantes",
       "method": "primary-source-collection"
-    }
+    },
+    "sourceBilling": {
+      "headliner": "Magenta Wave",
+      "support": "with Marble"
+    },
+    "billingCheckedAt": "2026-12-14"
   },
   {
     "id": "midnight-secret-light-2026-12-19",
@@ -68013,6 +68116,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2026-12-31-8c1aeaae7990",
+    "title": "CLOZEE: NEW YEAR'S AT REΛLM (SOLD OUT)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2026-12-31T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/clozee/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/clozee/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-45-east-2026-12-31-412f7faff1a4",
     "title": "NYE 2027: DJ MANDY",
     "subtitle": "Source-discovered venue event · details need review",
@@ -69360,6 +69510,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-01-01-8c1aeaae7990",
+    "title": "CLOZEE: NEW YEAR'S AT REΛLM (SOLD OUT)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-01T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/clozee/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/clozee/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-the-off-beat-2027-01-01-6c4a11cf3d06",
     "title": "1/1 Verde Babii & MGM Flash + Friends",
     "subtitle": "Source-discovered venue event · details need review",
@@ -69717,6 +69914,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-12-09",
     "discovery": {
       "sourceId": "alberta-street-pub",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-01-02-39e18b51b983",
+    "title": "NOIZU: NEW YEAR'S REDUX",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-02T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/nyeredux/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/nyeredux/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -71661,6 +71905,104 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-45-east-2027-01-08-1d4b3930a2f2",
+    "title": "FREE BASS: LUEDER BIRTHDAY BASH",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-08T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "45 East",
+    "address": "315 SE 3rd Ave, Portland, OR 97214",
+    "neighborhood": "Central Eastside",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Red Cube Presents confirms the full date and 45 East venue. Event show/doors start clock is NOT published on this card; no clock was inferred. Original Red Cube Presents 45 East show; music style, doors, show start, admission, cancellation and flyer permission need editorial review.",
+    "source": "45 East",
+    "url": "https://tixr.com/groups/45east/freebasslueder0108",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "45 East",
+        "url": "https://tixr.com/groups/45east/freebasslueder0108",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://www.redcubepresents.com/wp-content/uploads/2026/12/640X349.png",
+      "sourceUrl": "https://www.redcubepresents.com/events/",
+      "origin": "organizer-published-promo-art",
+      "credit": "Red Cube Presents original event image",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "45-east",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-01-08-f91a9f0b5afa",
+    "title": "THE GLITCH MOB (360 SET)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-08T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/tgm/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/tgm/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-alberta-street-pub-2027-01-08-15bb909e2c26",
     "title": "TITS UP",
     "subtitle": "Source-discovered venue event · details need review",
@@ -72171,6 +72513,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-12-01",
     "discovery": {
       "sourceId": "holocene",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-01-09-eec6c92b2603",
+    "title": "AUSTERIA: FIELDS OF ASPHODEL TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-09T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/austeria/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/austeria/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -73287,6 +73676,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-star-theater-2027-01-10-c210ee5276d4",
+    "title": "CHURCH OF HIVE",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "listed",
+    "startsAt": "2027-01-10T21:00:00-08:00",
+    "endsAt": null,
+    "venue": "Star Theater",
+    "address": "13 NW Sixth Avenue, Portland, OR 97209",
+    "neighborhood": "Old Town",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Official Star Theater listing identifies show time Official Star Theater event calendar listing",
+    "source": "Star Theater",
+    "url": "https://www.startheaterportland.com/tm-event/church-of-hive-3/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Star Theater",
+        "url": "https://www.startheaterportland.com/tm-event/church-of-hive-3/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://i.ticketweb.com/i/00/13/57/71/13_Original.jpg?v=5",
+      "sourceUrl": "https://www.startheaterportland.com/tm-event/church-of-hive-3/",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "star-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-mission-theater-2027-01-11-5dbb8d08b984",
     "title": "Borneo's Forests & Elephants Forest Pub",
     "subtitle": "Source-discovered venue event · details need review",
@@ -74350,6 +74790,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-01-15-06c76ae65e17",
+    "title": "YDG: LUCID DREAMS TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-15T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/ydg/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/ydg/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-no-fun-2027-01-15-bbbbf0c1aa98",
     "title": "Jake Soffer • Jarrett Tetsuo Domen • TBA",
     "subtitle": "Source-discovered music listing · format and time need review",
@@ -74849,6 +75336,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-06",
     "discovery": {
       "sourceId": "45-east",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-01-16-82905a1f08fc",
+    "title": "MARSH: ViViD x Rose Entertainment Present",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-16T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/marsh/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/marsh/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -75712,6 +76246,55 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "the-off-beat",
       "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-jack-london-revue-2027-01-17-8ecdbbdabcab",
+    "title": "Le Chat Nouveau",
+    "subtitle": "Original venue listing · showtime verified",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "show",
+    "startsAt": "2027-01-17T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Jack London Revue",
+    "address": "529 SW 4th Ave, Portland, OR 97204",
+    "neighborhood": "Downtown",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original JLR event detail verifies full date, venue and showtime separately from doors; the date and clocks match the first-party roster. Original venue event: Doors: 7pm Show: 8pm 21+ Join us for a night of glitz, glamour, and good times at Le Chat Nouveau Featuring an array of acts from some of the newest performers in the Pacific Northwest, including some of our talented Stage Kittens, a dynamic group of perform",
+    "source": "Jack London Revue",
+    "url": "https://www.jacklondonrevue.com/tm-event/le-chat-nouveau/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "SHOWS trusted original calendar plus independent schedule checks",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Jack London Revue",
+        "url": "https://www.jacklondonrevue.com/tm-event/le-chat-nouveau/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "jack-london-revue",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
+    },
+    "trustPublication": {
+      "policyVersion": 1,
+      "mode": "trusted-original-addition",
+      "sourceId": "jack-london-revue"
     }
   },
   {
@@ -76784,6 +77367,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-01-22-98f75b448310",
+    "title": "SNAKEHIPS",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-22T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/snakehips/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/snakehips/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-holocene-2027-01-22-a8b921aea4d7",
     "title": "Lea Bertucci // Marcus Fischer",
     "subtitle": "Source-discovered venue event · details need review",
@@ -76985,6 +77615,55 @@ window.SHOWS_EVENTS = [
       "policyVersion": 1,
       "mode": "trusted-original-addition",
       "sourceId": "alberta-rose-theatre"
+    }
+  },
+  {
+    "id": "auto-jack-london-revue-2027-01-22-adfe5459c23e",
+    "title": "Matt Mayhall / Aaron Arntz",
+    "subtitle": "Original venue listing · showtime verified",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "show",
+    "startsAt": "2027-01-22T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Jack London Revue",
+    "address": "529 SW 4th Ave, Portland, OR 97204",
+    "neighborhood": "Downtown",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original JLR event detail verifies full date, venue and showtime separately from doors; the date and clocks match the first-party roster. Original venue event: Doors: 7:00pm Show: 8:00pm 21+ Drummer Matt Mayhall and keyboardist Aaron Arntz connect for an improvisational collaboration rooted in deep listening, spontaneous interplay, and sonic exploration. Moving fluidly between groove, abstraction, atmosphere, and m",
+    "source": "Jack London Revue",
+    "url": "https://www.jacklondonrevue.com/tm-event/matt-mayhall-aaron-arntz/",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "SHOWS trusted original calendar plus independent schedule checks",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Jack London Revue",
+        "url": "https://www.jacklondonrevue.com/tm-event/matt-mayhall-aaron-arntz/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "jack-london-revue",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
+    },
+    "trustPublication": {
+      "policyVersion": 1,
+      "mode": "trusted-original-addition",
+      "sourceId": "jack-london-revue"
     }
   },
   {
@@ -77402,6 +78081,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-02",
     "discovery": {
       "sourceId": "45-east",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-01-23-5fc4b4611314",
+    "title": "GHENGAR: REBIRTH TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-23T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/ghengar/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/ghengar/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -78458,7 +79184,7 @@ window.SHOWS_EVENTS = [
   },
   {
     "id": "auto-dantes-2027-01-26-ae856c932ff7",
-    "title": "ESCAPE FROM THE ZOO with special guests",
+    "title": "Escape From The Zoo with Wicked Shallows",
     "subtitle": "Source-discovered venue event · details need review",
     "category": "Unclassified",
     "tags": [
@@ -78505,7 +79231,12 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "dantes",
       "method": "primary-source-collection"
-    }
+    },
+    "sourceBilling": {
+      "headliner": "Escape From The Zoo",
+      "support": "with Wicked Shallows"
+    },
+    "billingCheckedAt": "2026-12-14"
   },
   {
     "id": "auto-mississippi-polaris-2027-01-26-055bc1d59f37",
@@ -79363,6 +80094,53 @@ window.SHOWS_EVENTS = [
     "doorsAt": "2027-01-28T20:00:00-08:00"
   },
   {
+    "id": "auto-realm-pdx-2027-01-29-3a72bd14f1f6",
+    "title": "EFFIN: HEARTBEATS TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-29T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/effin/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/effin/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-45-east-2027-01-29-37346f15fd41",
     "title": "ROMAIN GARCIA",
     "subtitle": "Source-discovered venue event · details need review",
@@ -79918,6 +80696,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-21",
     "discovery": {
       "sourceId": "star-theater",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-01-30-b0279dcac3ed",
+    "title": "RIORDAN: PRESENTS \"REMAPPED\"",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-01-30T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/riordan/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/riordan/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -82224,6 +83049,57 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-02-06-7ebf5a7e1814",
+    "title": "MOONTRICKS",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Blues",
+      "Source-mentioned Folk & bluegrass",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Blues",
+      "Folk & bluegrass",
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-06T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/moontricks/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/moontricks/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-revolution-hall-2027-02-06-6513528e84ea",
     "title": "Michael Shannon & Jason Narducy and Friends play R.E.M.’s Document",
     "subtitle": "Source-discovered venue event · details need review",
@@ -83353,6 +84229,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "2026-12-14-subvert-original-review"
   },
   {
+    "id": "auto-realm-pdx-2027-02-11-fb11c5243893",
+    "title": "TROYBOI (360 SET): HEAR2MOVE",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-11T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/troyboi/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/troyboi/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-aladdin-theater-2027-02-11-f20938866404",
     "title": "2027 Fly Fishing Film Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -83703,6 +84626,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-02",
     "discovery": {
       "sourceId": "45-east",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-02-12-fb11c5243893",
+    "title": "TROYBOI (360 SET): HEAR2MOVE",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-12T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/troyboi/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/troyboi/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -84059,6 +85029,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-29",
     "discovery": {
       "sourceId": "hawthorne-theatre",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-02-13-76e3b6e963e6",
+    "title": "DØMINA",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-13T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/domina/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/domina/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -85647,6 +86664,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-02-19-6e70e09b2e70",
+    "title": "ANGRYBABY: 'WHY U SO ANGRY, BABY' TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-19T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/angrybaby/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/angrybaby/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-alberta-street-pub-2027-02-19-16084872692b",
     "title": "STEVE MIC AND THE HOLD TIGHTS",
     "subtitle": "Source-discovered venue event · details need review",
@@ -86205,6 +87269,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-02-20-dafda44b4303",
+    "title": "LAYZ: OUTNUMBERED TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-20T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/layz/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/layz/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-star-theater-2027-02-20-efcddc6c88ad",
     "title": "JOS&Eacute; JAMES SINGS SINATRA",
     "subtitle": "Source-discovered venue event · details need review",
@@ -86666,7 +87777,7 @@ window.SHOWS_EVENTS = [
   },
   {
     "id": "auto-dantes-2027-02-20-cfd498cd4dc3",
-    "title": "REVEREND HORTON HEAT with Special Guest",
+    "title": "Reverend Horton Heat with The Brainiax",
     "subtitle": "Source-discovered venue event · details need review",
     "category": "Unclassified",
     "tags": [
@@ -86713,7 +87824,12 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "dantes",
       "method": "primary-source-collection"
-    }
+    },
+    "sourceBilling": {
+      "headliner": "Reverend Horton Heat",
+      "support": "with The Brainiax"
+    },
+    "billingCheckedAt": "2026-12-14"
   },
   {
     "id": "auto-jack-london-revue-2027-02-20-948c09840567",
@@ -88166,6 +89282,55 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-02-26-cbc1c37bda5b",
+    "title": "BOOGIE T (360 SET): T-MAN TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Funk & disco",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Funk & disco",
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-26T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/boogiet/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/boogiet/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-star-theater-2027-02-26-79a4a2cffe7c",
     "title": "LIFE OF AGONY (performing songs from &#8216;River Runs Red&#8217; & &#8216;Ugly&#8217;) with Murphy&#8217;s Law & Guest",
     "subtitle": "Source-discovered venue event · details need review",
@@ -88827,6 +89992,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-02-27-c60c9e3f64a0",
+    "title": "BOB MOSES (CLUB SET)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-02-27T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/bobmoses/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/bobmoses/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-crystal-ballroom-2027-02-27-9c1e8dadb87e",
     "title": "Stomptown",
     "subtitle": "Source-discovered venue event · details need review",
@@ -89331,6 +90543,57 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-10-24",
     "discovery": {
       "sourceId": "wonder-ballroom",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-holocene-2027-02-27-0e4d5f9e0d5f",
+    "title": "Azzecca",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Source event type: MusicEvent",
+    "startTimeKind": "listed",
+    "startsAt": "2027-02-27T21:00:00-08:00",
+    "endsAt": null,
+    "venue": "Holocene",
+    "address": "1001 SE Morrison St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original Holocene structured event data publishes a date/year and time; the site may label this as doors, not performance start Original venue event page; confirm actual performance start versus doors, event status and image rights during review",
+    "source": "Holocene",
+    "url": "https://www.holocene.org/events/2027-02-27-azzecca-w-gitanos-nathan-detroit",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Holocene",
+        "url": "https://www.holocene.org/events/2027-02-27-azzecca-w-gitanos-nathan-detroit",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/4933762ac1222cbc03733c28a27ea7ba.jpg",
+      "sourceUrl": "https://www.holocene.org/events/2027-02-27-azzecca-w-gitanos-nathan-detroit",
+      "origin": "official-event-page",
+      "credit": "Official event page",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "holocene",
       "method": "primary-source-collection"
     }
   },
@@ -90569,6 +91832,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-03-05-5337da024eff",
+    "title": "ZINGARA: THE ALIENS ARE MAKING SOUNDS (2 NIGHTS)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-03-05T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/zingara/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/zingara/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-jack-london-revue-2027-03-05-b0a8ace44ad0",
     "title": "Kneebody - Early Show",
     "subtitle": "Source-discovered venue event · details need review",
@@ -90925,6 +92235,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-06",
     "discovery": {
       "sourceId": "jack-london-revue",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-03-06-5337da024eff",
+    "title": "ZINGARA: THE ALIENS ARE MAKING SOUNDS (2 NIGHTS)",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-03-06T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/zingara/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/zingara/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
@@ -93178,6 +94535,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-03-13-69b16de3da03",
+    "title": "SILVA BUMPA",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-03-13T00:00:00-08:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/silvabumpa/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/silvabumpa/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-roseland-2027-03-13-9a21b6f0c218",
     "title": "Chelsea Cutler – IS THIS THE END? Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -93225,6 +94629,58 @@ window.SHOWS_EVENTS = [
     "discovery": {
       "sourceId": "roseland",
       "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-mississippi-polaris-2027-03-13-0fcbe729e108",
+    "title": "COMBAT",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Unclassified",
+    "tags": [
+      "Category needs review",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "No verified event type or genre",
+    "startTimeKind": "listed",
+    "startsAt": "2027-03-13T20:00:00-08:00",
+    "endsAt": null,
+    "venue": "Polaris Hall",
+    "address": "635 N Killingsworth Ct, Portland, OR 97217",
+    "neighborhood": "Humboldt",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Original venue calendar explicitly labels doors and a separate showtime, plus exact date and venue Original Mississippi/Polaris room-verified official event listing. Supporting artists: Chris Farren, Hey Ily",
+    "source": "Mississippi Studios / Polaris Hall",
+    "url": "https://www.etix.com/ticket/p/99014938/combat-portland-polaris-hall",
+    "icon": "◇",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "Mississippi Studios / Polaris Hall",
+        "url": "https://www.etix.com/ticket/p/99014938/combat-portland-polaris-hall",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/6a89de395c1a9bd34f4964abd3edb529.jpg",
+      "sourceUrl": "https://mississippistudios.com/calendar",
+      "origin": "official-venue-calendar",
+      "credit": "Venue-provided event flyer",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "mississippi-polaris",
+      "method": "primary-source-collection",
+      "verifiedOriginalShowTime": true
     }
   },
   {
@@ -94244,6 +95700,53 @@ window.SHOWS_EVENTS = [
     }
   },
   {
+    "id": "auto-realm-pdx-2027-03-19-bf68ce074752",
+    "title": "TAIKI NULIGHT: FULL CIRCLE TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-03-19T00:00:00-07:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/taikinulight/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/taikinulight/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
     "id": "auto-doug-fir-2027-03-19-89802ec011df",
     "title": "Natalie Jinju – The Make Me Blush Tour",
     "subtitle": "Source-discovered venue event · details need review",
@@ -94541,6 +96044,104 @@ window.SHOWS_EVENTS = [
       "sourceId": "mississippi-polaris",
       "method": "primary-source-collection",
       "verifiedOriginalShowTime": true
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-03-20-50f88d0fcfc2",
+    "title": "CYCLOPS (360 SET): EYE WITNESS TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-03-20T00:00:00-07:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/cyclops/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/cyclops/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-45-east-2027-03-20-df2d73aa8737",
+    "title": "LILLY PALMER",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Original source explicitly verifies music",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-03-20T00:00:00-07:00",
+    "endsAt": null,
+    "venue": "45 East",
+    "address": "315 SE 3rd Ave, Portland, OR 97214",
+    "neighborhood": "Central Eastside",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. Red Cube Presents confirms the full date and 45 East venue. Event show/doors start clock is NOT published on this card; no clock was inferred. Original Red Cube Presents 45 East show; music style, doors, show start, admission, cancellation and flyer permission need editorial review.",
+    "source": "45 East",
+    "url": "https://tixr.com/groups/45east/lillypalmer0320",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "45 East",
+        "url": "https://tixr.com/groups/45east/lillypalmer0320",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "artwork": {
+      "url": "https://www.redcubepresents.com/wp-content/uploads/2026/12/45-LP-NEW-640x359-1.png",
+      "sourceUrl": "https://www.redcubepresents.com/events/",
+      "origin": "organizer-published-promo-art",
+      "credit": "Red Cube Presents original event image",
+      "usageApproved": null
+    },
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "45-east",
+      "method": "primary-source-collection"
     }
   },
   {
@@ -96365,6 +97966,53 @@ window.SHOWS_EVENTS = [
       "sourceId": "mississippi-polaris",
       "method": "primary-source-collection",
       "verifiedOriginalShowTime": true
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-03-27-a9da828593d6",
+    "title": "LIQUID STRANGER: ELECTRIC HELIX TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-03-27T00:00:00-07:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/liquidstranger/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/liquidstranger/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
     }
   },
   {
@@ -98359,6 +100007,53 @@ window.SHOWS_EVENTS = [
       "sourceId": "mississippi-polaris",
       "method": "primary-source-collection",
       "verifiedOriginalShowTime": true
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-04-03-f29f2086cee8",
+    "title": "HOL!: RIPDUBSTEP TOUR",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-04-03T00:00:00-07:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/hol/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/hol/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
+      "method": "primary-source-collection"
     }
   },
   {
@@ -105868,6 +107563,53 @@ window.SHOWS_EVENTS = [
     "addedIn": "auto-discovery-2026-11-02",
     "discovery": {
       "sourceId": "high-water",
+      "method": "primary-source-collection"
+    }
+  },
+  {
+    "id": "auto-realm-pdx-2027-06-11-08bfc82412c5",
+    "title": "BEAUZ",
+    "subtitle": "Source-discovered venue event · details need review",
+    "category": "Music",
+    "tags": [
+      "Source-listed Music",
+      "Source-mentioned Electronic & dance",
+      "Time needs confirmation",
+      "Format needs confirmation"
+    ],
+    "musicStyles": [
+      "Electronic & dance"
+    ],
+    "eventFormat": "unverified",
+    "classificationEvidence": "Event-specific source genre wording",
+    "startTimeKind": "date-only",
+    "startsAt": "2027-06-11T00:00:00-07:00",
+    "endsAt": null,
+    "venue": "REALM PDX",
+    "address": "615 SE Alder St, Portland, OR 97214",
+    "neighborhood": "Buckman",
+    "price": "See organizer for current admission",
+    "free": null,
+    "age": "Not published",
+    "description": "Automatically discovered from a primary venue or promoter listing. REALM calendar confirms the date. Confirm doors and set times on the linked ticket page. ",
+    "source": "REALM PDX",
+    "url": "https://realmpdx.com/beauz/",
+    "icon": "♫",
+    "sourceCheckedAt": "2026-12-14",
+    "verificationMethod": "Automated venue data; editorial date, time, event type and cancellation verification required",
+    "sourceCategories": [],
+    "sources": [
+      {
+        "name": "REALM PDX",
+        "url": "https://realmpdx.com/beauz/",
+        "kind": "organizer",
+        "checkedAt": "2026-12-14",
+        "originalCategories": []
+      }
+    ],
+    "addedIn": "auto-discovery-2026-12-14",
+    "discovery": {
+      "sourceId": "realm-pdx",
       "method": "primary-source-collection"
     }
   },
