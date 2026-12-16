@@ -1,10 +1,8 @@
 # Julie Owens — personal portfolio and experimental projects
 
-Source for [julieowens.me](https://julieowens.me): a personal creative and professional space. This is **not** an official City of Portland website or a copy of a résumé.
+Source for [julieowens.me](https://julieowens.me): a personal creative and professional space. 
 
 Julie is a designer and Principal Product Manager, Enterprise Digital Platforms, at the City of Portland. Over two decades, her work has developed alongside many City websites and teams. The professional sections describe recurring areas of collaborative practice—not isolated claims of sole authorship, complete case studies, or a verified impact ledger.
-
-The site is intentionally in progress. Its visual direction is art-directed, typographic, primarily soft black and cool neutrals, with room for unusual interactions and reversible experiments.
 
 ## Pages and prototypes
 
@@ -21,12 +19,6 @@ The site is intentionally in progress. Its visual direction is art-directed, typ
 | `/projects/chaos/` | Almost the Same: chaos and divergent trajectories |
 | `/projects/relationships/` | Only Between: relationships and emergent structure |
 | `/projects/without-coordinates/` | Without Coordinates: graph distance without predefined space |
-
-The last three experiments are linked as independent investigations within Possible Realities. Their existing URLs are preserved.
-
-DRAPER and Color Lab are separate projects with their own interfaces, code, styles and saved palettes. Personal portraits stay in browser memory. See [DRAPING-MIRROR.md](DRAPING-MIRROR.md) for the mirror’s scope, privacy and validation notes.
-
-The retired SHOWS A/B comparison pages (`/projects/shows/preview-a/` and `/projects/shows/preview-b/`) are intentionally **not** deployed. The production SHOWS calendar uses `/projects/shows/` and still depends on `preview.css` despite that stylesheet's historical name. Do not restore the discarded demo pages or delete active production styles during future snapshot updates.
 
 ## Build and hosting
 
