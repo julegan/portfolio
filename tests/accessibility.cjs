@@ -276,9 +276,20 @@ async function main(){
     await page.locator('button.filter[data-filter="all"]').click();
     assert(await page.locator('#portlandmaps').isVisible(),"All-work view restores PortlandMaps");
     assert(!/not an official City of Portland website|not a City website/i.test(await page.locator('body').innerText()),"No unnecessary City-site disclaimer in personal portfolio");
+    const studyLink = page.locator("#shows").getByRole("link", {name:"Read the SHOWS case study"});
+    assert(await studyLink.isVisible(),"SHOWS has a featured homepage entrance");
+    assert.equal(await studyLink.getAttribute("href"),"/projects/shows-case-study/");
+    assert.equal(await page.locator("#shows").getByRole("link",{name:"Visit shows.city"}).getAttribute("href"),"https://shows.city/");
+    await studyLink.click();
+    assert.equal(new URL(page.url()).pathname,"/projects/shows-case-study/");
+    await assertFavicon(page,"SHOWS case study");
+    issues.push(...await audit(page,"SHOWS case study "+viewport.width));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,"Case study reflows");
+    assert.equal(await page.getByRole("link",{name:"Visit shows.city"}).first().getAttribute("href"),"https://shows.city/");
     await page.goto(origin+"/projects/",{waitUntil:"networkidle"});
     issues.push(...await audit(page,"Portfolio projects "+viewport.width));
     await assertFavicon(page,"Projects");
+    assert.equal(await page.getByRole("link",{name:"Read the case study"}).getAttribute("href"),"/projects/shows-case-study/");
     await page.close();
    }
   }

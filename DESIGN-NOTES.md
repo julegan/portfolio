@@ -27,6 +27,8 @@ This art direction is an experiment, not a permanent personal brand. We are deli
 
 The project gallery now distinguishes useful tools (SHOWS, Color Lab, Tubes, SVG Hopper, DRAPER) from exploratory work (Possible Realities). Almost the Same, Only Between, and Without Coordinates remain individually launchable investigations within the laboratory. Do not break or silently redirect their routes.
 
+SHOWS has a featured independent-product section on the homepage and a dedicated case study at `/projects/shows-case-study/`. Keep this route separate from the canonical calendar (`https://shows.city/`) and the retained legacy snapshot (`/projects/shows/`). The study describes the motivation, design decisions, operating model, and current beta limitations without inventing reach or impact. It complements rather than replaces the playful opening and collaborative civic practice.
+
 ## Design and accessibility guardrails
 
 Preserve semantic headings, keyboard operability, readable text, sufficient contrast, focused dialogs, prefers-reduced-motion behavior, reflow/zoom support, and descriptive links. Automated axe checks are part of QA, not evidence of full accessibility conformance.

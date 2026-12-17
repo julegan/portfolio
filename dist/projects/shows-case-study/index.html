@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/assets/analytics-consent.css">
+  <script src="/assets/analytics-consent.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Julie Owens’s independent product case study: SHOWS, a music-first Portland calendar built around discovery, evidence, and sustainable operations.">
+  <title>SHOWS — Independent product case study | Julie Owens</title>
+  <link rel="canonical" href="https://julieowens.me/projects/shows-case-study/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://julieowens.me/projects/shows-case-study/">
+  <meta property="og:title" content="SHOWS — Find the show, not the feed.">
+  <meta property="og:description" content="Designing a local music calendar around independent culture, useful information and user control.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --ink:#111214; --paper:#f1f2f4; --silver:#cbd1d7; --soft:#adb5c0; --line:#454b55;
+      --sans:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      font-family:var(--sans); color-scheme:dark; color:var(--paper); background:var(--ink);
+    }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; font-size:16px; line-height:1.65; }
+    h1,h2,h3,p,figure,dl,dd { margin:0; }
+    a { color:inherit; text-underline-offset:.25em; }
+    a:focus-visible { outline:3px solid currentColor; outline-offset:5px; }
+    .wrap { width:min(1190px,calc(100% - 88px)); margin-inline:auto; }
+    .skip { position:absolute; left:16px; top:12px; background:var(--paper); color:var(--ink); padding:12px 16px; z-index:2; transform:translateY(-200%); }
+    .skip:focus { transform:none; }
+    .head { display:flex; justify-content:space-between; gap:12px 25px; flex-wrap:wrap; align-items:center; min-height:94px; border-bottom:1px solid var(--line); }
+    .head .name { font-size:19px; font-weight:600; letter-spacing:-.04em; text-decoration:none; }
+    .head nav { display:flex; flex-wrap:wrap; gap:20px; font-size:13px; color:var(--silver); }
+    .head a, .text-link { display:inline-flex; align-items:center; min-height:44px; }
+    .mono { color:var(--soft); font:11px/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .hero { padding-block:clamp(48px,7vw,96px); }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:clamp(30px,5vw,76px); margin-top:22px; }
+    h1 { font-size:clamp(48px,6.9vw,96px); font-weight:500; line-height:.98; letter-spacing:-.075em; color:#fff; }
+    .lead { font-size:clamp(18px,2vw,22px); color:var(--silver); max-width:45ch; line-height:1.5; margin-top:25px; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; margin-top:26px; }
+    .launch { display:inline-flex; align-items:center; gap:10px; min-height:46px; padding:10px 18px; background:var(--paper); color:var(--ink); font-size:14px; font-weight:650; text-decoration:none; }
+    .launch:hover { background:var(--silver); }
+    .launch:focus-visible { outline-color:var(--paper); }
+    .text-link { font-size:14px; font-weight:500; }
+    .brand-panel { background:#171717; color:#eeeae0; padding:clamp(22px,4vw,52px); border:1px solid #88857d; display:grid; align-content:space-between; gap:clamp(27px,5vw,54px); min-height:285px; }
+    .brand-panel .imprint { border-bottom:1px solid #88857d; padding-bottom:13px; color:#eeeae0; }
+    .lockup { display:flex; align-items:center; gap:clamp(8px,1.3vw,18px); }
+    .lockup img { width:100%; height:auto; min-width:0; flex:1 1 0; }
+    .lockup span { font-weight:800; font-size:clamp(20px,3.4vw,44px); line-height:1; letter-spacing:-.06em; border-left:1px solid #88857d; padding-left:clamp(8px,1.3vw,18px); }
+    .brand-panel figcaption { border-top:1px solid #88857d; padding-top:13px; font-size:clamp(15px,2vw,22px); line-height:1.3; }
+    .facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--line); }
+    .facts div { padding:18px 20px; }
+    .facts div:first-child { padding-left:0; }
+    .facts div+div { border-left:1px solid var(--line); }
+    .facts dd { margin-top:6px; font-size:15px; color:var(--silver); }
+    .section { padding-block:clamp(40px,6vw,76px); border-bottom:1px solid var(--line); }
+    .section-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:start; gap:clamp(20px,5vw,75px); }
+    h2 { font-size:clamp(34px,4.7vw,60px); font-weight:500; letter-spacing:-.06em; line-height:1.04; color:#fff; }
+    .body-copy p { max-width:66ch; color:var(--silver); font-size:17px; }
+    .body-copy p+p { margin-top:18px; }
+    .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 30px; margin-top:36px; }
+    .choice { border-top:1px solid var(--line); padding-block:24px; }
+    h3 { font-weight:600; line-height:1.25; font-size:21px; letter-spacing:-.025em; }
+    .choice p { margin-top:10px; color:var(--silver); max-width:55ch; }
+    .process { margin-top:38px; padding:clamp(20px,3.2vw,40px); color:#171717; background:#eeeae0; }
+    .process h3 { color:#171717; margin-bottom:18px; }
+    .process ol { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:stage; }
+    .process li { border-top:3px solid #171717; padding-top:12px; }
+    .process li strong { display:block; font-size:17px; line-height:1.25; margin-bottom:8px; }
+    .process li p { font-size:15px; line-height:1.5; }
+    .process figcaption { margin-top:22px; color:#474641; font-size:14px; line-height:1.5; }
+    .now { display:grid; gap:22px; }
+    .now .mono { margin-bottom:7px; }
+    .now p { max-width:66ch; color:var(--silver); font-size:17px; }
+    .now ul { color:var(--silver); padding-left:1.2em; margin:8px 0 0; }
+    .now li+li { margin-top:6px; }
+    .closing { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px 25px; padding-block:38px 50px; }
+    .closing .actions { margin:0; }
+    .footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 20px; border-top:1px solid var(--line); padding-block:24px 32px; color:var(--soft); font-size:12px; }
+    @media(max-width:850px) {
+      .wrap { width:calc(100% - 44px); }
+      .hero-grid,.section-grid { grid-template-columns:1fr; }
+      .brand-panel { min-height:210px; }
+      .process ol { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+    }
+    @media(max-width:520px) {
+      .wrap { width:calc(100% - 32px); }
+      .head { min-height:75px; }
+      .head .name { font-size:16px; }
+      .head nav { gap:14px; }
+      .facts,.choices,.process ol { grid-template-columns:1fr; }
+      .facts div,.facts div:first-child { padding:14px 0; }
+      .facts div+div { border-left:0; border-top:1px solid var(--line); }
+      .choices { margin-top:25px; }
+      .body-copy p,.now p { font-size:16px; }
+    }
+    @media(forced-colors:active) { .launch { border:1px solid ButtonText; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="head wrap">
+    <a class="name" href="/">Julie Owens</a>
+    <nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/projects/">Projects</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="mono">SHOWS / independent product case study</p>
+      <div class="hero-grid">
+        <div>
+          <h1 id="title">Find the show,<br>not the feed.</h1>
+          <p class="lead">A Portland music calendar that puts the date, the lineup and the listener first. An experiment in building useful digital infrastructure for independent culture.</p>
+          <div class="actions"><a class="launch" href="https://shows.city/">Visit shows.city <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/julegan/shows">Explore the public source <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <figure class="brand-panel">
+          <p class="mono imprint">Portland, Oregon</p>
+          <div class="lockup"><img src="/assets/shows-wordmark.svg" alt="SHOWS" width="402" height="80"><span>PDX</span></div>
+          <figcaption>Music, art &amp; independent culture</figcaption>
+        </figure>
+      </div>
+    </section>
+    <dl class="facts">
+      <div><dt class="mono">Role</dt><dd>Product owner &amp; designer</dd></div>
+      <div><dt class="mono">Approach</dt><dd>Independent, AI-assisted development</dd></div>
+      <div><dt class="mono">Status</dt><dd>Live Portland public beta</dd></div>
+    </dl>
+    <section class="section section-grid" aria-labelledby="why">
+      <h2 id="why">A local scene, scattered across the internet.</h2>
+      <div class="body-copy">
+        <p>I wanted a simple way to answer a very ordinary question: what’s happening tonight? Finding a show can mean checking venue calendars, ticketing platforms, promoter announcements, artist pages and a lot of social feeds. The shows I care about aren’t necessarily the ones those feeds surface.</p>
+        <p>SHOWS is a place to start. I wanted it to work particularly well for Portland’s underground and independent music scenes while making it possible to discover music across genres, art and DIY culture. It’s a calendar, not a social network, ticket marketplace or recommendation engine.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="experience">
+      <div class="section-grid">
+        <h2 id="experience">Design for getting out the door.</h2>
+        <div class="body-copy"><p>The experience starts with today. I designed it for a quick look on a phone as much as for planning ahead. It shouldn’t take an account, a personalized feed or a long browsing session to find something worth doing.</p></div>
+      </div>
+      <div class="choices">
+        <div class="choice"><h3>A chronological pulse</h3><p>By Date is the default, with Places and Month for different ways of looking ahead. Persistent dates and controls help people keep their bearings while scrolling.</p></div>
+        <div class="choice"><h3>Discovery without a profile</h3><p>Search and combine music-style filters, save a show in your browser, export it to your own calendar, or share the listing directly. The person browsing decides what matters.</p></div>
+        <div class="choice"><h3>Listen before you go</h3><p>Weekly featured bills include on-demand Bandcamp players where an artist’s recording is verified. The experiment connects finding a lineup with actually discovering the music.</p></div>
+        <div class="choice"><h3>A handbill, not a marketplace</h3><p>The visual language takes its cues from music flyers, with bold type, ink and bone, and room for original event artwork. Listing details stay readable as text, and absent flyers aren’t replaced with invented ones.</p></div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="trust">
+      <div class="section-grid">
+        <h2 id="trust">The hard part is knowing what’s true.</h2>
+        <div class="body-copy"><p>A calendar that looks good but misses shows, confuses doors with set times or misclassifies a lineup isn’t doing its job. I treat source coverage and classification as connected product problems. Unknown information remains unknown; an incomplete genre tag is not a reason to hide a legitimate show.</p></div>
+      </div>
+      <figure class="process" aria-labelledby="process-title">
+        <h3 id="process-title">From announcement to calendar</h3>
+        <ol>
+          <li><strong>Collect</strong><p>Venue, organizer, artist and original ticket listings.</p></li>
+          <li><strong>Reconcile</strong><p>Stable event identity, date, room, status and genre evidence.</p></li>
+          <li><strong>Validate &amp; review</strong><p>Checks, source gaps and exceptions; reviewed changes.</p></li>
+          <li><strong>Publish</strong><p>Approved calendar, with links to original announcements.</p></li>
+        </ol>
+        <figcaption>The operating model retains source provenance. A narrowly defined trusted lane can append verified events; changes to existing listings, new trust decisions and application changes require review. A community report is not automatic publication.</figcaption>
+      </figure>
+    </section>
+    <section class="section section-grid" aria-labelledby="operations">
+      <h2 id="operations">Build something I can keep running.</h2>
+      <div class="body-copy">
+        <p>SHOWS started as part of this portfolio and became a standalone product. I set the product direction, design the experience and make the editorial and release decisions. I use AI as a development and research collaborator: the repository holds requirements, source evidence, tests and a record of decisions; changes come through pull requests and review previews.</p>
+        <p>The browser experience is deliberately simple. Behind it are source adapters, validation, classification rules and reporting workflows, with a static calendar published through Cloudflare. The goal is for routine updates to become dependable software rather than an endless cycle of manual research or AI intervention.</p>
+        <p>This is where the work overlaps with my professional practice: making decisions about information architecture, accessibility, governance, delivery and long-term ownership together. A working interface is only one part of a product.</p>
+      </div>
+    </section>
+    <section class="section section-grid" aria-labelledby="next">
+      <h2 id="next">What matters next.</h2>
+      <div class="now">
+        <div><p class="mono">Live in Portland</p><p>The public beta brings the calendar, browsing and filtering, weekly highlights, artist listening and a community reporting channel to a standalone site. Coverage, genre evidence and event freshness are still works in progress.</p></div>
+        <div><p class="mono">How I want to evaluate it</p><ul><li>Are relevant shows present and accurately classified, especially today and tomorrow?</li><li>Can people discover something, check the original source and make a plan?</li><li>Do people return on other days because it’s useful?</li><li>Can the calendar stay accurate with less routine intervention?</li></ul></div>
+        <p>I’d rather make a small, dependable local resource than optimize for attention. A short visit that helps someone decide what to do is a good visit. The next phase is about proving that usefulness and reliability, not claiming an audience or impact I haven't measured.</p>
+      </div>
+    </section>
+    <div class="closing">
+      <p>SHOWS is a work in progress, and it’s open to explore.</p>
+      <div class="actions"><a class="launch" href="https://shows.city/">Open the calendar <span aria-hidden="true">↗</span></a><a class="text-link" href="/projects/">More independent projects</a></div>
+    </div>
+  </main>
+  <footer class="footer wrap"><span>Julie Owens / personal projects</span><a href="/">Return to the portfolio</a></footer>
+</body>
+</html>

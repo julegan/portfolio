@@ -433,6 +433,25 @@
     @media(forced-colors:active) {
       .door,.field-caption button { border: 1px solid CanvasText; }
     }
+
+    /* Independent product spotlight: distinct from the collaborative civic portfolio. */
+    .shows-feature { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(28px,5vw,72px); padding-block: clamp(44px,6vw,80px); }
+    .shows-feature-copy .mono { color: var(--soft); margin-bottom: 15px; }
+    .shows-feature-copy h2 { font-size: clamp(44px,7vw,84px); color: var(--white); }
+    .shows-feature-deck { margin-top: 14px; color: var(--paper); font-size: clamp(23px,3vw,36px); line-height: 1.12; letter-spacing: -.04em; }
+    .shows-feature-description { color: var(--silver); margin-top: 20px; max-width: 48ch; }
+    .shows-feature .project-links { gap: 0 24px; }
+    .shows-feature .text-link { font-size: 14px; }
+    .shows-feature-mark { margin: 0; display: grid; gap: clamp(18px,4vw,46px); align-content: space-between; min-width: 0; min-height: 270px; padding: clamp(20px,3.6vw,48px); background: #171717; color: #eeeae0; border: 1px solid #88857d; }
+    .shows-feature-mark .mark-imprint { font: 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #88857d; padding-bottom: 12px; }
+    .shows-feature-lockup { display: flex; align-items: center; gap: clamp(8px,1.4vw,18px); min-width: 0; }
+    .shows-feature-lockup img { width: 100%; min-width: 0; height: auto; flex: 1 1 0; }
+    .shows-feature-lockup span { font-size: clamp(19px,3.2vw,40px); font-weight: 800; line-height: 1; letter-spacing: -.06em; border-left: 1px solid #88857d; padding-left: clamp(8px,1.4vw,18px); }
+    .shows-feature-mark figcaption { border-top: 1px solid #88857d; padding-top: 13px; font-size: clamp(15px,2vw,21px); line-height: 1.3; }
+    @media (max-width: 760px) {
+      .shows-feature { grid-template-columns: 1fr; gap: 28px; }
+      .shows-feature-mark { min-height: 190px; }
+    }
   </style>
 </head>
 <body>
@@ -538,6 +557,25 @@
       <p>Not every good question needs to become a deliverable.</p>
       <span class="field-note-mark" aria-hidden="true">※</span>
     </aside>
+
+
+    <section class="shows-feature wrap" id="shows" aria-labelledby="shows-feature-title">
+      <div class="shows-feature-copy">
+        <p class="mono label">Independent product / featured case study</p>
+        <h2 id="shows-feature-title">SHOWS</h2>
+        <p class="shows-feature-deck">Find the show, not the feed.</p>
+        <p class="shows-feature-description">A music-first calendar for Portland’s independent culture, built around a question: how can we make local shows easier to discover without relying on social media feeds? The work spans product design, data, editorial decisions and the systems that keep a calendar useful.</p>
+        <div class="project-links">
+          <a class="text-link" href="/projects/shows-case-study/">Read the SHOWS case study <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://shows.city/">Visit shows.city <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="shows-feature-mark">
+        <p class="mark-imprint">Portland, Oregon</p>
+        <div class="shows-feature-lockup"><img src="/assets/shows-wordmark.svg" alt="SHOWS" width="402" height="80"><span>PDX</span></div>
+        <figcaption>Music, art &amp; independent culture</figcaption>
+      </figure>
+    </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="wrap">
