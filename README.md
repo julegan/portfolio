@@ -10,7 +10,8 @@ Julie is a designer and Principal Product Manager, Enterprise Digital Platforms,
 | --- | --- |
 | `/` | Home: design, civic digital work, values, systems, and the person behind the work |
 | `/projects/` | Two collections: useful creative tools and the Possible Realities laboratory |
-| `/projects/shows/` | SHOWS, a reviewed Portland music and independent culture calendar snapshot |
+| `/projects/shows-case-study/` | SHOWS case study: independent product strategy, experience design, data and operations |
+| `/projects/shows/` | Legacy SHOWS calendar snapshot retained for cutover and rollback |
 | `/projects/color-lab/` | Color Lab, a digital text-color picker and readability explorer |
 | `/projects/svg-hopper/` | SVG Hopper, a language-ready graphic composer prototype |
 | `/projects/tubes/` | Tubes, a local-first pattern generator for knitting in the round |
