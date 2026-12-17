@@ -16,7 +16,7 @@ function snapshot(events){
  return "window.SHOWS_DATASET = "+JSON.stringify({totalOccurrences:events.length})+";\n"+
  "window.SHOWS_EVENTS = "+JSON.stringify(events)+";\n";
 }
-test("Exact additive trusted originals can deploy without another manual merge",()=>{
+test("The retained validator recognizes an exact additive trusted-original delta",()=>{
  const result=examine({current:snapshot([old]),canonical:snapshot([old,newer])});
  assert.equal(result.safe,true);assert.equal(result.count,1);
  assert.equal(parse(snapshot([old,newer])).events.length,2);

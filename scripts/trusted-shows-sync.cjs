@@ -1,7 +1,7 @@
 "use strict";
-// SHOWS source of truth is its reviewed canonical main branch. Only a small,
-// additive trusted-original delta may bypass a second manual portfolio merge.
-// All other changes go through the existing bot-authored review PR.
+// Historical trusted-snapshot validation retained for recovery testing.
+// The Portfolio publication workflow is retired; this helper grants no
+// publication authority. Any future refresh requires an owner-reviewed PR.
 const fs=require("node:fs");
 const allowed=new Set(["jack-london-revue","alberta-rose-theatre"]);
 function parse(code){
