@@ -2,6 +2,17 @@
 
 Julie Owens directs and approves this independent, personal creative and professional portfolio. Submit changes through pull requests; do not commit directly to main or merge on her behalf. The site is intentionally exploratory, not an official City website or a résumé replacement. Favor small, reversible, accessible experiments. Do not invent career metrics, claim sole credit for collaborative work, or describe an evolving platform as personally authored in all its versions. New SHOWS event additions require her review before publication, except that a repository-approved trusted-original auto-publishing policy may publish append-only verified events through scoped scheduled bots. Code changes, new source trust assignments and all exceptional events still require a user-reviewed PR. Never merge a PR on the user's behalf.
 
+## Plain-language ticket and pull request summaries
+
+Every issue and pull request created or updated by the assistant must begin its description with a short, plain-language summary that Julie can understand without reading the diff, commit history, logs or technical explanation. Use a clear, outcome-focused title. Answer these questions in ordinary language:
+
+- **Why:** What problem or opportunity prompted the work, and who or what is affected?
+- **What changes:** What will the proposed work or commits effectively do? Describe visible behavior or operational changes, not just implementation steps.
+- **What it achieves:** What outcome is intended, and what has actually been demonstrated? State significant limitations, outstanding work and what is not changing when relevant.
+- **Review:** What does Julie need to check or decide? For PRs, distinguish verified results from expected outcomes, report any checks not run, and link the relevant evidence or preview.
+
+Keep the opening summary concise; use examples or before/after results where they clarify the impact. Put engineering details, implementation terminology, commit references and detailed test evidence below it rather than making them the explanation. For issues, describe the intended outcome and acceptance criteria without claiming it has already been delivered. Update the PR summary as commits and verification results change, before requesting review. Passing automated checks alone must not be presented as proof of a live outcome.
+
 ## Independent color projects
 
 Color Lab (`/projects/color-lab/`) is the accessible digital color picker and readability explorer. Draping mirror (`/projects/draping-mirror/`) is a separate personal-color project for portraits, clothing and virtual drapes. Keep their routes, navigation, styles, runtime code, saved palettes and product plans independent. Do not make personal color analysis a mode of Color Lab. Draping mirror uses a guided, phone-oriented consultation with original prepared drapes: strong comparisons first, then closer season/flow checks. Drapes are study materials independent of the portfolio UI palette; do not add hex pickers or brand-tint the drapes. Preserve uncertain observations rather than forcing a season, and keep photos on-device. See `DRAPING-MIRROR.md` for its scope and privacy model.
