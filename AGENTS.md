@@ -1,6 +1,6 @@
 # Portfolio workflow
 
-Julie Owens directs and approves this independent, personal creative and professional portfolio. Submit changes through pull requests; do not commit directly to main or merge on her behalf. The site is intentionally exploratory, not an official City website or a résumé replacement. Favor small, reversible, accessible experiments. Do not invent career metrics, claim sole credit for collaborative work, or describe an evolving platform as personally authored in all its versions. New SHOWS event additions require her review before publication, except that a repository-approved trusted-original auto-publishing policy may publish append-only verified events through scoped scheduled bots. Code changes, new source trust assignments and all exceptional events still require a user-reviewed PR. Never merge a PR on the user's behalf.
+Julie Owens directs and approves this independent, personal creative and professional portfolio. Submit changes through pull requests; do not commit directly to main or merge on her behalf. The site is intentionally exploratory, not an official City website or a résumé replacement. Favor small, reversible, accessible experiments. Do not invent career metrics, claim sole credit for collaborative work, or describe an evolving platform as personally authored in all its versions. SHOWS event publication and its narrowly scoped trust policy belong to the canonical SHOWS repository, not this portfolio. Any future Portfolio snapshot refresh or reactivation of its sync requires a separate owner-reviewed PR. Never merge a PR on the user's behalf.
 
 ## Independent color projects
 
@@ -8,11 +8,11 @@ Color Lab (`/projects/color-lab/`) is the accessible digital color picker and re
 
 ## SHOWS standalone cutover
 
-After owner approval, product links point to `https://shows.city/`. Preserve the legacy snapshot and its checks during cutover verification and rollback. The production redirect is controlled by `SHOWS_STANDALONE_REDIRECTS` on the portfolio Worker. See [SHOWS-AUTOMATION.md](SHOWS-AUTOMATION.md) for the release sequence.
+After owner approval, product links point to `https://shows.city/`. Preserve the frozen legacy snapshot and its checks for rollback; do not resume scheduled or trusted automatic publication to Portfolio. The production redirect is controlled by `SHOWS_STANDALONE_REDIRECTS` on the portfolio Worker. See [SHOWS-AUTOMATION.md](SHOWS-AUTOMATION.md) for the release sequence.
 
 ## SHOWS snapshot
 
-`julegan/shows` is the canonical development source. This repository deploys its snapshot at `dist/projects/shows/`. Keep app logic, styles, and event data aligned with the corresponding SHOWS PR, while preserving the portfolio's return link to `/projects/`.
+`julegan/shows` is the canonical development source. This repository retains the last approved legacy snapshot at `dist/projects/shows/` for rollback, including its return link to `/projects/`. It is intentionally frozen and can become stale. The standalone site is the current calendar. Do not sync new event data or interface changes to the legacy snapshot as routine SHOWS work.
 
 Read [SHOWS-EDITORIAL.md](SHOWS-EDITORIAL.md) before expanding the calendar. Underground metal, punk, goth, rock, hardcore, and adjacent DIY scenes are the core priority. The default mixed feed contains music plus select independent art, DIY, zines, and unusual markets. Routine farmers markets and generic city/community listings do not belong in the default feed; retain earlier approved records without prioritizing new unrelated imports. The homepage starts with a chronological list from today; Month and Places are optional. Begin with core music venues and independent promoters, and report source gaps instead of increasing unrelated event counts.
 
@@ -20,6 +20,6 @@ Preserve stable event IDs, source references, evidence-backed music styles, expl
 
 Maintain accessible controls and working date, list, place, search, filter, save, and Google/Apple calendar interactions. Use the canonical repository's meaningful checks and verify the synced static files and portfolio routes before opening the release PR.
 
-## Trusted SHOWS snapshot synchronization
+## Retired SHOWS snapshot synchronization
 
-Once the owner approves the trusted-original source-policy PRs, the scheduled Portfolio sync may automatically publish a snapshot only when its delta consists **exclusively** of newly appended SHOWS events carrying the approved trust proof. All existing portfolio records must match the approved canonical source exactly; no edits, removals, venue changes, rights-pending images, unknown-source records or interface changes qualify. A non-force guarded bot push may fail under branch protections, in which case the existing portfolio review PR remains the fallback. Never bypass protected branch rules by rewriting commits or merging unrelated PRs.
+The Portfolio sync workflow (scheduled polling, manual dispatch, trusted direct pushes and rolling publication PRs) is retired. Keep the retained snapshot, redirects, validation and recovery helpers; no active workflow may copy canonical events into Portfolio or propose/publish that copy. A future recovery refresh must be explicitly approved and reviewed against canonical data before release. Do not restore automatic sync unless the owner separately approves a reviewed change. Canonical SHOWS discovery and publishing retain their own independent policy.

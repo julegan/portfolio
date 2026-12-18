@@ -48,11 +48,15 @@ test('third-party GitHub Actions must use immutable, full-length commit IDs', ()
   }
 });
 
-test('validation-only workflows use read-only repository access', () => {
-  for (const name of ['accessibility.yml', 'tubes.yml', 'security.yml']) {
-    assert.match(read(`.github/workflows/${name}`), /^permissions:\s*\n  contents: read$/m, `${name} should not have write access`);
+test('all remaining workflows use read-only repository access', () => {
+  const workflows = readdirSync(join(root, '.github/workflows'))
+    .filter((name) => /\.ya?ml$/.test(name));
+  for (const name of ['accessibility.yml', 'tubes.yml', 'security.yml']) assert.ok(workflows.includes(name));
+  for (const name of workflows) {
+    const content = read(`.github/workflows/${name}`);
+    assert.match(content, /^permissions:\s*\n  contents: read$/m, `${name} should not have write access`);
+    assert.doesNotMatch(content, /^\s*(?:contents|pull-requests):\s*write\s*$/m,
+      `${name} must not be able to publish or create legacy sync proposals`);
+    assert.doesNotMatch(content, /^\s*permissions:\s*write-all\s*$/m);
   }
-  const sync = read('.github/workflows/sync-shows.yml');
-  assert.match(sync, /^  contents: write$/m, 'Sync needs write access to propose an editorial PR');
-  assert.match(sync, /^  pull-requests: write$/m);
 });
